@@ -1,0 +1,6 @@
+-keepattributes Signature, InnerClasses, EnclosingMethod
+-keep class com.techkadak.appradar.data.model.** { *; }
+-keep class com.techkadak.appradar.data.remote.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
+-dontwarn retrofit2.**

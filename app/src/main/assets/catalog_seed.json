@@ -1,0 +1,1574 @@
+{
+  "catalogVersion": "2026.12.05.1",
+  "generatedAt": "2026-12-05T09:40:00Z",
+  "verifiedNotice": "All app metadata, release tags, licenses, star counts, and GitHub APK assets were fetched directly from official GitHub and F-Droid APIs. Community ratings start at 0 until real user reviews are submitted.",
+  "apps": [
+    {
+      "id": "obtainium",
+      "name": "Obtainium",
+      "packageName": "dev.imranr.obtainium",
+      "developer": "ImranR98",
+      "repoFullName": "ImranR98/Obtainium",
+      "iconUrl": "https://avatars.githubusercontent.com/u/30463115?v=4",
+      "shortDescription": "Get Android app updates straight from the source.",
+      "description": "Get Android app updates straight from the source.",
+      "category": "Open Source",
+      "tags": [
+        "Open Source",
+        "Privacy & Security",
+        "Hidden Gems"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v1.7.5",
+      "releaseDate": "2026-11-23",
+      "updatedAt": "2026-11-23",
+      "apkSizeBytes": 34089646,
+      "apkFileName": "app-arm64-v8a-fdroid-release.apk",
+      "apkDownloadUrl": "https://github.com/ImranR98/Obtainium/releases/download/v1.7.5/app-arm64-v8a-fdroid-release.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 22281,
+      "officialWebsite": "https://obtainium.imranr.dev",
+      "githubUrl": "https://github.com/ImranR98/Obtainium",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/ImranR98/Obtainium"
+      ],
+      "permissions": [
+        "INTERNET",
+        "REQUEST_INSTALL_PACKAGES",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "## What's Changed\n* Translation: Update hu.json by @summoner001 in https://github.com/ImranR98/Obtainium/pull/3480\n* Update ru.json by @solokot in https://github.com/ImranR98/Obtainium/pull/3483\n* Update German translation for deselect message by @jgkirschbaum in https://github.com/ImranR98/Obtainium/pull/3484\n* Update uk.json by @PavloPogonets in https://github.com/ImranR98/Obtainium/pull/3485\n* Root installer: install into profile Obtainium runs in, not the foreground user by @wiyba in https://github.com/ImranR98/Obtainium/pull/3487\n* Update farsroid API by @facaikotei in https://github.com/ImranR98/Obtainium/pull/3489\n* Translation: Update es.json by @Dio77799 in https://github.com/ImranR98/Obtainium/pull/3503\n* Translation: Update fr.json by @Manavagg2003 in https://github.com/ImranR98/Obtainium/pull/3506\n* Translation: Update nl.json by @Manavagg2003 in https://github.com/ImranR98/Obtainium/pull/3507\n* Translation: Update it.json by @Manavagg2003 in https://github.com/ImranR98/Obtainium/pull/3508\n* Translation: Update pt.json by @Manavagg2003 in https://github.com/ImranR98/Obtainium/pull/3509\n* Allow parentheses in HTML source link extraction (#3497) by @Manavagg20",
+      "features": [
+        "Direct APK updates from GitHub, GitLab, F-Droid and official release pages",
+        "Automatic background update checks with customizable intervals",
+        "No middleman store account required"
+      ],
+      "pros": [
+        "Zero tracking and 100% open source",
+        "Supports dozens of upstream release sources",
+        "Tracks exact release versions"
+      ],
+      "cons": [
+        "Requires enabling unknown sources per Android security rules"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": false,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "newpipe",
+      "name": "NewPipe",
+      "packageName": "org.schabi.newpipe",
+      "developer": "TeamNewPipe",
+      "repoFullName": "TeamNewPipe/NewPipe",
+      "iconUrl": "https://avatars.githubusercontent.com/u/22159318?v=4",
+      "shortDescription": "A libre lightweight streaming front-end for Android.",
+      "description": "A libre lightweight streaming front-end for Android.",
+      "category": "Video Editing",
+      "tags": [
+        "Video Editing",
+        "Audio Tools",
+        "Privacy & Security",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v0.29.3",
+      "releaseDate": "2026-11-10",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 16980865,
+      "apkFileName": "NewPipe_v0.29.3.apk",
+      "apkDownloadUrl": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk",
+      "sha256": "",
+      "minAndroidSdk": 21,
+      "githubStars": 41141,
+      "officialWebsite": "https://newpipe.net",
+      "githubUrl": "https://github.com/TeamNewPipe/NewPipe",
+      "fdroidUrl": "https://f-droid.org/packages/org.schabi.newpipe/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/TeamNewPipe/NewPipe"
+      ],
+      "permissions": [
+        "INTERNET",
+        "WAKE_LOCK",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "This is a hotfix update which resolves recent problems with Bandcamp and SoundCloud.\n\n[SoundCloud] Fixed not being able to extract streams by adding support for aac_96k audio streams\n[Bandcamp] Bypass client verification\n[Bandcamp] Fixed search when using a non-English content language",
+      "features": [
+        "Lightweight ad-free media client with background playback",
+        "Popup picture-in-picture player and offline audio/video download",
+        "No Google Play Services or account sign-in needed"
+      ],
+      "pros": [
+        "Runs smoothly on 4GB RAM phones",
+        "Local subscription export/import",
+        "Zero telemetry"
+      ],
+      "cons": [
+        "Cannot sync subscriptions with a Google account natively"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "seal",
+      "name": "Seal",
+      "packageName": "com.junkfood.seal",
+      "developer": "JunkFood02",
+      "repoFullName": "JunkFood02/Seal",
+      "iconUrl": "https://avatars.githubusercontent.com/u/69683722?v=4",
+      "shortDescription": "\ud83e\uddad Video/Audio Downloader for Android, based on yt-dlp",
+      "description": "\ud83e\uddad Video/Audio Downloader for Android, based on yt-dlp",
+      "category": "Audio Tools",
+      "tags": [
+        "Audio Tools",
+        "Video Editing",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v1.13.1",
+      "releaseDate": "2024-10-16",
+      "updatedAt": "2026-11-25",
+      "apkSizeBytes": 43069442,
+      "apkFileName": "Seal-1.13.1-arm64-v8a-release.apk",
+      "apkDownloadUrl": "https://github.com/JunkFood02/Seal/releases/download/v1.13.1/Seal-1.13.1-arm64-v8a-release.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 31323,
+      "officialWebsite": "https://github.com/JunkFood02/Seal",
+      "githubUrl": "https://github.com/JunkFood02/Seal",
+      "fdroidUrl": "https://f-droid.org/packages/com.junkfood.seal/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/JunkFood02/Seal"
+      ],
+      "permissions": [
+        "INTERNET",
+        "WRITE_EXTERNAL_STORAGE",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "### Fixes\n- Update python to 3.11\n\n\n**Full Changelog**: https://github.com/JunkFood02/Seal/compare/v1.13.0...v1.13.1",
+      "features": [
+        "Material You media downloader powered by yt-dlp",
+        "Audio extraction with embedded thumbnails and metadata",
+        "Custom command templates for power users"
+      ],
+      "pros": [
+        "Clean Material 3 design",
+        "Supports hundreds of public media sites",
+        "Fast subtitle & playlist support"
+      ],
+      "cons": [
+        "Large binary size because yt-dlp & ffmpeg are bundled"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "termux",
+      "name": "Termux",
+      "packageName": "com.termux",
+      "developer": "termux",
+      "repoFullName": "termux/termux-app",
+      "iconUrl": "https://avatars.githubusercontent.com/u/8104776?v=4",
+      "shortDescription": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+      "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+      "category": "Termux Tools",
+      "tags": [
+        "Termux Tools",
+        "Developer Tools",
+        "Automation",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "Open Source (See Repo)",
+      "version": "v0.118.3",
+      "releaseDate": "2025-05-22",
+      "updatedAt": "2026-11-05",
+      "apkSizeBytes": 35106607,
+      "apkFileName": "termux-app_v0.118.3+github-debug_arm64-v8a.apk",
+      "apkDownloadUrl": "https://github.com/termux/termux-app/releases/download/v0.118.3/termux-app_v0.118.3%2Bgithub-debug_arm64-v8a.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 66347,
+      "officialWebsite": "https://f-droid.org/en/packages/com.termux",
+      "githubUrl": "https://github.com/termux/termux-app",
+      "fdroidUrl": "https://f-droid.org/packages/com.termux/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/termux/termux-app"
+      ],
+      "permissions": [
+        "INTERNET",
+        "READ_EXTERNAL_STORAGE",
+        "WAKE_LOCK"
+      ],
+      "changelog": "## v0.118.3 - 2025-05-22 10:47\n\n**Commit history:** [`v0.118.2...v0.118.3`](https://github.com/termux/termux-app/compare/21c0d51f...v0.118.3)\n\n<details>\n<summary>Changelog</summary>\n\n### Changed\n\n- **!** Remove `TERMUX_APP__BUILD_DATA_DIR` as a different naming scheme will be used for build variables and rename `TERMUX__ROOTFS` to `TERMUX__ROOTFS_DIR`. ([`849e6b10`](https://github.com/termux/termux-app/commit/849e6b10))\n\n## &nbsp;\n\n&nbsp;\n\n\n\n### Fixed\n\n- Bump `org.lsposed.hiddenapibypass:hiddenapibypass` to `6.1` to fix crash on Android 16 QPR1. Related commit https://github.com/LSPosed/AndroidHiddenApiBypass/commit/9efadf06. Related commit https://android-review.googlesource.com/c/platform/libcore/+/3380841. Related commit https://cs.android.com/android/_/android/platform/libcore/+/0dc31afe. Closes [#4556](https://github.com/termux/termux-app/issues/4556). ([`fda17afa`](https://github.com/termux/termux-app/commit/fda17afa))  \n\n- Declare `MANAGE_EXTERNAL_STORAGE` as it being added in Termux:API version `0.51.0` is revoking the storage permission of Termux app after updates and sometimes later. Related issue [#4486](https://github.com/termux/termux-app/issues/44",
+      "features": [
+        "Full Linux terminal emulator with APT package manager",
+        "Run Python, Node.js, Git, SSH, Clang and shell automation on Android",
+        "No root access required"
+      ],
+      "pros": [
+        "True developer environment in your pocket",
+        "Actively maintained on GitHub Releases",
+        "Huge open-source package ecosystem"
+      ],
+      "cons": [
+        "Command-line learning curve for beginners"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "localsend",
+      "name": "LocalSend",
+      "packageName": "org.localsend.localsend_app",
+      "developer": "localsend",
+      "repoFullName": "localsend/localsend",
+      "iconUrl": "https://avatars.githubusercontent.com/u/120677616?v=4",
+      "shortDescription": "An open-source cross-platform alternative to AirDrop",
+      "description": "An open-source cross-platform alternative to AirDrop",
+      "category": "File Managers",
+      "tags": [
+        "File Managers",
+        "Offline Applications",
+        "Productivity",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "Apache-2.0",
+      "version": "v1.19.0",
+      "releaseDate": "2026-11-24",
+      "updatedAt": "2026-12-02",
+      "apkSizeBytes": 46760593,
+      "apkFileName": "LocalSend-1.19.0-android-arm64v8.apk",
+      "apkDownloadUrl": "https://github.com/localsend/localsend/releases/download/v1.19.0/LocalSend-1.19.0-android-arm64v8.apk",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 102286,
+      "officialWebsite": "https://localsend.org",
+      "githubUrl": "https://github.com/localsend/localsend",
+      "fdroidUrl": "https://f-droid.org/packages/org.localsend.localsend_app/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/localsend/localsend"
+      ],
+      "permissions": [
+        "INTERNET",
+        "ACCESS_WIFI_STATE",
+        "ACCESS_NETWORK_STATE"
+      ],
+      "changelog": "This release also added the rpm package for the first time (e.g. for Fedora users).\nPlease note a breaking change in the CLI when sending files.\n\n- feat: make sending checksums opt-in (@Tienisto)\n- feat: format timestamps using system date and time settings (@ShlomoCode)\n- feat: add keyboard shortcuts to accept or decline incoming transfers (@Tienisto)\n- feat: restore hashtag codes for connecting to devices (@Tienisto)\n- feat: show an HTTPS badge in the device list tile when encryption is enabled (@Tienisto)\n- feat: show inbound/outbound reachability per device to help diagnose firewall issues (@Tienisto)\n- feat: add a copy button to the log screens (@ShlomoCode)\n- feat: add a Cancel button to the device name dialog (@ShlomoCode)\n- feat: group the changelog by release and type, and show what's new after an update (@ShlomoCode)\n- feat(cli): send text using --text, including input from stdin (@Tienisto)\n- feat(cli)!: replace `--file` with the `send` command for sending files and directories (@otanim)\n- feat(cli): add builds for Alpine Linux (@julianxhokaxhiu)\n- feat(desktop): add an option to keep the LocalSend window above other windows (@ShlomoCode)\n- feat(macos): u",
+      "features": [
+        "Cross-platform offline file sharing over local Wi-Fi",
+        "Works seamlessly across Android, iOS, Windows, macOS and Linux",
+        "Encrypted REST transfer with zero internet or cloud required"
+      ],
+      "pros": [
+        "No account, no ads, no cloud upload limits",
+        "Blazing fast LAN transfers",
+        "Clean open-source codebase"
+      ],
+      "cons": [
+        "Both devices must be on the same local network or hotspot"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "keepassdx",
+      "name": "KeePassDX",
+      "packageName": "com.kunzisoft.keepass.free",
+      "developer": "Kunzisoft",
+      "repoFullName": "Kunzisoft/KeePassDX",
+      "iconUrl": "https://avatars.githubusercontent.com/u/22522604?v=4",
+      "shortDescription": "Lightweight vault and password manager for Android, KeePassDX allows editing encrypted data in a single file in KeePass format and fill in t",
+      "description": "Lightweight vault and password manager for Android, KeePassDX allows editing encrypted data in a single file in KeePass format and fill in the forms in a secure way.",
+      "category": "Privacy & Security",
+      "tags": [
+        "Privacy & Security",
+        "Offline Applications",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "4.5.9",
+      "releaseDate": "2026-11-23",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 16837345,
+      "apkFileName": "KeePassDX-4.5.9-free.apk",
+      "apkDownloadUrl": "https://github.com/Kunzisoft/KeePassDX/releases/download/4.5.9/KeePassDX-4.5.9-free.apk",
+      "sha256": "",
+      "minAndroidSdk": 21,
+      "githubStars": 7827,
+      "officialWebsite": "https://www.keepassdx.com/",
+      "githubUrl": "https://github.com/Kunzisoft/KeePassDX",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/Kunzisoft/KeePassDX"
+      ],
+      "permissions": [
+        "USE_BIOMETRIC",
+        "VIBRATE"
+      ],
+      "changelog": "* Fix PRF output #2708\n * Fix adding new tag #2808 #2811 (@abdul-karim-mia)\n * New setting to hide action messages (@wangkangmao)\n * Enforce biometric invalidation enrollment on certain devices #2805\n * Fix OTP progress bar #2798 #2804 (@rack0911)\n * Fix entry template UI #2782\n * Fix small bugs #2800 #2809 (@abdul-karim-mia) \n\nBuild Free\nMD5 : b4699531620bd72193d56f488b05ff63\nSHA1 : de35a96e40169af24822be03f760a7e201cc5640\nSHA256 : 5dd79941ab75e15e7b30d7b7b11068e97d51f60727794adcdc3b8dd4c85c8875\nCRC32 : be097504\n\nBuild Libre\nMD5 : 007ee152f0aed706128bbef77defbba0\nSHA1 : e5280b39eda9e68008324f82b52ead4f25f7398a\nSHA256 : 7f99ce824be52c070b43e7e29075a0460847598fcffbe251a71a7a03e0bd173d\nCRC32 : ecc12e1a",
+      "features": [
+        "Offline encrypted password vault compatible with .kdbx files",
+        "Android Autofill and dedicated Magikeyboard support",
+        "Hardware key, Passkey and biometric unlock"
+      ],
+      "pros": [
+        "Zero internet permission \u2014 100% offline security",
+        "Open standard KeePass format",
+        "Material Design interface"
+      ],
+      "cons": [
+        "Cloud sync requires pairing with your own sync tool like Syncthing"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "aegis",
+      "name": "Aegis Authenticator",
+      "packageName": "com.beemdevelopment.aegis",
+      "developer": "beemdevelopment",
+      "repoFullName": "beemdevelopment/Aegis",
+      "iconUrl": "https://avatars.githubusercontent.com/u/47433933?v=4",
+      "shortDescription": "A free, secure and open source app for Android to manage your 2-step verification tokens.",
+      "description": "A free, secure and open source app for Android to manage your 2-step verification tokens.",
+      "category": "Privacy & Security",
+      "tags": [
+        "Privacy & Security",
+        "Offline Applications",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v3.4.3",
+      "releaseDate": "2026-09-06",
+      "updatedAt": "2026-11-27",
+      "apkSizeBytes": 6881897,
+      "apkFileName": "aegis-v3.4.3.apk",
+      "apkDownloadUrl": "https://github.com/beemdevelopment/Aegis/releases/download/v3.4.3/aegis-v3.4.3.apk",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 13707,
+      "officialWebsite": "https://getaegis.app",
+      "githubUrl": "https://github.com/beemdevelopment/Aegis",
+      "fdroidUrl": "https://f-droid.org/packages/com.beemdevelopment.aegis/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/beemdevelopment/Aegis"
+      ],
+      "permissions": [
+        "CAMERA",
+        "USE_BIOMETRIC"
+      ],
+      "changelog": "## New features\n\n* Support for importing encrypted Proton Authenticator exports\n\n## Fixed bugs\n\n* A maliciously crafted icon pack could overwrite Aegis' internal files if imported, including the vault file (thanks @GICodeWarrior for reporting this issue)",
+      "features": [
+        "Free, open-source 2FA TOTP/HOTP authenticator",
+        "Encrypted vault backups with automatic local export",
+        "Import codes easily from Google Authenticator and others"
+      ],
+      "pros": [
+        "No cloud lock-in",
+        "Biometric and password vault encryption",
+        "Clean grouping and search"
+      ],
+      "cons": [
+        "Manual backup setup needed if switching phones"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "imagetoolbox",
+      "name": "Image Toolbox",
+      "packageName": "ru.tech.imageresizershrinker",
+      "developer": "T8RIN",
+      "repoFullName": "T8RIN/ImageToolbox",
+      "iconUrl": "https://avatars.githubusercontent.com/u/52178347?v=4",
+      "shortDescription": "\ud83d\uddbc\ufe0f Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to fil",
+      "description": "\ud83d\uddbc\ufe0f Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options",
+      "category": "Photography",
+      "tags": [
+        "Photography",
+        "Offline Applications",
+        "Hidden Gems",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "Apache-2.0",
+      "version": "4.2.0",
+      "releaseDate": "2026-09-04",
+      "updatedAt": "2026-12-05",
+      "apkSizeBytes": 117873788,
+      "apkFileName": "image-toolbox-4.2.0-arm64-v8a.apk",
+      "apkDownloadUrl": "https://github.com/T8RIN/ImageToolbox/releases/download/4.2.0/image-toolbox-4.2.0-arm64-v8a.apk",
+      "sha256": "",
+      "minAndroidSdk": 21,
+      "githubStars": 15930,
+      "officialWebsite": "https://github.com/T8RIN/ImageToolbox",
+      "githubUrl": "https://github.com/T8RIN/ImageToolbox",
+      "fdroidUrl": "https://f-droid.org/packages/ru.tech.imageresizershrinker/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/T8RIN/ImageToolbox"
+      ],
+      "permissions": [
+        "READ_MEDIA_IMAGES",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "## What's Changed\n\n### New Features\n\n* Added support for AV2-based AVIF images\n* Added chroma subsampling selection for AVIF and HEIC formats\n* Added VVC encoding support for HEIF format\n* Added Batch Rename tool\n* Added ability to cancel loading in spot heal draw mode by #2944\n* Added ability to use slices in original name filename pattern by #2951\n* Added new filename patterns: Parent Folder, UUID\n* Added ability to move and customize markup layers menu by #2941\n* Added Auto White Balance filter by #2953\n* Added LSB and FD modes for hidden watermarks\n* Added settings to control the cache limit and automatic clearing interval\n* Added ability to make crop overlay undraggable\n* Added a GIF merging tool\n* Added ability to select a folder as an image source by #2961\n* Added the Duplicate Finder tool\n* Added long-press reset for editable slider values\n* Added more formats for color copying\n* Added natural filename sorting, reverse order, and shuffle options to sort button\n* Added quick actions to move items to the start or end of reorder lists\n* Added ability to save custom aspect ratios by #2968\n* Added ability to export barcodes to SVG format by #2978\n* Added",
+      "features": [
+        "Batch image compression, format conversion, EXIF editing and filters",
+        "100% offline processing with 170+ filters, OCR and PDF tools",
+        "Material You dynamic theming"
+      ],
+      "pros": [
+        "Replaces 10 paid photo utility apps",
+        "Completely offline and private",
+        "Frequent feature updates"
+      ],
+      "cons": [
+        "Many tools packed in \u2014 takes a minute to explore"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "breezyweather",
+      "name": "Breezy Weather",
+      "packageName": "org.breezyweather",
+      "developer": "breezy-weather",
+      "repoFullName": "breezy-weather/breezy-weather",
+      "iconUrl": "https://avatars.githubusercontent.com/u/136990641?v=4",
+      "shortDescription": "A feature-rich weather app with good visualizations and more than 50 sources.",
+      "description": "A feature-rich weather app with good visualizations and more than 50 sources.",
+      "category": "Personalization",
+      "tags": [
+        "Personalization",
+        "Android Customization",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "LGPL-3.0",
+      "version": "v6.2.2",
+      "releaseDate": "2026-08-23",
+      "updatedAt": "2026-12-05",
+      "apkSizeBytes": 15737358,
+      "apkFileName": "breezy-weather-arm64-v8a-v6.2.2_standard.apk",
+      "apkDownloadUrl": "https://github.com/breezy-weather/breezy-weather/releases/download/v6.2.2/breezy-weather-arm64-v8a-v6.2.2_standard.apk",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 12233,
+      "officialWebsite": "https://github.com/breezy-weather/breezy-weather",
+      "githubUrl": "https://github.com/breezy-weather/breezy-weather",
+      "fdroidUrl": "https://f-droid.org/packages/org.breezyweather/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/breezy-weather/breezy-weather"
+      ],
+      "permissions": [
+        "INTERNET",
+        "ACCESS_COARSE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "**If you don\u2019t know what to do, download and install `breezy-weather-v6.2.2_standard.apk`, or check [INSTALL instructions](https://github.com/breezy-weather/breezy-weather/blob/main/INSTALL.md) for more details.**\n\n**Improvements and fixes**\n- Main screen - Add precipitation probability to hourly feels like tab\n- Main screen - Make the sun dark instead of bright when the user explicitly asked for dark mode\n\n**Sources**\n- BMKG - Fix refresh errors\n- Met Office (UK) - Fix shifted day sequence in locations with a different timezone than UTC\n- NCEI - Fix parsing error\n\n**Technical**\n- [Breezy Update Notifier] Fix broadcast when the location list is changed from the app\n\n**Translations**\n- Initial translation for Creoles and pidgins (English based) (En Oh)\n- Initial translation for Hawaiian (En Oh)\n- Initial translation for Kannada (Vinay)\n- Initial translation for Urdu (haseebwt)\n- Translations updated\n\n---\n\n### Checksums\n| Flavor   | Variant     | SHA-256                                |\n|----------|-------------|----------------------------------------|\n| Standard | Universal   | 20a33a588e884257ab9329fee794d30a9d15ea067f64302c70c69c9adc3c6309        |\n| St",
+      "features": [
+        "Material Design weather app with animated cards and widgets",
+        "Multiple weather data providers including Open-Meteo",
+        "Air quality, pollen, UV index and radar alerts"
+      ],
+      "pros": [
+        "Beautiful smooth animations",
+        "Zero ads or trackers",
+        "Rich home-screen widgets"
+      ],
+      "cons": [
+        "Requires internet for forecast updates"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": false,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "fossifygallery",
+      "name": "Fossify Gallery",
+      "packageName": "org.fossify.gallery",
+      "developer": "FossifyOrg",
+      "repoFullName": "FossifyOrg/Gallery",
+      "iconUrl": "https://avatars.githubusercontent.com/u/152776864?v=4",
+      "shortDescription": "Browse your memories without any interruptions with this photo and video gallery",
+      "description": "Browse your memories without any interruptions with this photo and video gallery",
+      "category": "Photography",
+      "tags": [
+        "Photography",
+        "Offline Applications",
+        "Privacy & Security",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "1.14.3",
+      "releaseDate": "2026-11-21",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 38543199,
+      "apkFileName": "gallery-50-foss-release.apk",
+      "apkDownloadUrl": "https://github.com/FossifyOrg/Gallery/releases/download/1.14.3/gallery-50-foss-release.apk",
+      "sha256": "",
+      "minAndroidSdk": 26,
+      "githubStars": 3981,
+      "officialWebsite": "https://www.fossify.org",
+      "githubUrl": "https://github.com/FossifyOrg/Gallery",
+      "fdroidUrl": "https://f-droid.org/packages/org.fossify.gallery/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/FossifyOrg/Gallery"
+      ],
+      "permissions": [
+        "READ_MEDIA_IMAGES",
+        "READ_MEDIA_VIDEO"
+      ],
+      "changelog": "### Changed\n\n- Updated translations\n\n**Full Changelog:** https://github.com/FossifyOrg/Gallery/compare/1.14.2...1.14.3",
+      "features": [
+        "Fast offline photo and video gallery with built-in editor",
+        "Hide folders with PIN/pattern/fingerprint lock",
+        "Zero internet access and no ads"
+      ],
+      "pros": [
+        "Extremely lightweight and fast",
+        "Privacy-first successor to Simple Gallery",
+        "Supports RAW, SVG, GIF and panoramic media"
+      ],
+      "cons": [
+        "No cloud photo backup"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "antennapod",
+      "name": "AntennaPod",
+      "packageName": "de.danoeh.antennapod",
+      "developer": "AntennaPod",
+      "repoFullName": "AntennaPod/AntennaPod",
+      "iconUrl": "https://avatars.githubusercontent.com/u/10713470?v=4",
+      "shortDescription": "A podcast manager for Android",
+      "description": "A podcast manager for Android",
+      "category": "Audio Tools",
+      "tags": [
+        "Audio Tools",
+        "Offline Applications",
+        "Education",
+        "Open Source"
+      ],
+      "sourceType": "F-Droid",
+      "license": "GPL-3.0",
+      "version": "3.13.0",
+      "releaseDate": "2026-11-22",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "",
+      "sha256": "",
+      "minAndroidSdk": 21,
+      "githubStars": 8424,
+      "officialWebsite": "https://antennapod.org",
+      "githubUrl": "https://github.com/AntennaPod/AntennaPod",
+      "fdroidUrl": "https://f-droid.org/packages/de.danoeh.antennapod/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/AntennaPod/AntennaPod"
+      ],
+      "permissions": [
+        "INTERNET",
+        "FOREGROUND_SERVICE",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "- Enable bottom navigation for all existing users (@ByteHamster)\n- Add metadata support for additional file formats (@ByteHamster)\n- Allow to protect \u2018add feed\u2019 screen with a password (parental control) (@mpollmeier, @ByteHamster)\n- Add swipe in queue actions: move to top/bottom and share (@edmondlafay)\n- Support widget resizing (@ByteHamster)\n- Improve filter dialog (@thiagotpadrao) and synchronization setup UX (@Manoj19636)\n- Plus the usual assortment of bug fixes & improvements!",
+      "features": [
+        "Open-source podcast player with RSS and OPML support",
+        "Offline episode queue, sleep timer and variable playback speed",
+        "Community-funded with zero tracking"
+      ],
+      "pros": [
+        "No account required",
+        "Auto-download and storage cleanup rules",
+        "Great Android Auto support"
+      ],
+      "cons": [
+        "Cross-device sync requires Nextcloud or gpodder"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "ankidroid",
+      "name": "AnkiDroid",
+      "packageName": "com.ichi2.anki",
+      "developer": "ankidroid",
+      "repoFullName": "ankidroid/Anki-Android",
+      "iconUrl": "https://avatars.githubusercontent.com/u/3320903?v=4",
+      "shortDescription": "AnkiDroid: Anki flashcards on Android. Your secret trick to achieve superhuman information retention.",
+      "description": "AnkiDroid: Anki flashcards on Android. Your secret trick to achieve superhuman information retention.",
+      "category": "Education",
+      "tags": [
+        "Education",
+        "Offline Applications",
+        "Productivity",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v2.25.3",
+      "releaseDate": "2026-10-17",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 41173951,
+      "apkFileName": "AnkiDroid-2.25.3-arm64-v8a.apk",
+      "apkDownloadUrl": "https://github.com/ankidroid/Anki-Android/releases/download/v2.25.3/AnkiDroid-2.25.3-arm64-v8a.apk",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 12383,
+      "officialWebsite": "https://github.com/ankidroid/Anki-Android",
+      "githubUrl": "https://github.com/ankidroid/Anki-Android",
+      "fdroidUrl": "https://f-droid.org/packages/com.ichi2.anki/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/ankidroid/Anki-Android"
+      ],
+      "permissions": [
+        "INTERNET",
+        "RECORD_AUDIO",
+        "VIBRATE"
+      ],
+      "changelog": "> [!IMPORTANT]\n> GitHub does not auto-update apps\n\n\n## For regular users\n\nInstall `arm64-v8a` from the **Assets** section below. If it fails to install, use `Parallel.A`.\n\n`Parallel` builds install side-by-side with the main APK, allowing you to use different settings and profiles (via the `AnkiDroid directory` advanced setting and a different AnkiWeb login).\n\n\n## For testers\n\nThe builds with `full`, `play` and `amazon` are useful for testing our builds for different app stores:\n\n- **`full`**: F-Droid & GitHub `Parallel` apks\n- **`play`**: Google Play - does not have `MANAGE_EXTERNAL_STORAGE` permission as it is forbidden by Google, on uninstall the user is invited to delete data.\n- **`amazon`**: Amazon - currently same as full, historically removed `CAMERA` permission\n\n\n## ABI variants\n\nWe perform ABI splits to reduce APK size. In rare cases, a phone may not be using the `arm64-v8a` ABI. You can find your phone's ABI using [kamgurgul/cpu-info](https://github.com/kamgurgul/cpu-info). If disk space isn't an issue, use the `full` apk.",
+      "features": [
+        "Spaced-repetition flashcards for exams, coding and languages",
+        "Full offline study with optional AnkiWeb cloud sync",
+        "Supports audio, LaTeX, images and FSRS scheduling"
+      ],
+      "pros": [
+        "Proven memory science (FSRS)",
+        "Thousands of free community decks",
+        "Works completely offline"
+      ],
+      "cons": [
+        "Interface is utilitarian until customized"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "shizuku",
+      "name": "Shizuku",
+      "packageName": "moe.shizuku.privileged.api",
+      "developer": "RikkaApps",
+      "repoFullName": "RikkaApps/Shizuku",
+      "iconUrl": "https://avatars.githubusercontent.com/u/31959043?v=4",
+      "shortDescription": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
+      "description": "Using system APIs directly with adb/root privileges from normal apps through a Java process started with app_process.",
+      "category": "Android Customization",
+      "tags": [
+        "Android Customization",
+        "Developer Tools",
+        "Automation",
+        "Hidden Gems"
+      ],
+      "sourceType": "GitHub",
+      "license": "Apache-2.0",
+      "version": "v13.6.0",
+      "releaseDate": "2025-05-25",
+      "updatedAt": "2025-06-18",
+      "apkSizeBytes": 2571773,
+      "apkFileName": "shizuku-v13.6.0.r1086.2650830c-release.apk",
+      "apkDownloadUrl": "https://github.com/RikkaApps/Shizuku/releases/download/v13.6.0/shizuku-v13.6.0.r1086.2650830c-release.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 35577,
+      "officialWebsite": "https://github.com/RikkaApps/Shizuku",
+      "githubUrl": "https://github.com/RikkaApps/Shizuku",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/RikkaApps/Shizuku"
+      ],
+      "permissions": [
+        "INTERNET",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "## What's Changed\n- Support Android16 QPR1\n- Support auto start without root on Android13+ when connected to a trusted WiFi\n- Update the start command\n```sh\npm_path=$(pm path moe.shizuku.privileged.api) && apk_path=${pm_path#package:} && $(dirname $apk_path)/lib/*/libshizuku.so\n```\nYou can copy `libshizuku.so` file to any executable location, such as /data/local/tmp/shizuku\n\n**Full Changelog**: https://github.com/RikkaApps/Shizuku/compare/v13.5.4...v13.6.0",
+      "features": [
+        "Lets supported apps access system APIs safely via Wireless Debugging",
+        "Unlock advanced customization, debloating and backup tools without root",
+        "Clear per-app permission control"
+      ],
+      "pros": [
+        "No root or unlocked bootloader required on Android 11+",
+        "Trusted foundation for power-user tools",
+        "Tiny footprint"
+      ],
+      "cons": [
+        "Needs re-activation via Wireless Debugging after reboot"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "rethinkdns",
+      "name": "RethinkDNS",
+      "packageName": "com.celzero.bravedns",
+      "developer": "celzero",
+      "repoFullName": "celzero/rethink-app",
+      "iconUrl": "https://avatars.githubusercontent.com/u/68689239?v=4",
+      "shortDescription": "DNS over HTTPS / DNS over Tor / DNSCrypt client, WireGuard proxifier, firewall, and connection tracker for Android.",
+      "description": "DNS over HTTPS / DNS over Tor / DNSCrypt client, WireGuard proxifier, firewall, and connection tracker for Android.",
+      "category": "Privacy & Security",
+      "tags": [
+        "Privacy & Security",
+        "Hidden Gems",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "Apache-2.0",
+      "version": "v0.5.8",
+      "releaseDate": "2026-10-13",
+      "updatedAt": "2026-12-03",
+      "apkSizeBytes": 31780409,
+      "apkFileName": "rethink-70-arm64-v8a.apk",
+      "apkDownloadUrl": "https://github.com/celzero/rethink-app/releases/download/v0.5.8/rethink-70-arm64-v8a.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 6050,
+      "officialWebsite": "https://rethinkfirewall.com/",
+      "githubUrl": "https://github.com/celzero/rethink-app",
+      "fdroidUrl": "https://f-droid.org/packages/com.celzero.bravedns/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/celzero/rethink-app"
+      ],
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "FOREGROUND_SERVICE"
+      ],
+      "changelog": "### \ud83c\udf0d Lok 3\n\n- _New_: Tasker/Macrodroid intents to automate start, stop, pause, resume *Advanced* mode WireGuards.\n- _New_: *Configure -> Settings -> Packet capture* auto-turn off, auto-truncation, and manual delete option for `.pcap` captures.\n- _New_: *Configure -> DNS -> Use System DNS on Captive Portals* to only use *System DNS* to get past captive portals auth.\n- _New_: *IzzyOnDroid* flavour with a different package name (`com.celzero.bravedns.izzy`) to F-Droid (`com.celzero.bravedns`).\n- _Improvement_: Reduced power use. Down from 5% - 10% to 2% to 3% in our tests.\n- _Improvement_: Quick setting to bypass apps from RPN.\n- _UI_: In *Advanced* mode, warn when client connects to the same WireGuard peer multiple times.\n- _UI_: Text clipping issues on some devices.\n- _Fix_: Handling of post-purchase device authorization and pre-purchase errors for RPN.\n\nNote: *This is a fast-follow release, the last major release was [v057](https://github.com/celzero/rethink-app/releases/tag/v0.5.7).*",
+      "features": [
+        "On-device firewall, DNS-over-HTTPS and WireGuard manager",
+        "Per-app network rules and live connection logs",
+        "No root required (uses local Android VPN API)"
+      ],
+      "pros": [
+        "Deep visibility into which apps phone home",
+        "Customizable DNS blocklists",
+        "100% open source"
+      ],
+      "cons": [
+        "Occupies Android's single VPN slot"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": true,
+      "isOfflineCapable": false,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "pocketpal",
+      "name": "PocketPal AI",
+      "packageName": "com.pocketpalai",
+      "developer": "a-ghorbani",
+      "repoFullName": "a-ghorbani/pocketpal-ai",
+      "iconUrl": "https://avatars.githubusercontent.com/u/11278140?v=4",
+      "shortDescription": "An app that brings language models directly to your phone.",
+      "description": "An app that brings language models directly to your phone.",
+      "category": "AI Applications",
+      "tags": [
+        "AI Applications",
+        "AI Tools",
+        "Offline Applications",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "MIT",
+      "version": "v1.25.1",
+      "releaseDate": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "apkSizeBytes": 304898776,
+      "apkFileName": "app-prod-release.apk",
+      "apkDownloadUrl": "https://github.com/a-ghorbani/pocketpal-ai/releases/download/v1.25.1/app-prod-release.apk",
+      "sha256": "",
+      "minAndroidSdk": 26,
+      "githubStars": 10054,
+      "officialWebsite": "https://github.com/a-ghorbani/pocketpal-ai",
+      "githubUrl": "https://github.com/a-ghorbani/pocketpal-ai",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/a-ghorbani/pocketpal-ai"
+      ],
+      "permissions": [
+        "INTERNET",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "## What's Changed\n* [Bug]: Hexagon models fail to load on Snapdragon 8 Gen 2 in 1.25.0 by @pocketpal-dev-team[bot] in https://github.com/a-ghorbani/pocketpal-ai/pull/1125\n\n\n**Full Changelog**: https://github.com/a-ghorbani/pocketpal-ai/compare/v1.25.0...v1.25.1",
+      "features": [
+        "Run local GGUF language models directly on your Android phone",
+        "Works completely offline after downloading a model",
+        "Configurable system prompts, temperature and model benchmarks"
+      ],
+      "pros": [
+        "100% private on-device AI chat",
+        "No subscription or API key needed",
+        "Great with 1B\u20133B quantized models on 4GB+ phones"
+      ],
+      "cons": [
+        "Larger models require 6GB\u20138GB RAM and storage space"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "chatterui",
+      "name": "ChatterUI",
+      "packageName": "com.chatterui",
+      "developer": "Vali-98",
+      "repoFullName": "Vali-98/ChatterUI",
+      "iconUrl": "https://avatars.githubusercontent.com/u/137794480?v=4",
+      "shortDescription": "A frontend for running models on mobile or connecting to your preferred API providers.",
+      "description": "A frontend for running models on mobile or connecting to your preferred API providers.",
+      "category": "AI Tools",
+      "tags": [
+        "AI Tools",
+        "AI Applications",
+        "Offline Applications",
+        "Hidden Gems"
+      ],
+      "sourceType": "GitHub",
+      "license": "AGPL-3.0",
+      "version": "v0.10.0",
+      "releaseDate": "2026-09-22",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 66035707,
+      "apkFileName": "ChatterUI_v0.10.1.apk",
+      "apkDownloadUrl": "https://github.com/Vali-98/ChatterUI/releases/download/v0.10.0/ChatterUI_v0.10.1.apk",
+      "sha256": "",
+      "minAndroidSdk": 26,
+      "githubStars": 2969,
+      "officialWebsite": "https://github.com/Vali-98/ChatterUI",
+      "githubUrl": "https://github.com/Vali-98/ChatterUI",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/Vali-98/ChatterUI"
+      ],
+      "permissions": [
+        "INTERNET",
+        "READ_EXTERNAL_STORAGE"
+      ],
+      "changelog": "# v0.10.0\n\nThis is a cumulative update for all 0.10.0-beta builds.\n\n#### Features:\n\n* **Internationalization (i18n)**\n\n  * ChatterUI now supports translation files for the primary UI.\n  * Supported languages:\n\n    * `en`\n    * `zh`\n    * `ru`\n    * `in`\n  * You can override the language in `Settings` > `Set Language`.\n  * Refer to #559 if you want to contribute your own language!\n  * *Disclaimer: A lot of machine translation was used, so translations may not always be contextually correct.*\n\n* **Author Notes** - Allows you to inject guidance text at a specific depth. Notes can be stored per chat, character, or globally.\n\n* **Lorebooks** - Adds a popular RAG system that uses keyword searches to add additional context and descriptions.\n\n  * Adds a new Data Source path in the navigation for Lorebooks and future Data Source features.\n  * Lorebooks can be imported from JSON files or created manually.\n\n* **Character Links** - You can now link specific configs to load when a character is loaded. This covers:\n\n  * User cards\n  * Sampler configs\n  * Formatting configs\n  * Connection configs\n\n* **Custom API Fields** - You can now add custom fields to API requ",
+      "features": [
+        "Flexible local & API-connected LLM chat frontend for Android",
+        "Supports local GGUF models plus OpenAI-compatible endpoints",
+        "Custom personas, chat branching and sampler controls"
+      ],
+      "pros": [
+        "Works both offline and with custom APIs",
+        "Active open-source updates",
+        "Full parameter tuning"
+      ],
+      "cons": [
+        "Power-user settings can feel dense at first"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "cromite",
+      "name": "Cromite Browser",
+      "packageName": "org.cromite.cromite",
+      "developer": "uazo",
+      "repoFullName": "uazo/cromite",
+      "iconUrl": "https://avatars.githubusercontent.com/u/29201891?v=4",
+      "shortDescription": "Cromite a Bromite fork with ad blocking and privacy enhancements; take back your browser!",
+      "description": "Cromite a Bromite fork with ad blocking and privacy enhancements; take back your browser!",
+      "category": "Browsers",
+      "tags": [
+        "Browsers",
+        "Privacy & Security",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a",
+      "releaseDate": "2026-09-15",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 323809949,
+      "apkFileName": "arm64_ChromePublic.apk",
+      "apkDownloadUrl": "https://github.com/uazo/cromite/releases/download/v153.0.8010.37-11507ac1061b5ea227806f5e84db5a57df6ccf6a/arm64_ChromePublic.apk",
+      "sha256": "",
+      "minAndroidSdk": 26,
+      "githubStars": 8578,
+      "officialWebsite": "https://www.cromite.org/",
+      "githubUrl": "https://github.com/uazo/cromite",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/uazo/cromite"
+      ],
+      "permissions": [
+        "INTERNET",
+        "ACCESS_NETWORK_STATE",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "https://github.com/uazo/cromite/issues/3040#issuecomment-5679359966",
+      "features": [
+        "Privacy-hardened Chromium browser with built-in adblock",
+        "Anti-fingerprinting protections and UserScripts support",
+        "Fast rendering engine with modern web compatibility"
+      ],
+      "pros": [
+        "Fast Chromium speed without Google telemetry",
+        "Built-in ad and tracker blocking",
+        "Supports extensions/userscripts"
+      ],
+      "cons": [
+        "Larger APK download (~100MB+ due to Chromium engine)"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": false,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "joplin",
+      "name": "Joplin",
+      "packageName": "net.cozic.joplin",
+      "developer": "laurent22",
+      "repoFullName": "laurent22/joplin",
+      "iconUrl": "https://avatars.githubusercontent.com/u/1285584?v=4",
+      "shortDescription": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
+      "description": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
+      "category": "Productivity",
+      "tags": [
+        "Productivity",
+        "Offline Applications",
+        "Privacy & Security",
+        "Open Source"
+      ],
+      "sourceType": "F-Droid",
+      "license": "Open Source (See Repo)",
+      "version": "v3.7.24",
+      "releaseDate": "2026-11-19",
+      "updatedAt": "2026-12-05",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 57473,
+      "officialWebsite": "https://joplinapp.org",
+      "githubUrl": "https://github.com/laurent22/joplin",
+      "fdroidUrl": "https://f-droid.org/packages/net.cozic.joplin/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/laurent22/joplin"
+      ],
+      "permissions": [
+        "INTERNET",
+        "CAMERA",
+        "RECORD_AUDIO"
+      ],
+      "changelog": "- Improved: Add a first-class OpenAI provider using the Responses API (#16864) (#16450 by [@Rygaa](https://github.com/Rygaa))\n- Improved: Create the application authorisation ID in one place (79d954a)\n- Improved: Prioritize local changes to sync info over values with unchanged far-future remote timestamps (2624b35 by Henry Heino)\n- Improved: Sync/E2EE: Avoid propagating share/publish status until an item has decrypted (b6692eb by Henry Heino)\n- Fixed: Fix ENEX import failing when an unescaped ampersand is directly followed by a tag (e5ed69a)\n- Fixed: Fix crash when a semantic search result is open in a secondary window (#17085)\n- Security: Add UI to allow validating public key fingerprints when sharing notebooks (3fd2f2f by Henry Heino)\n- Security: Ask for confirmation before disabling E2EE (f4447dd by Henry Heino)\n- Security: Detect and allow recovering from invalid public-private key pairs (27944cf by Henry Heino)\n- Security: Disable unencrypted uploads by default when E2EE is enabled (cfce373 by Henry Heino)\n- Security: Fix SQL injection in data API (64522e0 by Henry Heino)\n- Security: Harden master key loading, add new encryption method forward compatibility (46c5442",
+      "features": [
+        "Markdown notes, checklists and notebooks with end-to-end encryption",
+        "Offline-first storage with optional WebDAV, Nextcloud or Dropbox sync",
+        "Full-text search, tags and attachment support"
+      ],
+      "pros": [
+        "You own your notes in standard Markdown",
+        "Strong E2E encryption option",
+        "Cross-platform desktop and mobile apps"
+      ],
+      "cons": [
+        "Sync configuration takes a few steps"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "kdeconnect",
+      "name": "KDE Connect",
+      "packageName": "org.kde.kdeconnect_tp",
+      "developer": "KDE",
+      "repoFullName": "KDE/kdeconnect-android",
+      "iconUrl": "https://avatars.githubusercontent.com/u/14312869?v=4",
+      "shortDescription": "Native Android port of the KDE Connect Qt app",
+      "description": "Native Android port of the KDE Connect Qt app",
+      "category": "Communication",
+      "tags": [
+        "Communication",
+        "Productivity",
+        "Automation",
+        "Open Source"
+      ],
+      "sourceType": "F-Droid",
+      "license": "GPL-2.0",
+      "version": "1.37.5",
+      "releaseDate": "2026-12-05",
+      "updatedAt": "2026-12-05",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 1540,
+      "officialWebsite": "https://invent.kde.org/network/kdeconnect-android",
+      "githubUrl": "https://github.com/KDE/kdeconnect-android",
+      "fdroidUrl": "https://f-droid.org/packages/org.kde.kdeconnect_tp/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/KDE/kdeconnect-android"
+      ],
+      "permissions": [
+        "INTERNET",
+        "ACCESS_WIFI_STATE",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "Verified upstream release 1.37.5 from KDE/kdeconnect-android.",
+      "features": [
+        "Sync clipboard, notifications, SMS and files between Android and PC",
+        "Use phone as wireless touchpad, presenter remote and media controller",
+        "Works over local Wi-Fi with TLS encryption"
+      ],
+      "pros": [
+        "Makes Android + PC feel seamlessly integrated",
+        "Zero cloud accounts needed",
+        "Works on Linux, Windows and macOS"
+      ],
+      "cons": [
+        "Needs companion desktop app on PC"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "lawnchair",
+      "name": "Lawnchair",
+      "packageName": "app.lawnchair",
+      "developer": "LawnchairLauncher",
+      "repoFullName": "LawnchairLauncher/lawnchair",
+      "iconUrl": "https://avatars.githubusercontent.com/u/34144436?v=4",
+      "shortDescription": "No clever tagline needed.",
+      "description": "No clever tagline needed.",
+      "category": "Personalization",
+      "tags": [
+        "Personalization",
+        "Android Customization",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "Open Source (See Repo)",
+      "version": "1.2.0.1884",
+      "releaseDate": "2018-07-23",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 4252894,
+      "apkFileName": "Lawnchair-1.2.0.1884.apk",
+      "apkDownloadUrl": "https://github.com/LawnchairLauncher/lawnchair/releases/download/1.2.0.1884/Lawnchair-1.2.0.1884.apk",
+      "sha256": "",
+      "minAndroidSdk": 26,
+      "githubStars": 14087,
+      "officialWebsite": "https://lawnchair.app",
+      "githubUrl": "https://github.com/LawnchairLauncher/lawnchair",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/LawnchairLauncher/lawnchair"
+      ],
+      "permissions": [
+        "QUERY_ALL_PACKAGES",
+        "SET_WALLPAPER"
+      ],
+      "changelog": "This is the final release for Lawnchair v1.",
+      "features": [
+        "Smooth open-source Pixel-style launcher with deep customization",
+        "Custom icon packs, grids, themed icons and app drawer folders",
+        "Fluid animations built on AOSP Launcher3"
+      ],
+      "pros": [
+        "Clean and fast home screen experience",
+        "Ad-free open source",
+        "Extensive theming controls"
+      ],
+      "cons": [
+        "QuickSwitch gesture integration requires root on some ROMs"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "ppsspp",
+      "name": "PPSSPP Emulator",
+      "packageName": "org.ppsspp.ppsspp",
+      "developer": "hrydgard",
+      "repoFullName": "hrydgard/ppsspp",
+      "iconUrl": "https://avatars.githubusercontent.com/u/130929?v=4",
+      "shortDescription": "A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6d",
+      "description": "A PSP emulator for Android, Windows, Mac, Linux and iOS, written in C++. Want to contribute? Join us on Discord at https://discord.gg/5NJB6dD or just send pull requests / issues.",
+      "category": "Gaming Tools",
+      "tags": [
+        "Gaming Tools",
+        "Offline Applications",
+        "Open Source"
+      ],
+      "sourceType": "F-Droid",
+      "license": "Open Source (See Repo)",
+      "version": "v1.20.4",
+      "releaseDate": "2026-05-16",
+      "updatedAt": "2026-12-05",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 15046,
+      "officialWebsite": "https://www.ppsspp.org",
+      "githubUrl": "https://github.com/hrydgard/ppsspp",
+      "fdroidUrl": "https://f-droid.org/packages/org.ppsspp.ppsspp/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/hrydgard/ppsspp"
+      ],
+      "permissions": [
+        "READ_EXTERNAL_STORAGE",
+        "VIBRATE"
+      ],
+      "changelog": "PPSSPP is a cross-platform PSP emulator. Visit PPSSPP [official website](https://ppsspp.org) for a [full changelog](https://ppsspp.org/index.html#news) as well as the [downloads section](https://ppsspp.org/downloads.html) for other platforms.",
+      "features": [
+        "High-performance open-source PSP emulator with Vulkan & OpenGL",
+        "Upscale your own legally dumped game backups to HD with save states",
+        "External controller support and customizable touch controls"
+      ],
+      "pros": [
+        "Runs smoothly even on budget 4GB RAM Android phones",
+        "Active open-source development",
+        "Zero ads"
+      ],
+      "cons": [
+        "Does not include games \u2014 users provide their own backups"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "thunderbird",
+      "name": "Thunderbird for Android",
+      "packageName": "net.thunderbird.android",
+      "developer": "thunderbird",
+      "repoFullName": "thunderbird/thunderbird-android",
+      "iconUrl": "https://avatars.githubusercontent.com/u/15187237?v=4",
+      "shortDescription": "Thunderbird for Android \u2013 Open Source Email App for Android (fka K-9 Mail)",
+      "description": "Thunderbird for Android \u2013 Open Source Email App for Android (fka K-9 Mail)",
+      "category": "Communication",
+      "tags": [
+        "Communication",
+        "Productivity",
+        "Privacy & Security",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "Apache-2.0",
+      "version": "THUNDERBIRD_26_0",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-04",
+      "apkSizeBytes": 11754664,
+      "apkFileName": "thunderbird-26.0.apk",
+      "apkDownloadUrl": "https://github.com/thunderbird/thunderbird-android/releases/download/THUNDERBIRD_26_0/thunderbird-26.0.apk",
+      "sha256": "",
+      "minAndroidSdk": 21,
+      "githubStars": 14341,
+      "officialWebsite": "https://thunderbird.net/mobile",
+      "githubUrl": "https://github.com/thunderbird/thunderbird-android",
+      "fdroidUrl": "https://f-droid.org/packages/net.thunderbird.android/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/thunderbird/thunderbird-android"
+      ],
+      "permissions": [
+        "INTERNET",
+        "POST_NOTIFICATIONS",
+        "RECEIVE_BOOT_COMPLETED"
+      ],
+      "changelog": "New:\n- Remote feature flags can be viewed and managed in General Settings (#11457)\n\n\nChanged:\n- Android 6 is no longer supported; Android 7 or newer is required (#11545)\n- Manage Folders settings moved from account drawer to Account settings under Folders (#11679)\n- Folder display, sync, and notification settings are split into separate menus (#11763)\n- Modernized &#39;Sending Mail&#39; settings screen (#11041)\n\n\nFixed:\n- Thunderbird for Android could crash when opening the message view (#11869)\n- Thunderbird for Android crashed when the unread widget updated related account data (#11900)\n- Some HTML emails with malformed markup were not parsed or displayed correctly (#11877)\n- Account profile avatars were not imported from K-9 Mail (#10864)\n\n\nContributors:\n* Thanks to: @coreycb, @dandarnell, @dani-zilla, @dougsparling, @itsSiide, @JustNotesa, @rafaeltonholo, @shamim-emon, @stephenking314, @wmontwe\n\n**Full Changelog**: https://github.com/thunderbird/thunderbird-android/compare/THUNDERBIRD_25_0...THUNDERBIRD_26_0",
+      "features": [
+        "Unified multi-account email client supporting IMAP, POP3 and JMAP",
+        "OpenPGP email encryption support via OpenKeychain",
+        "Privacy-focused with zero ad profiling"
+      ],
+      "pros": [
+        "Backed by Mozilla/MZLA community",
+        "Easy QR import from Thunderbird Desktop",
+        "Clean Material 3 redesign"
+      ],
+      "cons": [
+        "No built-in calendar yet"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": true,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "keymapper",
+      "name": "Key Mapper",
+      "packageName": "io.github.sds100.keymapper",
+      "developer": "keymapperorg",
+      "repoFullName": "keymapperorg/KeyMapper",
+      "iconUrl": "https://avatars.githubusercontent.com/u/99093087?v=4",
+      "shortDescription": "An Android app to remap the buttons on your devices",
+      "description": "An Android app to remap the buttons on your devices",
+      "category": "Automation",
+      "tags": [
+        "Automation",
+        "Android Customization",
+        "Hidden Gems",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v4.7.2",
+      "releaseDate": "2026-11-25",
+      "updatedAt": "2026-11-27",
+      "apkSizeBytes": 15073006,
+      "apkFileName": "keymapper-4.7.2-foss.apk",
+      "apkDownloadUrl": "https://github.com/keymapperorg/KeyMapper/releases/download/v4.7.2/keymapper-4.7.2-foss.apk",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 2902,
+      "officialWebsite": "https://keymapper.app",
+      "githubUrl": "https://github.com/keymapperorg/KeyMapper",
+      "fdroidUrl": "https://f-droid.org/packages/io.github.sds100.keymapper/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/keymapperorg/KeyMapper"
+      ],
+      "permissions": [
+        "BIND_ACCESSIBILITY_SERVICE",
+        "VIBRATE"
+      ],
+      "changelog": "\u2022 Variables: add to, subtract from or set variables\n\u2022 Custom key map names and sort key maps by name\n\u2022 Do Not Disturb constraint\n\u2022 Broadcast whether mappings are paused so other apps can respond\n\u2022 Undo and redo changes when configuring a key map\n\u2022 Expert Mode and floating button fixes\n\u2022 Many other bug fixes and improvements\n\n\ud83d\udcd6 View the complete changelog at: http://keymapper.app/changelog",
+      "features": [
+        "Remap volume buttons, fingerprint gestures and Bluetooth keys",
+        "Trigger macros, launch apps, toggle flashlight or send intents",
+        "Works offline without root"
+      ],
+      "pros": [
+        "Super versatile hardware automation",
+        "Completely free and open source",
+        "Supports multi-key combos and long press"
+      ],
+      "cons": [
+        "Requires Accessibility Service permission to intercept keys"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "kiwix",
+      "name": "Kiwix Offline Wiki",
+      "packageName": "org.kiwix.kiwixmobile",
+      "developer": "kiwix",
+      "repoFullName": "kiwix/kiwix-android",
+      "iconUrl": "https://avatars.githubusercontent.com/u/826219?v=4",
+      "shortDescription": "Kiwix for Android",
+      "description": "Kiwix for Android",
+      "category": "Offline Applications",
+      "tags": [
+        "Offline Applications",
+        "Education",
+        "Hidden Gems",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "4.0.1",
+      "releaseDate": "2026-11-18",
+      "updatedAt": "2026-12-05",
+      "apkSizeBytes": 33112485,
+      "apkFileName": "app-arm64-v8a-standalone.apk",
+      "apkDownloadUrl": "https://github.com/kiwix/kiwix-android/releases/download/4.0.1/app-arm64-v8a-standalone.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 1583,
+      "officialWebsite": "https://android.kiwix.org",
+      "githubUrl": "https://github.com/kiwix/kiwix-android",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/kiwix/kiwix-android"
+      ],
+      "permissions": [
+        "INTERNET",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "* Re-enabled publishing to F-Droid and IzzyOnDroid, which was blocked by the Play Store's In-App Review API dependency. (@MohitMaliFtechiz https://github.com/kiwix/kiwix-android/pull/5294)\n* App ignored the previously configured language setting after installing/upgrading to 4.0.0, defaulting to the device's system language instead. (@harshsomankar123-tech https://github.com/kiwix/kiwix-android/pull/5291)\n* Screen readers (TalkBack) read out confusing numbers mixed into button and item labels. (@itsmunzir https://github.com/kiwix/kiwix-android/pull/5274)",
+      "features": [
+        "Read full Wikipedia, StackExchange, TED Talks and MDN docs completely offline",
+        "Compressed ZIM archive library with fast full-text search",
+        "Lifesaver for travel, low-network areas and students"
+      ],
+      "pros": [
+        "Entire knowledge bases in your pocket without internet",
+        "Open ZIM format",
+        "Free and ad-free"
+      ],
+      "cons": [
+        "Full Wikipedia ZIM packs take significant storage"
+      ],
+      "isFeatured": true,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "acode",
+      "name": "Acode Editor",
+      "packageName": "com.foxdebug.acodefree",
+      "developer": "Acode-Foundation",
+      "repoFullName": "Acode-Foundation/Acode",
+      "iconUrl": "https://avatars.githubusercontent.com/u/190915915?v=4",
+      "shortDescription": "Acode - powerful text/code editor for android/ios",
+      "description": "Acode - powerful text/code editor for android/ios",
+      "category": "Developer Tools",
+      "tags": [
+        "Developer Tools",
+        "Offline Applications",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "MIT",
+      "version": "v1.13.8",
+      "releaseDate": "2026-12-04",
+      "updatedAt": "2026-12-05",
+      "apkSizeBytes": 21497798,
+      "apkFileName": "app-fdroid.apk",
+      "apkDownloadUrl": "https://github.com/Acode-Foundation/Acode/releases/download/v1.13.8/app-fdroid.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 8049,
+      "officialWebsite": "https://acode.app",
+      "githubUrl": "https://github.com/Acode-Foundation/Acode",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/Acode-Foundation/Acode"
+      ],
+      "permissions": [
+        "INTERNET",
+        "READ_EXTERNAL_STORAGE"
+      ],
+      "changelog": "## What's Changed\n* i18n(id): Update new strings translation by @claycuy in https://github.com/Acode-Foundation/Acode/pull/2895\n* Translation: Update hu-hu.json by @summoner001 in https://github.com/Acode-Foundation/Acode/pull/2893\n* feat: add official fileIcons API and Icon pack setting by @bajrangCoder in https://github.com/Acode-Foundation/Acode/pull/2887\n* feat: enable r8 minification by @RohitKushvaha01 in https://github.com/Acode-Foundation/Acode/pull/2891\n* Translation: Update hu-hu.json by @summoner001 in https://github.com/Acode-Foundation/Acode/pull/2903\n* feat: plugin quicktool adapter by @deadlyjack in https://github.com/Acode-Foundation/Acode/pull/2898\n* fix(editor): make fold all reliable for large files by @bajrangCoder in https://github.com/Acode-Foundation/Acode/pull/2912\n* chore: add Azerbaijani (az) translation by @jamalkamaladdin in https://github.com/Acode-Foundation/Acode/pull/2918\n* Update zh-cn.json and zh-hant.json by @LaunchLee in https://github.com/Acode-Foundation/Acode/pull/2914\n* fix: resolve @codemirror/lsp-client from git submodule by @RohitKushvaha01 in https://github.com/Acode-Foundation/Acode/pull/2901\n* feat(editor): enable GFM syntax for Markdow",
+      "features": [
+        "Lightweight mobile code editor for HTML, CSS, JS, Python and more",
+        "Live HTML preview, Git/FTP integration and plugin ecosystem",
+        "Syntax highlighting for 100+ languages"
+      ],
+      "pros": [
+        "Fast editing on Android phones",
+        "Extensible via plugins",
+        "Pairs great with Termux"
+      ],
+      "cons": [
+        "Some pro plugins are optional paid add-ons"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "droidify",
+      "name": "Droid-ify",
+      "packageName": "com.looker.droidify",
+      "developer": "Droid-ify",
+      "repoFullName": "Droid-ify/client",
+      "iconUrl": "https://avatars.githubusercontent.com/u/123971387?v=4",
+      "shortDescription": "Clutterfree F-Droid client, [mirror] https://codeberg.org/droidify/client",
+      "description": "Clutterfree F-Droid client, [mirror] https://codeberg.org/droidify/client",
+      "category": "Hidden Gems",
+      "tags": [
+        "Hidden Gems",
+        "Open Source",
+        "Privacy & Security"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v0.7.8",
+      "releaseDate": "2026-09-12",
+      "updatedAt": "2026-11-22",
+      "apkSizeBytes": 5997579,
+      "apkFileName": "app-release.apk",
+      "apkDownloadUrl": "https://github.com/Droid-ify/client/releases/download/v0.7.8/app-release.apk",
+      "sha256": "",
+      "minAndroidSdk": 23,
+      "githubStars": 7856,
+      "officialWebsite": "https://droidify.app/",
+      "githubUrl": "https://github.com/Droid-ify/client",
+      "fdroidUrl": "https://f-droid.org/packages/com.looker.droidify/",
+      "screenshots": [
+        "https://opengraph.githubassets.com/1/Droid-ify/client"
+      ],
+      "permissions": [
+        "INTERNET",
+        "REQUEST_INSTALL_PACKAGES",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "## Fixed\n\n- Repo state after import\n- QR Scanner working\n- Root installer deleting APK\n- Material You theming\n\n**Full Changelog**: https://github.com/Droid-ify/client/compare/v0.7.7...v0.7.8",
+      "features": [
+        "Modern Material You client for F-Droid and IzzyOnDroid repositories",
+        "Fast index sync with clean screenshots and permission viewer",
+        "Supports Shizuku unattended updates"
+      ],
+      "pros": [
+        "Much faster UI than stock F-Droid",
+        "Clean repository manager",
+        "100% open source"
+      ],
+      "cons": [
+        "Catalog depends on enabled F-Droid repos"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": false,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    }
+  ],
+  "dailyCollections": [
+    {
+      "date": "2026-12-05",
+      "title": "Daily 10 \u2014 Open-Source Essentials",
+      "publishedAt": "2026-12-05T06:00:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "appIds": [
+        "obtainium",
+        "newpipe",
+        "seal",
+        "termux",
+        "localsend",
+        "keepassdx",
+        "aegis",
+        "imagetoolbox",
+        "breezyweather",
+        "fossifygallery"
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "title": "Daily 10 \u2014 AI, Privacy & Power Tools",
+      "publishedAt": "2026-12-04T06:00:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "appIds": [
+        "antennapod",
+        "ankidroid",
+        "shizuku",
+        "rethinkdns",
+        "pocketpal",
+        "chatterui",
+        "cromite",
+        "joplin",
+        "kdeconnect",
+        "lawnchair"
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Daily 10 \u2014 Offline & Developer Gems",
+      "publishedAt": "2026-12-03T06:00:00+05:30",
+      "timezone": "Asia/Kolkata",
+      "appIds": [
+        "cromite",
+        "joplin",
+        "kdeconnect",
+        "lawnchair",
+        "ppsspp",
+        "thunderbird",
+        "keymapper",
+        "kiwix",
+        "acode",
+        "droidify"
+      ]
+    }
+  ]
+}

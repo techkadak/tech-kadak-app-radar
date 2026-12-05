@@ -1,0 +1,6 @@
+<resources>
+    <color name="tk_black">#FF000000</color>
+    <color name="tk_neon_lime">#FF7CFF00</color>
+    <color name="tk_white">#FFFFFFFF</color>
+    <color name="tk_dark_green">#FF123000</color>
+</resources>
