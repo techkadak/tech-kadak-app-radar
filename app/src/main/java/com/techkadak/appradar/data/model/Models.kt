@@ -35,6 +35,10 @@ enum class ThemePreset(val id: String, val displayName: String, val subtitle: St
     LIGHT_PREMIUM("light_premium", "Light Premium", "Crisp white cards with high-contrast accents"),
     MIDNIGHT_PURPLE("midnight_purple", "Midnight Purple", "Deep indigo twilight with violet highlights"),
     OCEAN_BLUE("ocean_blue", "Ocean Blue", "Abyssal navy with electric cyan accents"),
+    CYBERPUNK_PULSE("cyberpunk_pulse", "Cyberpunk Pulse", "Neon magenta & cyan on deep noir"),
+    RETRO_SUNSET("retro_sunset", "Retro Sunset", "Warm orange-pink gradients, cozy light"),
+    FOREST_CALM("forest_calm", "Forest Calm", "Soft natural greens, relaxed dark"),
+    ROSE_QUARTZ("rose_quartz", "Rose Quartz", "Gentle blush pink with soft contrast"),
     CUSTOM("custom", "Custom Theme", "Your own accent, surface, cards & corners")
 }
 

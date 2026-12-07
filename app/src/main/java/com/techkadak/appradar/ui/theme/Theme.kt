@@ -163,6 +163,78 @@ fun TechKadakAppRadarTheme(
             onError = TkWhite
         ) to TechKadakExtras(CardStyle.OUTLINED, config.cornerRadiusDp.dp, Color(0xFF29D9FF), Color(0x4029D9FF), true)
 
+        ThemePreset.CYBERPUNK_PULSE -> darkColorScheme(
+            primary = Color(0xFFFF2EC4),
+            onPrimary = Color(0xFF17000F),
+            primaryContainer = Color(0xFF3B0A2C),
+            onPrimaryContainer = Color(0xFFFFC6EE),
+            secondary = Color(0xFF00E5FF),
+            onSecondary = Color(0xFF001A22),
+            background = Color(0xFF0A050D),
+            onBackground = Color(0xFFF9EEFF),
+            surface = Color(0xFF170D1D),
+            onSurface = Color(0xFFF9EEFF),
+            surfaceVariant = Color(0xFF251730),
+            onSurfaceVariant = Color(0xFFC3A8D4),
+            outline = Color(0x44FF2EC4),
+            error = Color(0xFFFF6B6B),
+            onError = TkWhite
+        ) to TechKadakExtras(CardStyle.GLASS, config.cornerRadiusDp.dp, Color(0xFFFF2EC4), Color(0x44FF2EC4), true)
+
+        ThemePreset.RETRO_SUNSET -> lightColorScheme(
+            primary = Color(0xFFE8432E),
+            onPrimary = TkWhite,
+            primaryContainer = Color(0xFFFFDCCF),
+            onPrimaryContainer = Color(0xFF5A1608),
+            secondary = Color(0xFFB0661F),
+            onSecondary = TkWhite,
+            background = Color(0xFFFDF7F2),
+            onBackground = Color(0xFF241A14),
+            surface = TkWhite,
+            onSurface = Color(0xFF241A14),
+            surfaceVariant = Color(0xFFF6E8DE),
+            onSurfaceVariant = Color(0xFF5F5146),
+            outline = Color(0x33E8432E),
+            error = Color(0xFFD32F2F),
+            onError = TkWhite
+        ) to TechKadakExtras(CardStyle.ELEVATED, config.cornerRadiusDp.dp, Color(0xFFE8432E), Color(0x26E8432E), false)
+
+        ThemePreset.FOREST_CALM -> darkColorScheme(
+            primary = Color(0xFF7BD88F),
+            onPrimary = Color(0xFF03220C),
+            primaryContainer = Color(0xFF123B1E),
+            onPrimaryContainer = Color(0xFFBDF2C9),
+            secondary = Color(0xFFD3C58A),
+            onSecondary = Color(0xFF2B2406),
+            background = Color(0xFF07110A),
+            onBackground = Color(0xFFEEF6EE),
+            surface = Color(0xFF0E1D13),
+            onSurface = Color(0xFFEEF6EE),
+            surfaceVariant = Color(0xFF172B1D),
+            onSurfaceVariant = Color(0xFFA3BDA9),
+            outline = Color(0x407BD88F),
+            error = Color(0xFFFF7A7A),
+            onError = TkWhite
+        ) to TechKadakExtras(CardStyle.OUTLINED, config.cornerRadiusDp.dp, Color(0xFF7BD88F), Color(0x407BD88F), true)
+
+        ThemePreset.ROSE_QUARTZ -> darkColorScheme(
+            primary = Color(0xFFFF9EC4),
+            onPrimary = Color(0xFF2D0A1B),
+            primaryContainer = Color(0xFF4A1630),
+            onPrimaryContainer = Color(0xFFFFD7E7),
+            secondary = Color(0xFFCBB2D6),
+            onSecondary = Color(0xFF24182C),
+            background = Color(0xFF160B12),
+            onBackground = Color(0xFFFBF0F6),
+            surface = Color(0xFF22131D),
+            onSurface = Color(0xFFFBF0F6),
+            surfaceVariant = Color(0xFF321E2B),
+            onSurfaceVariant = Color(0xFFD5B8C9),
+            outline = Color(0x44FF9EC4),
+            error = Color(0xFFFF7A7A),
+            onError = TkWhite
+        ) to TechKadakExtras(CardStyle.FLAT, config.cornerRadiusDp.dp, Color(0xFFFF9EC4), Color(0x40FF9EC4), true)
+
         ThemePreset.CUSTOM -> {
             val accent = Color(config.customAccentHex)
             val bg = Color(config.customBackgroundHex)

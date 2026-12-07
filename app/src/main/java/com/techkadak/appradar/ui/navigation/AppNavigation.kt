@@ -3,10 +3,12 @@ package com.techkadak.appradar.ui.navigation
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.navigation.NavType
@@ -15,6 +17,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.techkadak.appradar.data.update.AppUpdateState
 import com.techkadak.appradar.ui.components.BrandTopBar
 import com.techkadak.appradar.ui.screens.*
 import com.techkadak.appradar.ui.viewmodel.AppRadarViewModel
@@ -62,6 +65,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
     val moderationReports by vm.moderationReports.collectAsState()
     val adminBusy by vm.adminBusy.collectAsState()
     val toast by vm.statusToast.collectAsState()
+    val appUpdateState by vm.appUpdateState.collectAsState()
 
     var selectedCategory by remember { mutableStateOf<String?>(null) }
     val snackbarHostState = remember { SnackbarHostState() }
@@ -71,6 +75,20 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
             snackbarHostState.showSnackbar(toast!!)
             vm.clearToast()
         }
+    }
+
+    // ── In-app update auto-check + pop-up ────────────────────────────────
+    LaunchedEffect(Unit) { vm.autoCheckAppUpdate() }
+    var updateDialogDismissed by rememberSaveable { mutableStateOf(false) }
+    if (appUpdateState is AppUpdateState.Available && !updateDialogDismissed) {
+        UpdateAvailableDialog(
+            state = appUpdateState as AppUpdateState.Available,
+            onDismiss = { updateDialogDismissed = true },
+            onDownload = {
+                updateDialogDismissed = true
+                vm.downloadAppUpdate()
+            }
+        )
     }
 
     val updateIds = remember(installedComparisons) {
@@ -297,4 +315,42 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
             }
         }
     }
+}
+
+@Composable
+private fun UpdateAvailableDialog(
+    state: AppUpdateState.Available,
+    onDismiss: () -> Unit,
+    onDownload: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = { Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+        title = { Text("Update available — v${state.latestVersion}") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("A new TechKadak build is ready to install.")
+                if (state.releaseNotes.isNotBlank()) {
+                    Text(
+                        text = state.releaseNotes.lineSequence().take(4).joinToString("\n").take(180),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (state.apkSizeBytes > 0) {
+                    Text(
+                        text = "Size: ${"%.1f".format(state.apkSizeBytes / 1024f / 1024f)} MB",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = onDownload) { Text("Download & Install") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Later") }
+        }
+    )
 }

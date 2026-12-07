@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
@@ -13,9 +15,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.techkadak.appradar.data.model.AppEntry
 import com.techkadak.appradar.data.model.CatalogUpdateInfo
@@ -72,6 +76,8 @@ fun HomeScreen(
         }
     }
 
+    val categories = remember(apps) { apps.map { it.category }.distinct().sorted() }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 28.dp)
@@ -88,82 +94,64 @@ fun HomeScreen(
             }
         }
 
-        // Futuristic Hero Radar Banner
-        item(key = "hero") {
-            RadarCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(
-                            Brush.linearGradient(
-                                listOf(
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.22f),
-                                    Color.Transparent
-                                )
-                            )
-                        )
-                        .padding(16.dp)
+        // Play Store-style Featured Carousel
+        item(key = "hero_carousel") {
+            if (featured.isNotEmpty()) {
+                val pagerState = rememberPagerState(pageCount = { featured.size })
+                HorizontalPager(
+                    state = pagerState,
+                    contentPadding = PaddingValues(horizontal = 16.dp),
+                    pageSpacing = 12.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) { page ->
+                    val app = featured[page]
+                    FeaturedCarouselItem(
+                        app = app,
+                        gradientIndex = page,
+                        hasUpdate = app.id in updateAvailableIds,
+                        onOpen = { onOpenApp(app.id) },
+                        onDownload = { onDownloadApp(app) }
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center
                 ) {
-                    Column {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.primary,
-                                shape = RoundedCornerShape(999.dp)
-                            ) {
-                                Text(
-                                    text = "LIVE VERIFIED RADAR • ${apps.size} APPS",
-                                    color = MaterialTheme.colorScheme.onPrimary,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Black,
-                                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    repeat(featured.size) { i ->
+                        val selected = pagerState.currentPage == i
+                        Box(
+                            modifier = Modifier
+                                .padding(horizontal = 3.dp)
+                                .size(width = if (selected) 18.dp else 7.dp, height = 7.dp)
+                                .clip(RoundedCornerShape(99.dp))
+                                .background(
+                                    if (selected) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.surfaceVariant
                                 )
-                            }
-                            IconButton(onClick = onSyncCatalog, modifier = Modifier.size(32.dp)) {
-                                Icon(Icons.Rounded.Refresh, contentDescription = "Refresh Catalog", tint = MaterialTheme.colorScheme.primary)
-                            }
-                        }
-                        Spacer(Modifier.height(10.dp))
-                        Text(
-                            text = "Discover Real Open-Source & Power Android Apps",
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Black
                         )
-                        Spacer(Modifier.height(4.dp))
-                        Text(
-                            text = "Direct GitHub releases, verified APK sizes, zero fake ratings, built for smooth 4GB RAM performance.",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        Spacer(Modifier.height(12.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Button(
-                                onClick = onOpenAi,
-                                shape = RoundedCornerShape(999.dp),
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
-                            ) {
-                                Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("Ask AI Radar", fontWeight = FontWeight.Bold)
-                            }
-                            OutlinedButton(
-                                onClick = { onOpenCategory("Open Source") },
-                                shape = RoundedCornerShape(999.dp),
-                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
-                            ) {
-                                Text("Browse Open Source", fontWeight = FontWeight.Bold)
-                            }
-                        }
                     }
                 }
+                Spacer(Modifier.height(6.dp))
             }
+        }
+
+        // Category quick chips (Play Store style)
+        item(key = "sec_categories") {
+            SectionHeader("Categories", "Browse by what you need", "See all") { onOpenCategory("All") }
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                items(categories, key = { it }) { cat ->
+                    FilterChip(
+                        selected = false,
+                        onClick = { onOpenCategory(cat) },
+                        label = { Text(cat) }
+                    )
+                }
+            }
+            Spacer(Modifier.height(10.dp))
         }
 
         if (isLoading) {
@@ -359,6 +347,94 @@ fun HomeScreen(
                 onOpen = { onOpenApp(app.id) },
                 onAction = { onDownloadApp(app) }
             )
+        }
+    }
+}
+
+@Composable
+private fun FeaturedCarouselItem(
+    app: AppEntry,
+    gradientIndex: Int,
+    hasUpdate: Boolean,
+    onOpen: () -> Unit,
+    onDownload: () -> Unit
+) {
+    val gradients = listOf(
+        listOf(Color(0xFF0B1F00), Color(0xFF1E4A00)),
+        listOf(Color(0xFF001A26), Color(0xFF004D66)),
+        listOf(Color(0xFF140729), Color(0xFF3D1E70)),
+        listOf(Color(0xFF2A0A1B), Color(0xFF5E1543)),
+        listOf(Color(0xFF17260D), Color(0xFF334D18))
+    )
+    val gradient = gradients[gradientIndex % gradients.size]
+    RadarCard(modifier = Modifier.fillMaxWidth().height(176.dp)) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Brush.linearGradient(gradient))
+                .padding(16.dp)
+        ) {
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    AppIconImage(app.iconUrl, app.name, sizeDp = 56)
+                    Spacer(Modifier.width(12.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = app.name,
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Black,
+                            color = Color.White,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = app.category,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.95f),
+                            maxLines = 1
+                        )
+                    }
+                    if (hasUpdate) {
+                        Surface(color = MaterialTheme.colorScheme.primary, shape = RoundedCornerShape(999.dp)) {
+                            Text(
+                                text = "UPDATE",
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Black,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    text = app.shortDescription,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White.copy(alpha = 0.85f),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Spacer(Modifier.weight(1f))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = onDownload,
+                        shape = RoundedCornerShape(999.dp),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp)
+                    ) {
+                        Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Install", fontWeight = FontWeight.Bold)
+                    }
+                    OutlinedButton(
+                        onClick = onOpen,
+                        shape = RoundedCornerShape(999.dp),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 6.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                    ) {
+                        Text("Details", fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
         }
     }
 }

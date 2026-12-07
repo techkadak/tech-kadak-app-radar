@@ -180,6 +180,15 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
 
     val appUpdateState: StateFlow<AppUpdateState> = appUpdater.state
 
+    private var autoUpdateChecked = false
+
+    /** Silent background check on app launch — shows the update pop-up if a new build exists. */
+    fun autoCheckAppUpdate() {
+        if (autoUpdateChecked) return
+        autoUpdateChecked = true
+        viewModelScope.launch { appUpdater.checkForUpdate() }
+    }
+
     fun checkForAppUpdate() = viewModelScope.launch {
         appUpdater.checkForUpdate()
         when (val s = appUpdateState.value) {
@@ -192,6 +201,11 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
 
     fun downloadAppUpdate() = viewModelScope.launch {
         appUpdater.downloadAndInstall()
+        when (val s = appUpdateState.value) {
+            is AppUpdateState.Downloading -> showToast("Downloading update…")
+            is AppUpdateState.Error -> showToast(s.message)
+            else -> Unit
+        }
     }
 
     fun updateSearchFilter(transform: (SearchFilterState) -> SearchFilterState) {
