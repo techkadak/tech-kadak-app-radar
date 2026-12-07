@@ -22,8 +22,9 @@ class AppRadarUnitTests {
 
     @Test
     fun all7ThemesDefined() {
-        assertEquals(7, ThemePreset.entries.size)
+        assertEquals(11, ThemePreset.entries.size)
         assertEquals(ThemePreset.TECH_KADAK_NEON, ThemePreset.entries.first())
+        assertEquals(ThemePreset.CUSTOM, ThemePreset.entries.last())
     }
 
     @Test
