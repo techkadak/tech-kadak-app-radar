@@ -13,11 +13,15 @@ class AppRadarUnitTests {
 
     @Test
     fun all20RequiredCategoriesPresent() {
-        assertEquals(20, AppCategories.ALL.size)
+        assertEquals(24, AppCategories.ALL.size)
         assertTrue(AppCategories.ALL.contains("AI Applications"))
         assertTrue(AppCategories.ALL.contains("Termux Tools"))
         assertTrue(AppCategories.ALL.contains("Offline Applications"))
         assertTrue(AppCategories.ALL.contains("Hidden Gems"))
+        assertTrue(AppCategories.ALL.contains("Game Mods"))
+        assertTrue(AppCategories.ALL.contains("Mods & Tweaks"))
+        assertTrue(AppCategories.ALL.contains("System Toolkit"))
+        assertTrue(AppCategories.ALL.contains("Utilities"))
     }
 
     @Test
