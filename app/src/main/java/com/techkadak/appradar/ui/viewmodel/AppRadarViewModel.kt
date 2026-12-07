@@ -10,6 +10,11 @@ import com.techkadak.appradar.data.remote.GhRepoDto
 import com.techkadak.appradar.data.repository.AppRadarRepository
 import com.techkadak.appradar.data.update.AppUpdateChecker
 import com.techkadak.appradar.data.update.AppUpdateState
+import com.techkadak.appradar.data.ai.AiProviderConfig
+import com.techkadak.appradar.data.ai.AiProviderManager
+import com.techkadak.appradar.data.ai.AiTestResult
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -94,6 +99,9 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
 
     private val _aiResult = MutableStateFlow<AiQueryResult?>(null)
     val aiResult: StateFlow<AiQueryResult?> = _aiResult.asStateFlow()
+
+    private val _aiTextResult = MutableStateFlow<AiTextResult?>(null)
+    val aiTextResult: StateFlow<AiTextResult?> = _aiTextResult.asStateFlow()
 
     private val _aiBusy = MutableStateFlow(false)
     val aiBusy: StateFlow<Boolean> = _aiBusy.asStateFlow()
@@ -208,6 +216,67 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
+    // ── Custom AI Provider Manager ────────────────────────────────────────
+    private val aiMgr = AiProviderManager()
+    private val gson = Gson()
+    private val providerListType = object : TypeToken<List<AiProviderConfig>>() {}.type
+
+    init {
+        aiMgr.attachStorage(
+            load = {
+                val json = repo.prefs.aiProvidersJson.first()
+                val list: List<AiProviderConfig> = try {
+                    gson.fromJson(json, providerListType) ?: emptyList()
+                } catch (_: Exception) {
+                    emptyList()
+                }
+                list to repo.prefs.aiDefaultProviderId.first()
+            },
+            save = { list, defId ->
+                viewModelScope.launch {
+                    repo.prefs.saveAiProviders(gson.toJson(list), defId)
+                }
+            }
+        )
+    }
+
+    val aiProviders: StateFlow<List<AiProviderConfig>> = aiMgr.providers
+    val defaultAiProviderId: StateFlow<String> = aiMgr.defaultProviderId
+
+    val performancePrefs: StateFlow<PreferencesStore.PerformancePrefs> = repo.prefs.performancePrefs
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PreferencesStore.PerformancePrefs())
+
+    fun savePerformancePrefs(prefs: PreferencesStore.PerformancePrefs) = viewModelScope.launch {
+        repo.prefs.savePerformancePrefs(prefs)
+    }
+
+    private val _aiProviderTest = MutableStateFlow<AiTestResult?>(null)
+    val aiProviderTest: StateFlow<AiTestResult?> = _aiProviderTest.asStateFlow()
+
+    fun saveAiProvider(config: AiProviderConfig, rawKey: String) = viewModelScope.launch {
+        val cfg = if (rawKey.isNotBlank()) config.copy(apiKeyEnc = aiMgr.encryptedKey(rawKey)) else config
+        aiMgr.saveProvider(cfg)
+        showToast("AI provider saved: ${cfg.name}")
+    }
+
+    fun deleteAiProvider(id: String) = viewModelScope.launch {
+        aiMgr.deleteProvider(id)
+        showToast("AI provider removed")
+    }
+
+    fun setDefaultAiProvider(id: String) = viewModelScope.launch {
+        aiMgr.setDefaultProvider(id)
+        showToast("Default AI provider updated")
+    }
+
+    fun testAiProvider(config: AiProviderConfig, rawKey: String) = viewModelScope.launch {
+        _aiProviderTest.value = aiMgr.testConnection(config, rawKey.takeIf { it.isNotBlank() })
+    }
+
+    fun clearAiProviderTest() {
+        _aiProviderTest.value = null
+    }
+
     fun updateSearchFilter(transform: (SearchFilterState) -> SearchFilterState) {
         _searchFilter.value = transform(_searchFilter.value)
     }
@@ -285,7 +354,34 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
     fun askAiRadar(query: String) = viewModelScope.launch {
         if (query.isBlank()) return@launch
         _aiBusy.value = true
-        _aiResult.value = repo.queryAiRecommendations(query, savedAppIds.value)
+        val defId = aiMgr.defaultProviderId.value
+        val cfg = aiMgr.providers.value.firstOrNull { it.id == defId }
+        if (cfg != null) {
+            aiMgr.completeText(cfg, query)
+                .onSuccess { answer ->
+                    _aiTextResult.value = AiTextResult(query, answer, cfg.name, cfg.model)
+                    val matched = apps.value.filter { app ->
+                        answer.contains(app.name, ignoreCase = true) ||
+                            app.name.lowercase() in answer.lowercase()
+                    }.take(6).map { app ->
+                        AiRecommendationItem(app, "Matched from your AI provider response", 80)
+                    }
+                    _aiResult.value = AiQueryResult(
+                        query = query,
+                        summary = answer,
+                        sourceMode = "custom_ai_provider",
+                        items = matched,
+                        note = "Answer generated by ${cfg.name} (${cfg.model})"
+                    )
+                    showToast("AI answered via ${cfg.name}")
+                }
+                .onFailure { e ->
+                    showToast("Custom AI provider failed: ${e.message ?: "error"} — using fallback.")
+                    _aiResult.value = repo.queryAiRecommendations(query, savedAppIds.value)
+                }
+        } else {
+            _aiResult.value = repo.queryAiRecommendations(query, savedAppIds.value)
+        }
         _aiBusy.value = false
     }
 

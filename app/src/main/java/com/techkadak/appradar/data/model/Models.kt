@@ -29,16 +29,13 @@ object AppCategories {
 }
 
 enum class ThemePreset(val id: String, val displayName: String, val subtitle: String) {
-    TECH_KADAK_NEON("neon", "TECH KADAK Neon", "Signature black & electric neon lime"),
-    PURE_BLACK_AMOLED("amoled", "Pure Black AMOLED", "True #000000 battery-saving OLED dark"),
-    DARK_GLASS("dark_glass", "Dark Glass", "Frosted obsidian panels with subtle lime glow"),
-    LIGHT_PREMIUM("light_premium", "Light Premium", "Crisp white cards with high-contrast accents"),
-    MIDNIGHT_PURPLE("midnight_purple", "Midnight Purple", "Deep indigo twilight with violet highlights"),
-    OCEAN_BLUE("ocean_blue", "Ocean Blue", "Abyssal navy with electric cyan accents"),
-    CYBERPUNK_PULSE("cyberpunk_pulse", "Cyberpunk Pulse", "Neon magenta & cyan on deep noir"),
-    RETRO_SUNSET("retro_sunset", "Retro Sunset", "Warm orange-pink gradients, cozy light"),
-    FOREST_CALM("forest_calm", "Forest Calm", "Soft natural greens, relaxed dark"),
-    ROSE_QUARTZ("rose_quartz", "Rose Quartz", "Gentle blush pink with soft contrast"),
+    LIQUID_GLASS("liquid_glass", "Liquid Glass", "Frosted layered glass • neon lime glow"),
+    MATERIAL_YOU("material_you", "Material You", "Dynamic colour system • soft rounded shapes"),
+    SAMSUNG_ONE_UI("samsung_one_ui", "Samsung One UI", "Clean, spacious & comfortable premium UI"),
+    COLOROS("coloros", "ColorOS", "Vibrant gradients • colourful translucent surfaces"),
+    NOTHING_OS("nothing_os", "Nothing OS", "Monochrome minimal • dot-matrix aesthetic"),
+    HYPEROS("hyperos", "HyperOS", "Futuristic layered gradients • dynamic effects"),
+    OXYGENOS("oxygenos", "OxygenOS", "Minimal refined typography • balanced contrast"),
     CUSTOM("custom", "Custom Theme", "Your own accent, surface, cards & corners")
 }
 
@@ -50,9 +47,9 @@ enum class CardStyle(val id: String, val label: String) {
 }
 
 data class ThemeConfig(
-    val preset: ThemePreset = ThemePreset.TECH_KADAK_NEON,
-    val customAccentHex: Long = 0xFF7CFF00,
-    val customBackgroundHex: Long = 0xFF060806,
+    val preset: ThemePreset = ThemePreset.LIQUID_GLASS,
+    val customAccentHex: Long = 0xFFB7FF2A,
+    val customBackgroundHex: Long = 0xFF050809,
     val customCardStyle: CardStyle = CardStyle.OUTLINED,
     val cornerRadiusDp: Int = 18,
     val customDarkMode: Boolean = true
@@ -208,6 +205,14 @@ data class AiQueryResult(
     val sourceMode: String, // "backend_ai" or "local_catalog_fallback"
     val items: List<AiRecommendationItem>,
     val note: String = ""
+)
+
+data class AiTextResult(
+    val query: String,
+    val answer: String,
+    val providerName: String,
+    val model: String,
+    val sourceMode: String = "custom_ai_provider"
 )
 
 data class CatalogUpdateInfo(

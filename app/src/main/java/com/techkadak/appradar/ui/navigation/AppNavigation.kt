@@ -182,7 +182,9 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         },
                         onOpenAi = { navController.navigate(BottomTab.AI.route) { launchSingleTop = true } },
                         updateState = appUpdateState,
-                        onDownloadUpdate = { vm.downloadAppUpdate() }
+                        onDownloadUpdate = { vm.downloadAppUpdate() },
+                        onOpenSettings = { navController.navigate("settings") },
+                        onOpenDownloads = { navController.navigate(BottomTab.UPDATES.route) { launchSingleTop = true } }
                     )
                 }
 
@@ -289,7 +291,16 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onOpenAdmin = { navController.navigate("admin") },
                         onCheckAppUpdates = { vm.checkForAppUpdate() },
                         updateState = vm.appUpdateState.collectAsState().value,
-                        onDownloadUpdate = { vm.downloadAppUpdate() }
+                        onDownloadUpdate = { vm.downloadAppUpdate() },
+                        aiProviders = vm.aiProviders.collectAsState().value,
+                        defaultAiProviderId = vm.defaultAiProviderId.collectAsState().value,
+                        aiProviderTest = vm.aiProviderTest.collectAsState().value,
+                        onSaveAiProvider = { cfg, key -> vm.saveAiProvider(cfg, key) },
+                        onDeleteAiProvider = { vm.deleteAiProvider(it) },
+                        onSetDefaultAiProvider = { vm.setDefaultAiProvider(it) },
+                        onTestAiProvider = { cfg, key -> vm.testAiProvider(cfg, key) },
+                        performancePrefs = vm.performancePrefs.collectAsState().value,
+                        onSavePerformance = { vm.savePerformancePrefs(it) }
                     )
                 }
 

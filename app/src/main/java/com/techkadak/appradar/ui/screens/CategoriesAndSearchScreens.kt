@@ -14,6 +14,8 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -23,6 +25,7 @@ import com.techkadak.appradar.data.model.AppEntry
 import com.techkadak.appradar.data.model.SearchHistoryEntity
 import com.techkadak.appradar.ui.components.*
 import com.techkadak.appradar.ui.viewmodel.SearchFilterState
+import kotlin.math.abs
 
 private fun categoryIcon(name: String): ImageVector = when (name) {
     "AI Applications" -> Icons.Rounded.AutoAwesome
@@ -110,32 +113,46 @@ fun CategoriesScreen(
                 val count = remember(apps, cat) {
                     apps.count { it.category.equals(cat, ignoreCase = true) || it.tagsJson.contains(cat, ignoreCase = true) }
                 }
+                val tileGradients = listOf(
+                    listOf(Color(0xFF1E2A12), Color(0xFF0B1215)),
+                    listOf(Color(0xFF0F3640), Color(0xFF080B12)),
+                    listOf(Color(0xFF2B1B4E), Color(0xFF07090F)),
+                    listOf(Color(0xFF2A1A24), Color(0xFF0A0A0A))
+                )
+                val gi = abs(cat.hashCode()) % tileGradients.size
                 RadarCard(onClick = { onSelectCategory(cat) }) {
-                    Column(modifier = Modifier.padding(14.dp)) {
-                        Surface(
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            shape = RoundedCornerShape(12.dp)
-                        ) {
-                            Icon(
-                                imageVector = categoryIcon(cat),
-                                contentDescription = cat,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.padding(8.dp)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .background(Brush.linearGradient(tileGradients[gi]))
+                            .padding(14.dp)
+                    ) {
+                        Column {
+                            Surface(
+                                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.92f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = categoryIcon(cat),
+                                    contentDescription = cat,
+                                    tint = MaterialTheme.colorScheme.onPrimary,
+                                    modifier = Modifier.padding(8.dp)
+                                )
+                            }
+                            Spacer(Modifier.height(10.dp))
+                            Text(
+                                text = cat,
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                            Text(
+                                text = "$count apps",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Spacer(Modifier.height(10.dp))
-                        Text(
-                            text = cat,
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                        Text(
-                            text = "$count apps",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
                     }
                 }
             }

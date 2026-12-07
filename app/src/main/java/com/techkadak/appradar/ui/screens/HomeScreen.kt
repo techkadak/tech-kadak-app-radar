@@ -44,7 +44,9 @@ fun HomeScreen(
     onDownloadApp: (AppEntry) -> Unit,
     onOpenCategory: (String) -> Unit,
     onOpenAi: () -> Unit,
-    onDownloadUpdate: () -> Unit
+    onDownloadUpdate: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenDownloads: () -> Unit
 ) {
     var selectedDailyIdx by remember { mutableIntStateOf(0) }
     val appById = remember(apps) { apps.associateBy { it.id } }
@@ -81,10 +83,54 @@ fun HomeScreen(
 
     val categories = remember(apps) { apps.map { it.category }.distinct().sorted() }
 
+    val customizationApps = remember(apps) {
+        apps.filter { it.category == "Android Customization" || it.tagsJson.contains("Android Customization") }.take(10)
+    }
+    val privacyApps = remember(apps) {
+        apps.filter { it.category == "Privacy & Security" || it.tagsJson.contains("Privacy & Security") }.take(10)
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 28.dp)
     ) {
+        // Premium marketplace header: logo + badge + quick shortcuts
+        item(key = "home_header") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "TECH KADAK",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Black,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = "APP RADAR",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                IconButton(onClick = onOpenAi) {
+                    Icon(Icons.Rounded.AutoAwesome, contentDescription = "AI", tint = MaterialTheme.colorScheme.primary)
+                }
+                IconButton(onClick = onOpenDownloads) {
+                    Icon(Icons.Rounded.Download, contentDescription = "Downloads")
+                }
+                IconButton(onClick = onOpenSettings) {
+                    Icon(Icons.Rounded.Notifications, contentDescription = "Notifications")
+                }
+                IconButton(onClick = onOpenSettings) {
+                    Icon(Icons.Rounded.Settings, contentDescription = "Settings")
+                }
+            }
+        }
         // Optional dismissible catalog update banner
         if (catalogUpdate != null && catalogUpdate.hasUpdate && dismissedCatalogVersion != catalogUpdate.latestVersion) {
             item(key = "update_banner") {
@@ -173,14 +219,14 @@ fun HomeScreen(
             return@LazyColumn
         }
 
-        // 1. Featured Apps
+        // 1. Trending Apps
         item(key = "sec_featured") {
-            SectionHeader("Featured Apps", "Handpicked flagship tools on TechKadak")
+            SectionHeader("Trending Apps", "Most popular picks right now")
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                items(featured, key = { "feat_${it.id}" }) { app ->
+                items(trending, key = { "feat_${it.id}" }) { app ->
                     AppHorizontalCard(
                         app = app,
                         hasUpdate = app.id in updateAvailableIds,
@@ -232,9 +278,9 @@ fun HomeScreen(
             Spacer(Modifier.height(14.dp))
         }
 
-        // 3. Newly Added
+        // 3. Latest Applications
         item(key = "sec_new") {
-            SectionHeader("Newly Added", "Latest releases added to the catalog")
+            SectionHeader("Latest Applications", "Fresh additions to the catalog")
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -260,9 +306,9 @@ fun HomeScreen(
             Spacer(Modifier.height(14.dp))
         }
 
-        // 5. Open Source Apps
+        // 5. Open Source Essentials
         item(key = "sec_oss") {
-            SectionHeader("Open Source Apps", "Auditable code & transparent licenses", "See all") {
+            SectionHeader("Open Source Essentials", "Auditable code & transparent licenses", "See all") {
                 onOpenCategory("Open Source")
             }
             LazyRow(
@@ -270,6 +316,38 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(openSource, key = { "oss_${it.id}" }) { app ->
+                    AppHorizontalCard(app = app, hasUpdate = app.id in updateAvailableIds, onOpen = { onOpenApp(app.id) }, onAction = { onDownloadApp(app) })
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+
+        // 5b. Android Customization
+        item(key = "sec_custom") {
+            SectionHeader("Android Customization", "Make your phone truly yours", "See all") {
+                onOpenCategory("Android Customization")
+            }
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(customizationApps, key = { "cust_${it.id}" }) { app ->
+                    AppHorizontalCard(app = app, hasUpdate = app.id in updateAvailableIds, onOpen = { onOpenApp(app.id) }, onAction = { onDownloadApp(app) })
+                }
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+
+        // 5c. Privacy & Security
+        item(key = "sec_privacy") {
+            SectionHeader("Privacy & Security", "Stay safe with vetted tools", "See all") {
+                onOpenCategory("Privacy & Security")
+            }
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                items(privacyApps, key = { "priv_${it.id}" }) { app ->
                     AppHorizontalCard(app = app, hasUpdate = app.id in updateAvailableIds, onOpen = { onOpenApp(app.id) }, onAction = { onDownloadApp(app) })
                 }
             }

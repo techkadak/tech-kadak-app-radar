@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -26,8 +28,12 @@ import androidx.compose.ui.unit.dp
 import com.techkadak.appradar.BuildConfig
 import com.techkadak.appradar.data.model.*
 import com.techkadak.appradar.data.update.AppUpdateState
+import com.techkadak.appradar.data.ai.AiProviderConfig
+import com.techkadak.appradar.data.ai.AiTestResult
+import com.techkadak.appradar.data.local.PreferencesStore
 import com.techkadak.appradar.ui.components.RadarCard
 import com.techkadak.appradar.ui.components.SectionHeader
+import java.util.UUID
 
 @Composable
 fun SettingsScreen(
@@ -49,7 +55,16 @@ fun SettingsScreen(
     onOpenAdmin: () -> Unit,
     onCheckAppUpdates: () -> Unit,
     updateState: AppUpdateState,
-    onDownloadUpdate: () -> Unit
+    onDownloadUpdate: () -> Unit,
+    aiProviders: List<AiProviderConfig>,
+    defaultAiProviderId: String,
+    aiProviderTest: AiTestResult?,
+    onSaveAiProvider: (AiProviderConfig, String) -> Unit,
+    onDeleteAiProvider: (String) -> Unit,
+    onSetDefaultAiProvider: (String) -> Unit,
+    onTestAiProvider: (AiProviderConfig, String) -> Unit,
+    performancePrefs: PreferencesStore.PerformancePrefs,
+    onSavePerformance: (PreferencesStore.PerformancePrefs) -> Unit
 ) {
     val context = LocalContext.current
     var apiUrlDraft by remember(backendUrl) { mutableStateOf(backendUrl) }
@@ -352,6 +367,61 @@ Full project license: MIT.""".trimIndent(),
             }
         }
 
+        // 4b. AI Settings — Custom AI Provider Manager
+        item {
+            Spacer(Modifier.height(14.dp))
+            AiSettingsSection(
+                providers = aiProviders,
+                defaultId = defaultAiProviderId,
+                testResult = aiProviderTest,
+                onSave = onSaveAiProvider,
+                onDelete = onDeleteAiProvider,
+                onSetDefault = onSetDefaultAiProvider,
+                onTest = onTestAiProvider
+            )
+        }
+
+        // 4c. Performance & Mini-Games
+        item {
+            Spacer(Modifier.height(14.dp))
+            SectionHeader("Performance & Mini-Games", "Tune animations, downloads & game settings")
+            RadarCard(modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ToggleRow("Download Mini-Games", performancePrefs.gamesEnabled) {
+                        onSavePerformance(performancePrefs.copy(gamesEnabled = it))
+                    }
+                    ToggleRow("Game Sound", performancePrefs.gameSound) {
+                        onSavePerformance(performancePrefs.copy(gameSound = it))
+                    }
+                    ToggleRow("Reduced Motion (disable heavy animations)", performancePrefs.reducedMotion) {
+                        onSavePerformance(performancePrefs.copy(reducedMotion = it))
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Animation quality", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        listOf("low", "medium", "high").forEach { q ->
+                            FilterChip(
+                                selected = performancePrefs.animationQuality == q,
+                                onClick = { onSavePerformance(performancePrefs.copy(animationQuality = q)) },
+                                label = { Text(q.replaceFirstChar { it.uppercase() }) }
+                            )
+                        }
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Max concurrent downloads", modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+                        listOf(1, 2, 3).forEach { n ->
+                            FilterChip(
+                                selected = performancePrefs.maxConcurrentDownloads == n,
+                                onClick = { onSavePerformance(performancePrefs.copy(maxConcurrentDownloads = n)) },
+                                label = { Text("$n") }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // 5. Backend Server URL & Admin Login
         item {
             Spacer(Modifier.height(14.dp))
@@ -632,5 +702,189 @@ private fun InfoModalDialog(title: String, body: String, onDismiss: () -> Unit) 
         title = { Text(title, fontWeight = FontWeight.Bold) },
         text = { Text(body, style = MaterialTheme.typography.bodySmall) },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } }
+    )
+}
+
+@Composable
+private fun AiSettingsSection(
+    providers: List<AiProviderConfig>,
+    defaultId: String,
+    testResult: AiTestResult?,
+    onSave: (AiProviderConfig, String) -> Unit,
+    onDelete: (String) -> Unit,
+    onSetDefault: (String) -> Unit,
+    onTest: (AiProviderConfig, String) -> Unit
+) {
+    var editing by remember { mutableStateOf<AiProviderConfig?>(null) }
+    var adding by remember { mutableStateOf(false) }
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionHeader("AI Settings", "Custom AI provider manager")
+        if (providers.isEmpty()) {
+            Text(
+                "No custom AI providers yet. Add an OpenAI-compatible or Gemini endpoint — your API key is encrypted on-device and never shown again after saving.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+        } else {
+            providers.forEach { p ->
+                RadarCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            RadioButton(selected = p.id == defaultId, onClick = { onSetDefault(p.id) })
+                            Column(Modifier.weight(1f)) {
+                                Text(p.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                                Text(
+                                    "${p.type.replaceFirstChar { it.uppercase() }} • ${p.model.ifBlank { "model not set" }}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            IconButton(onClick = { editing = p }) {
+                                Icon(Icons.Rounded.Edit, contentDescription = "Edit")
+                            }
+                            IconButton(onClick = { onDelete(p.id) }) {
+                                Icon(Icons.Rounded.Delete, contentDescription = "Delete", tint = MaterialTheme.colorScheme.error)
+                            }
+                        }
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            OutlinedButton(
+                                onClick = { onTest(p, "") },
+                                shape = RoundedCornerShape(999.dp),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                            ) {
+                                Icon(Icons.Rounded.WifiTethering, null, Modifier.size(14.dp))
+                                Spacer(Modifier.width(4.dp))
+                                Text("Test Connection")
+                            }
+                            if (p.id == defaultId) {
+                                Surface(color = MaterialTheme.colorScheme.primaryContainer, shape = RoundedCornerShape(999.dp)) {
+                                    Text(
+                                        "DEFAULT",
+                                        color = MaterialTheme.colorScheme.primary,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Black,
+                                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (testResult != null) {
+            Text(
+                text = if (testResult.ok) "✔ ${testResult.message}" else "✘ ${testResult.message}",
+                color = if (testResult.ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = Modifier.padding(horizontal = 16.dp)
+            )
+        }
+        Button(
+            onClick = { adding = true },
+            shape = RoundedCornerShape(999.dp),
+            modifier = Modifier.padding(horizontal = 16.dp)
+        ) {
+            Icon(Icons.Rounded.Add, null, Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text("Add Provider")
+        }
+    }
+
+    if (adding) {
+        AiProviderFormDialog(
+            initial = null,
+            onDismiss = { adding = false },
+            onSubmit = { cfg, key ->
+                onSave(cfg, key)
+                adding = false
+            }
+        )
+    }
+    editing?.let { existing ->
+        AiProviderFormDialog(
+            initial = existing,
+            onDismiss = { editing = null },
+            onSubmit = { cfg, key ->
+                onSave(cfg, key)
+                editing = null
+            }
+        )
+    }
+}
+
+@Composable
+private fun AiProviderFormDialog(
+    initial: AiProviderConfig?,
+    onDismiss: () -> Unit,
+    onSubmit: (AiProviderConfig, String) -> Unit
+) {
+    var name by remember { mutableStateOf(initial?.name ?: "") }
+    var type by remember { mutableStateOf(initial?.type ?: "openai") }
+    var baseUrl by remember { mutableStateOf(initial?.baseUrl ?: "") }
+    var model by remember { mutableStateOf(initial?.model ?: "") }
+    var apiKey by remember { mutableStateOf("") }
+    var temperature by remember { mutableFloatStateOf(initial?.temperature?.toFloat() ?: 0.7f) }
+    var maxTokens by remember { mutableStateOf((initial?.maxTokens ?: 1024).toString()) }
+    var timeout by remember { mutableStateOf((initial?.timeoutSec ?: 60).toString()) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (initial == null) "Add AI Provider" else "Edit AI Provider") },
+        text = {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.verticalScroll(rememberScrollState())
+            ) {
+                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Provider Name") }, singleLine = true)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("openai" to "OpenAI-compatible", "gemini" to "Gemini").forEach { (id, label) ->
+                        FilterChip(selected = type == id, onClick = { type = id }, label = { Text(label) })
+                    }
+                }
+                OutlinedTextField(
+                    value = baseUrl,
+                    onValueChange = { baseUrl = it },
+                    label = { Text("Base URL (e.g. https://api.openai.com/v1)") },
+                    singleLine = true
+                )
+                OutlinedTextField(value = model, onValueChange = { model = it }, label = { Text("Model name") }, singleLine = true)
+                OutlinedTextField(
+                    value = apiKey,
+                    onValueChange = { apiKey = it },
+                    label = { Text(if (initial == null) "API Key" else "New API Key (blank = keep existing)") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    singleLine = true
+                )
+                Text("Temperature: ${"%.2f".format(temperature)}", style = MaterialTheme.typography.labelMedium)
+                Slider(value = temperature, onValueChange = { temperature = it }, valueRange = 0f..1.5f)
+                OutlinedTextField(value = maxTokens, onValueChange = { maxTokens = it }, label = { Text("Max output tokens") }, singleLine = true)
+                OutlinedTextField(value = timeout, onValueChange = { timeout = it }, label = { Text("Timeout (seconds)") }, singleLine = true)
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    val cfg = AiProviderConfig(
+                        id = initial?.id ?: UUID.randomUUID().toString(),
+                        name = name.trim(),
+                        type = type,
+                        baseUrl = baseUrl.trim().trimEnd('/'),
+                        model = model.trim(),
+                        temperature = temperature.toDouble(),
+                        maxTokens = maxTokens.toIntOrNull() ?: 1024,
+                        timeoutSec = timeout.toIntOrNull() ?: 60,
+                        apiKeyEnc = initial?.apiKeyEnc ?: ""
+                    )
+                    onSubmit(cfg, apiKey)
+                },
+                enabled = name.isNotBlank() && baseUrl.isNotBlank()
+            ) {
+                Text("Save")
+            }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } }
     )
 }

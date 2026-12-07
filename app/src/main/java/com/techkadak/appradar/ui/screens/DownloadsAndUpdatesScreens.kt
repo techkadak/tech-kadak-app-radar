@@ -2,10 +2,18 @@ package com.techkadak.appradar.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -13,6 +21,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -23,6 +34,9 @@ import com.techkadak.appradar.data.remote.GhRepoDto
 import com.techkadak.appradar.data.repository.AppRadarRepository
 import com.techkadak.appradar.ui.components.RadarCard
 import com.techkadak.appradar.ui.components.SectionHeader
+import kotlin.math.hypot
+import kotlin.random.Random
+import kotlinx.coroutines.delay
 
 @Composable
 fun UpdatesAndDownloadsScreen(
@@ -181,6 +195,7 @@ private fun DownloadItemCard(
     onInstall: (DownloadRecord) -> Unit
 ) {
     val progress = if (rec.totalBytes > 0L) (rec.downloadedBytes.toFloat() / rec.totalBytes.toFloat()).coerceIn(0f, 1f) else 0f
+    var playGame by remember { mutableStateOf(false) }
     RadarCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -217,6 +232,11 @@ private fun DownloadItemCard(
                     "DOWNLOADING" -> {
                         OutlinedButton(onClick = { onPause(rec.id) }) { Text("Pause") }
                         TextButton(onClick = { onCancel(rec.id) }) { Text("Cancel") }
+                        FilledTonalButton(onClick = { playGame = true }) {
+                            Icon(Icons.Rounded.SportsEsports, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(4.dp))
+                            Text("Play Game")
+                        }
                     }
                     "PAUSED" -> {
                         Button(onClick = { onResume(rec.id) }) { Text("Resume") }
@@ -231,6 +251,9 @@ private fun DownloadItemCard(
                 }
             }
         }
+    }
+    if (playGame && (rec.status == "DOWNLOADING" || rec.status == "PAUSED")) {
+        TapChallengeDialog(record = rec, onDismiss = { playGame = false })
     }
 }
 
@@ -274,4 +297,122 @@ private fun InstalledCompareCard(
             }
         }
     }
+}
+
+/**
+ * Optional mini-game while a download is in progress. Runs fully independently
+ * of the download engine — the download continues even when the game is
+ * open or closed. Shows real download progress in a floating widget.
+ */
+@Composable
+private fun TapChallengeDialog(
+    record: DownloadRecord,
+    onDismiss: () -> Unit
+) {
+    var score by remember { mutableIntStateOf(0) }
+    var timeLeftMs by remember { mutableLongStateOf(30_000L) }
+    var targetF by remember { mutableStateOf(Offset(0.5f, 0.45f)) }
+    val running = timeLeftMs > 0
+
+    val progress = if (record.totalBytes > 0L) {
+        (record.downloadedBytes.toFloat() / record.totalBytes.toFloat()).coerceIn(0f, 1f)
+    } else 0f
+
+    LaunchedEffect(Unit) {
+        val start = System.currentTimeMillis()
+        while (true) {
+            delay(100)
+            val left = 30_000L - (System.currentTimeMillis() - start)
+            timeLeftMs = left.coerceAtLeast(0L)
+            if (left <= 0L) break
+        }
+    }
+
+    val pulse by rememberInfiniteTransition(label = "pulse").animateFloat(
+        initialValue = 0.75f,
+        targetValue = 1.3f,
+        animationSpec = infiniteRepeatable(tween(600), RepeatMode.Reverse),
+        label = "p"
+    )
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Tap Challenge — ${record.appName}") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Score: $score", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+                    Text(
+                        if (running) "${(timeLeftMs / 1000).toInt()}s" else "Time's up!",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = if (timeLeftMs < 10_000L && running) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                // Floating mini download widget — reflects actual bytes
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(99.dp))
+                )
+                Text(
+                    "Download: ${(progress * 100).toInt()}% • ${AppRadarRepository.formatBytes(record.downloadedBytes)} / ${AppRadarRepository.formatBytes(record.totalBytes)}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(300.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f))
+                        .pointerInput(Unit) {
+                            detectTapGestures { _ ->
+                                if (running) {
+                                    score += 1
+                                    targetF = Offset(Random.nextFloat() * 0.8f + 0.1f, Random.nextFloat() * 0.8f + 0.1f)
+                                }
+                            }
+                        }
+                ) {
+                    Canvas(modifier = Modifier.fillMaxSize()) {
+                        val cx = targetF.x * size.width
+                        val cy = targetF.y * size.height
+                        val r = size.minDimension * 0.13f * pulse
+                        drawCircle(Color(0xFFB7FF2A).copy(alpha = 0.22f), radius = r * 1.7f, center = Offset(cx, cy))
+                        drawCircle(Color(0xFFB7FF2A), radius = r, center = Offset(cx, cy))
+                        drawCircle(Color.White.copy(alpha = 0.92f), radius = r * 0.35f, center = Offset(cx, cy))
+                    }
+                    if (!running) {
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("Final score: $score", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+                                Spacer(Modifier.height(6.dp))
+                                Button(onClick = {
+                                    score = 0
+                                    timeLeftMs = 30_000L
+                                    targetF = Offset(0.5f, 0.45f)
+                                }) {
+                                    Text("Play Again")
+                                }
+                            }
+                        }
+                    }
+                }
+                Text(
+                    "The download keeps running in the background — this game is just for fun.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        confirmButton = {
+            Button(onClick = onDismiss) { Text("Exit Game") }
+        }
+    )
 }

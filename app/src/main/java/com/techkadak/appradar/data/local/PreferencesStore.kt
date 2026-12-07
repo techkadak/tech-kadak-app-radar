@@ -46,17 +46,26 @@ class PreferencesStore(private val context: Context) {
         val ADMIN_TOKEN = stringPreferencesKey("admin_token")
         val ADMIN_EMAIL = stringPreferencesKey("admin_email")
         val ADMIN_ROLE = stringPreferencesKey("admin_role")
+
+        val AI_PROVIDERS_JSON = stringPreferencesKey("ai_providers_json")
+        val AI_DEFAULT_PROVIDER = stringPreferencesKey("ai_default_provider")
+
+        val GAMES_ENABLED = booleanPreferencesKey("games_enabled")
+        val GAME_SOUND = booleanPreferencesKey("game_sound")
+        val REDUCED_MOTION = booleanPreferencesKey("reduced_motion")
+        val ANIM_QUALITY = stringPreferencesKey("animation_quality")
+        val MAX_CONCURRENT_DOWNLOADS = intPreferencesKey("max_concurrent_downloads")
     }
 
     val themeConfig: Flow<ThemeConfig> = context.dataStore.data.map { p ->
-        val presetId = p[Keys.THEME_PRESET] ?: ThemePreset.TECH_KADAK_NEON.id
-        val preset = ThemePreset.entries.find { it.id == presetId } ?: ThemePreset.TECH_KADAK_NEON
+        val presetId = p[Keys.THEME_PRESET] ?: ThemePreset.LIQUID_GLASS.id
+        val preset = ThemePreset.entries.find { it.id == presetId } ?: ThemePreset.LIQUID_GLASS
         val cardId = p[Keys.CUSTOM_CARD_STYLE] ?: CardStyle.OUTLINED.id
         val cardStyle = CardStyle.entries.find { it.id == cardId } ?: CardStyle.OUTLINED
         ThemeConfig(
             preset = preset,
-            customAccentHex = p[Keys.CUSTOM_ACCENT] ?: 0xFF7CFF00,
-            customBackgroundHex = p[Keys.CUSTOM_BG] ?: 0xFF060806,
+            customAccentHex = p[Keys.CUSTOM_ACCENT] ?: 0xFFB7FF2A,
+            customBackgroundHex = p[Keys.CUSTOM_BG] ?: 0xFF050809,
             customCardStyle = cardStyle,
             cornerRadiusDp = p[Keys.CORNER_RADIUS] ?: 18,
             customDarkMode = p[Keys.CUSTOM_DARK_MODE] ?: true
@@ -106,6 +115,44 @@ class PreferencesStore(private val context: Context) {
             role = p[Keys.ADMIN_ROLE] ?: "",
             isAuthenticated = token.isNotBlank()
         )
+    }
+
+    val aiProvidersJson: Flow<String> = context.dataStore.data.map { it[Keys.AI_PROVIDERS_JSON] ?: "[]" }
+    val aiDefaultProviderId: Flow<String> = context.dataStore.data.map { it[Keys.AI_DEFAULT_PROVIDER] ?: "" }
+
+    suspend fun saveAiProviders(providersJson: String, defaultId: String) {
+        context.dataStore.edit { p ->
+            p[Keys.AI_PROVIDERS_JSON] = providersJson
+            p[Keys.AI_DEFAULT_PROVIDER] = defaultId
+        }
+    }
+
+    data class PerformancePrefs(
+        val gamesEnabled: Boolean = true,
+        val gameSound: Boolean = true,
+        val reducedMotion: Boolean = false,
+        val animationQuality: String = "high", // low | medium | high
+        val maxConcurrentDownloads: Int = 2
+    )
+
+    val performancePrefs: Flow<PerformancePrefs> = context.dataStore.data.map { p ->
+        PerformancePrefs(
+            gamesEnabled = p[Keys.GAMES_ENABLED] ?: true,
+            gameSound = p[Keys.GAME_SOUND] ?: true,
+            reducedMotion = p[Keys.REDUCED_MOTION] ?: false,
+            animationQuality = p[Keys.ANIM_QUALITY] ?: "high",
+            maxConcurrentDownloads = p[Keys.MAX_CONCURRENT_DOWNLOADS] ?: 2
+        )
+    }
+
+    suspend fun savePerformancePrefs(prefs: PerformancePrefs) {
+        context.dataStore.edit { p ->
+            p[Keys.GAMES_ENABLED] = prefs.gamesEnabled
+            p[Keys.GAME_SOUND] = prefs.gameSound
+            p[Keys.REDUCED_MOTION] = prefs.reducedMotion
+            p[Keys.ANIM_QUALITY] = prefs.animationQuality
+            p[Keys.MAX_CONCURRENT_DOWNLOADS] = prefs.maxConcurrentDownloads.coerceIn(1, 5)
+        }
     }
 
     suspend fun saveThemeConfig(config: ThemeConfig) {
