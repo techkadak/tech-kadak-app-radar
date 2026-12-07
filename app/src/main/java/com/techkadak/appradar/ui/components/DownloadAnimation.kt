@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -130,12 +131,12 @@ fun DownloadAnimation(
             DownloadAnimationType.ICON_FILL -> {
                 val corner = w * 0.22f
                 val frame = Path().apply {
-                    addRoundRect(0f, 0f, w, h, corner, corner)
+                    addRoundRect(RoundRect(0f, 0f, w, h, corner, corner))
                 }
                 drawPath(frame, track)
                 val fillH = h * effectiveProgress
                 val fillPath = Path().apply {
-                    addRoundRect(0f, h - fillH, w, h, corner, corner)
+                    addRoundRect(RoundRect(0f, h - fillH, w, h, corner, corner))
                 }
                 drawPath(fillPath, Brush.verticalGradient(listOf(accent, accentCyan)))
                 // glossy top line
@@ -168,10 +169,10 @@ fun DownloadAnimation(
                 val barH = h * 0.32f
                 val barY = (h - barH) / 2f
                 val corner = barH / 2f
-                val trackRect = Path().apply { addRoundRect(0f, barY, w, barY + barH, corner, corner) }
+                val trackRect = Path().apply { addRoundRect(RoundRect(0f, barY, w, barY + barH, corner, corner)) }
                 drawPath(trackRect, track)
                 val fw = w * effectiveProgress
-                val fillRect = Path().apply { addRoundRect(0f, barY, fw, barY + barH, corner, corner) }
+                val fillRect = Path().apply { addRoundRect(RoundRect(0f, barY, fw, barY + barH, corner.coerceAtMost(fw / 2f), corner)) }
                 if (fw > 0.5f) {
                     drawPath(fillRect, Brush.horizontalGradient(listOf(accent, accentCyan)))
                     val sheenX = (phase * w * 1.5f) - w * 0.25f
@@ -240,11 +241,11 @@ fun DownloadAnimation(
                 val x0 = (w - bw) / 2f
                 val y0 = (h - bh) / 2f
                 val corner = bh * 0.22f
-                val body = Path().apply { addRoundRect(x0, y0, x0 + bw, y0 + bh, corner, corner) }
+                val body = Path().apply { addRoundRect(RoundRect(x0, y0, x0 + bw, y0 + bh, corner, corner)) }
                 drawPath(body, track)
                 drawRect(track, topLeft = Offset(x0 + bw + 2.dp.toPx(), y0 + bh * 0.28f), size = Size(w * 0.06f, bh * 0.44f))
                 val fw = bw * effectiveProgress
-                val fill = Path().apply { addRoundRect(x0 + 2.dp.toPx(), y0 + 2.dp.toPx(), x0 + 2.dp.toPx() + fw, y0 + bh - 2.dp.toPx(), corner * 0.6f, corner * 0.6f) }
+                val fill = Path().apply { addRoundRect(RoundRect(x0 + 2.dp.toPx(), y0 + 2.dp.toPx(), x0 + 2.dp.toPx() + fw, y0 + bh - 2.dp.toPx(), (corner * 0.6f).coerceAtMost(fw / 2f), corner * 0.6f)) }
                 if (fw > 1f) drawPath(fill, Brush.verticalGradient(listOf(accent, accentCyan)))
                 if (effectiveProgress > 0.98f) {
                     drawCircle(accent, radius = w * 0.05f, center = Offset(x0 + bw + 3.dp.toPx(), y0 + bh / 2f))
