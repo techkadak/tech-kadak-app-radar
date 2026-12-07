@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.techkadak.appradar.data.repository.AppRadarRepository
 import com.techkadak.appradar.ui.components.DownloadAnimation
 import com.techkadak.appradar.ui.components.DownloadAnimationType
+import com.techkadak.appradar.ui.components.RadarCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,7 +39,7 @@ import java.io.File
 
 data class CleanCategory(val key: String, val label: String, val icon: ImageVector, val count: Int, val sizeBytes: Long)
 
-private suspend fun scanStorage(context: Context): Pair<List<CleanCategory>, List<Pair<Uri, String>>> = withContext(Dispatchers.IO) {
+private suspend fun scanStorage(context: Context): Pair<List<Pair<Uri, String>>, List<CleanCategory>> = withContext(Dispatchers.IO) {
     val categories = mutableListOf<CleanCategory>()
     val duplicates = mutableListOf<Pair<Uri, String>>()
 

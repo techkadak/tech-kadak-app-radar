@@ -130,18 +130,12 @@ fun DownloadAnimation(
             DownloadAnimationType.ICON_FILL -> {
                 val corner = w * 0.22f
                 val frame = Path().apply {
-                    addRoundRect(
-                        androidx.compose.ui.geometry.Rect(0f, 0f, w, h),
-                        CornerRadius(corner, corner)
-                    )
+                    addRoundRect(0f, 0f, w, h, corner, corner)
                 }
                 drawPath(frame, track)
                 val fillH = h * effectiveProgress
                 val fillPath = Path().apply {
-                    addRoundRect(
-                        androidx.compose.ui.geometry.Rect(0f, h - fillH, w, h),
-                        CornerRadius(corner, corner)
-                    )
+                    addRoundRect(0f, h - fillH, w, h, corner, corner)
                 }
                 drawPath(fillPath, Brush.verticalGradient(listOf(accent, accentCyan)))
                 // glossy top line
@@ -174,10 +168,10 @@ fun DownloadAnimation(
                 val barH = h * 0.32f
                 val barY = (h - barH) / 2f
                 val corner = barH / 2f
-                val trackRect = Path().apply { addRoundRect(androidx.compose.ui.geometry.Rect(0f, barY, w, barY + barH), CornerRadius(corner, corner)) }
+                val trackRect = Path().apply { addRoundRect(0f, barY, w, barY + barH, corner, corner) }
                 drawPath(trackRect, track)
                 val fw = w * effectiveProgress
-                val fillRect = Path().apply { addRoundRect(androidx.compose.ui.geometry.Rect(0f, barY, fw, barY + barH), CornerRadius(corner, corner)) }
+                val fillRect = Path().apply { addRoundRect(0f, barY, fw, barY + barH, corner, corner) }
                 if (fw > 0.5f) {
                     drawPath(fillRect, Brush.horizontalGradient(listOf(accent, accentCyan)))
                     val sheenX = (phase * w * 1.5f) - w * 0.25f
@@ -246,11 +240,11 @@ fun DownloadAnimation(
                 val x0 = (w - bw) / 2f
                 val y0 = (h - bh) / 2f
                 val corner = bh * 0.22f
-                val body = Path().apply { addRoundRect(androidx.compose.ui.geometry.Rect(x0, y0, x0 + bw, y0 + bh), CornerRadius(corner, corner)) }
+                val body = Path().apply { addRoundRect(x0, y0, x0 + bw, y0 + bh, corner, corner) }
                 drawPath(body, track)
                 drawRect(track, topLeft = Offset(x0 + bw + 2.dp.toPx(), y0 + bh * 0.28f), size = Size(w * 0.06f, bh * 0.44f))
                 val fw = bw * effectiveProgress
-                val fill = Path().apply { addRoundRect(androidx.compose.ui.geometry.Rect(x0 + 2.dp.toPx(), y0 + 2.dp.toPx(), x0 + 2.dp.toPx() + fw, y0 + bh - 2.dp.toPx()), CornerRadius(corner * 0.6f, corner * 0.6f)) }
+                val fill = Path().apply { addRoundRect(x0 + 2.dp.toPx(), y0 + 2.dp.toPx(), x0 + 2.dp.toPx() + fw, y0 + bh - 2.dp.toPx(), corner * 0.6f, corner * 0.6f) }
                 if (fw > 1f) drawPath(fill, Brush.verticalGradient(listOf(accent, accentCyan)))
                 if (effectiveProgress > 0.98f) {
                     drawCircle(accent, radius = w * 0.05f, center = Offset(x0 + bw + 3.dp.toPx(), y0 + bh / 2f))
