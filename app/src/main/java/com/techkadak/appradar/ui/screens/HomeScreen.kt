@@ -25,6 +25,7 @@ import com.techkadak.appradar.data.model.AppEntry
 import com.techkadak.appradar.data.model.CatalogUpdateInfo
 import com.techkadak.appradar.data.model.DailyCollectionEntity
 import com.techkadak.appradar.data.repository.AppRadarRepository
+import com.techkadak.appradar.data.update.AppUpdateState
 import com.techkadak.appradar.ui.components.*
 
 @Composable
@@ -36,12 +37,14 @@ fun HomeScreen(
     isLoading: Boolean,
     catalogUpdate: CatalogUpdateInfo?,
     dismissedCatalogVersion: String,
+    updateState: AppUpdateState,
     onSyncCatalog: () -> Unit,
     onDismissBanner: (String) -> Unit,
     onOpenApp: (String) -> Unit,
     onDownloadApp: (AppEntry) -> Unit,
     onOpenCategory: (String) -> Unit,
-    onOpenAi: () -> Unit
+    onOpenAi: () -> Unit,
+    onDownloadUpdate: () -> Unit
 ) {
     var selectedDailyIdx by remember { mutableIntStateOf(0) }
     val appById = remember(apps) { apps.associateBy { it.id } }
@@ -90,6 +93,16 @@ fun HomeScreen(
                     summary = catalogUpdate.summary,
                     onUpdateNow = onSyncCatalog,
                     onDismiss = { onDismissBanner(catalogUpdate.latestVersion) }
+                )
+            }
+        }
+
+        // In-app TechKadak update banner (shows on Home whenever a new build is released)
+        if (updateState is AppUpdateState.Available) {
+            item(key = "update_app_banner") {
+                UpdateAvailableBanner(
+                    state = updateState,
+                    onDownload = onDownloadUpdate
                 )
             }
         }
@@ -434,6 +447,51 @@ private fun FeaturedCarouselItem(
                         Text("Details", fontWeight = FontWeight.Bold)
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdateAvailableBanner(
+    state: AppUpdateState.Available,
+    onDownload: () -> Unit
+) {
+    RadarCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier.padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Icon(
+                Icons.Rounded.SystemUpdate,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(28.dp)
+            )
+            Spacer(Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Update available — v${state.latestVersion}",
+                    fontWeight = FontWeight.Black,
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.titleSmall
+                )
+                Text(
+                    text = "A new TechKadak build is ready.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Button(
+                onClick = onDownload,
+                shape = RoundedCornerShape(999.dp),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
+            ) {
+                Text("Download & Install", fontWeight = FontWeight.Bold)
             }
         }
     }

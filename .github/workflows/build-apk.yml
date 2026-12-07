@@ -54,7 +54,19 @@ jobs:
       - name: Setup Gradle cache
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
+      - name: Prepare stable signing keystore
+        env:
+          KS_B64: ${{ secrets.APPRADAR_KEYSTORE_B64 }}
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/techkadak-release.p12"
+          chmod 600 "$RUNNER_TEMP/techkadak-release.p12"
+
+      - name: Build Debug APK (stable-signed)
+        env:
+          APPRADAR_KEYSTORE_PATH: ${{ runner.temp }}/techkadak-release.p12
+          APPRADAR_KEYSTORE_PASSWORD: ${{ secrets.APPRADAR_KEYSTORE_PASSWORD }}
+          APPRADAR_KEY_ALIAS: ${{ secrets.APPRADAR_KEY_ALIAS }}
+          APPRADAR_KEY_PASSWORD: ${{ secrets.APPRADAR_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug

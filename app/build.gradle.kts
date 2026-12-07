@@ -40,6 +40,7 @@ android {
         if (hasSigning) {
             create("release") {
                 storeFile = file(ksPath!!)
+                storeType = "PKCS12"
                 storePassword = System.getenv("APPRADAR_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("APPRADAR_KEY_ALIAS")
                 keyPassword = System.getenv("APPRADAR_KEY_PASSWORD")
@@ -56,6 +57,12 @@ android {
                 "proguard-rules.pro"
             )
             if (hasSigning) signingConfig = signingConfigs.getByName("release")
+        }
+        // Every official APK (debug or release) from CI uses the SAME stable
+        // signing key so updates install over existing installs without
+        // uninstall/delete (same package + same signature).
+        if (hasSigning) {
+            getByName("debug") { signingConfig = signingConfigs.getByName("release") }
         }
     }
 

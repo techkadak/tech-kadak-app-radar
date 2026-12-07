@@ -180,7 +180,9 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                             selectedCategory = cat
                             navController.navigate(BottomTab.CATEGORIES.route) { launchSingleTop = true }
                         },
-                        onOpenAi = { navController.navigate(BottomTab.AI.route) { launchSingleTop = true } }
+                        onOpenAi = { navController.navigate(BottomTab.AI.route) { launchSingleTop = true } },
+                        updateState = appUpdateState,
+                        onDownloadUpdate = { vm.downloadAppUpdate() }
                     )
                 }
 
