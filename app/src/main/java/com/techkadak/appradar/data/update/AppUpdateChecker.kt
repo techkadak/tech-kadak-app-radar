@@ -6,13 +6,17 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
+import com.google.gson.Gson
 import com.techkadak.appradar.BuildConfig
+import com.techkadak.appradar.data.local.PreferencesStore
 import com.techkadak.appradar.data.remote.GitHubApiService
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -44,16 +48,64 @@ sealed interface AppUpdateState {
     data class Error(val message: String) : AppUpdateState
 }
 
+/** Persisted copy of the last successfully discovered update. */
+data class LastKnownUpdate(
+    val version: String = "",
+    val notes: String = "",
+    val url: String = "",
+    val size: Long = 0L
+)
+
 /**
  * Checks GitHub Releases for a newer TechKadak build, downloads the new APK,
  * and hands it to Android's official system package installer for user confirmation.
+ * The last discovered update is persisted so the UI can still show it even if
+ * later network checks fail (e.g. GitHub API rate limits).
  */
-class AppUpdateChecker(private val context: Context) {
+class AppUpdateChecker(
+    private val context: Context,
+    private val prefs: PreferencesStore? = null
+) {
 
     private val _state = MutableStateFlow<AppUpdateState>(AppUpdateState.Idle)
     val state: StateFlow<AppUpdateState> = _state.asStateFlow()
 
     private var lastDownloadedFile: File? = null
+
+    private val gson = Gson()
+
+    init {
+        restoreLastKnownUpdate()
+    }
+
+    /** Show the persisted update immediately (no network needed). */
+    private fun restoreLastKnownUpdate() {
+        val prefs = prefs ?: return
+        val json = runCatching { runBlocking { prefs.lastKnownUpdate.first() } }.getOrDefault("")
+        if (json.isBlank()) return
+        val saved = runCatching { gson.fromJson(json, LastKnownUpdate::class.java) }.getOrNull()
+        if (saved != null && saved.version.isNotBlank() && isNewer(saved.version, BuildConfig.VERSION_NAME)) {
+            _state.value = AppUpdateState.Available(
+                latestVersion = saved.version,
+                releaseNotes = saved.notes,
+                apkUrl = saved.url,
+                apkSizeBytes = saved.size
+            )
+        }
+    }
+
+    private fun persistLastKnownUpdate(available: AppUpdateState.Available) {
+        val prefs = prefs ?: return
+        val json = gson.toJson(
+            LastKnownUpdate(available.latestVersion, available.releaseNotes, available.apkUrl, available.apkSizeBytes)
+        )
+        runCatching { runBlocking { prefs.setLastKnownUpdate(json) } }
+    }
+
+    private fun clearLastKnownUpdate() {
+        val prefs = prefs ?: return
+        runCatching { runBlocking { prefs.setLastKnownUpdate("") } }
+    }
 
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
@@ -84,6 +136,7 @@ class AppUpdateChecker(private val context: Context) {
                 _state.value = AppUpdateState.Error(
                     "No published release found yet. Check again after an update is released."
                 )
+                restoreLastKnownUpdate()
                 return
             }
             val release = resp.body()!!
@@ -96,19 +149,23 @@ class AppUpdateChecker(private val context: Context) {
                     )
                     return
                 }
-                _state.value = AppUpdateState.Available(
+                val available = AppUpdateState.Available(
                     latestVersion = latestTag,
                     releaseNotes = release.body?.trim().orEmpty(),
                     apkUrl = apk.downloadUrl,
                     apkSizeBytes = apk.size
                 )
+                persistLastKnownUpdate(available)
+                _state.value = available
             } else {
+                clearLastKnownUpdate()
                 _state.value = AppUpdateState.UpToDate
             }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             _state.value = AppUpdateState.Error(e.message ?: "Network error while checking for updates.")
+            restoreLastKnownUpdate()
         }
     }
 

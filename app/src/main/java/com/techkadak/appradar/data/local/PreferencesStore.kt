@@ -63,6 +63,7 @@ class PreferencesStore(private val context: Context) {
 
         val LOCAL_AI_ENABLED = booleanPreferencesKey("local_ai_enabled")
         val DAILY_ADD_LAST = longPreferencesKey("daily_add_last_epoch")
+        val LAST_KNOWN_UPDATE = stringPreferencesKey("last_known_update")
     }
 
     val themeConfig: Flow<ThemeConfig> = context.dataStore.data.map { p ->
@@ -195,6 +196,12 @@ class PreferencesStore(private val context: Context) {
 
     suspend fun setDailyAddLastEpoch(epochMs: Long) {
         context.dataStore.edit { it[Keys.DAILY_ADD_LAST] = epochMs }
+    }
+
+    val lastKnownUpdate: Flow<String> = context.dataStore.data.map { it[Keys.LAST_KNOWN_UPDATE] ?: "" }
+
+    suspend fun setLastKnownUpdate(json: String) {
+        context.dataStore.edit { it[Keys.LAST_KNOWN_UPDATE] = json }
     }
 
     suspend fun saveThemeConfig(config: ThemeConfig) {

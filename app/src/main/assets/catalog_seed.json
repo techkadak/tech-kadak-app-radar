@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.07.7",
+  "catalogVersion": "2026.12.07.8",
   "generatedAt": "2026-12-07T12:00:00+05:30",
   "verifiedNotice": "All app metadata, release tags, licenses, star counts, and GitHub APK assets were fetched directly from official GitHub and F-Droid APIs. Community ratings start at 0 until real user reviews are submitted.",
   "apps": [
@@ -1531,7 +1531,7 @@
       ],
       "sourceType": "GitHub",
       "license": "MIT",
-      "version": "v1.5.0",
+      "version": "v1.5.1",
       "releaseDate": "2026-12-07",
       "updatedAt": "2026-12-07",
       "apkSizeBytes": 0,
@@ -1551,7 +1551,7 @@
         "REQUEST_INSTALL_PACKAGES",
         "POST_NOTIFICATIONS"
       ],
-      "changelog": "v1.5.0: Teal Premium Dark redesign, new bottom nav (Home/Explore/Search/Wishlist/My Apps), persistent update banner with changelog, daily new apps auto-add, Mods & Tools categories.",
+      "changelog": "v1.5.1: Update popup fixes — real retry, back always works, download hides to background, remembered update shows even offline/rate-limited.",
       "features": [
         "In-app update checks from GitHub Releases",
         "APK download with progress",

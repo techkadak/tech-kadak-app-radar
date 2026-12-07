@@ -147,7 +147,7 @@ fun HomeScreen(
         }
 
         // In-app TechKadak update banner (shows on Home whenever a new build is released)
-        if (updateState is AppUpdateState.Available) {
+        if (updateState is AppUpdateState.Available || updateState is AppUpdateState.Downloading || updateState is AppUpdateState.ReadyToInstall) {
             item(key = "update_app_banner") {
                 UpdateAvailableBanner(
                     state = updateState,
@@ -536,7 +536,7 @@ private fun FeaturedCarouselItem(
 
 @Composable
 private fun UpdateAvailableBanner(
-    state: AppUpdateState.Available,
+    state: AppUpdateState,
     onDownload: () -> Unit,
     onInstall: () -> Unit
 ) {
@@ -545,90 +545,135 @@ private fun UpdateAvailableBanner(
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Surface(
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Icon(
-                        Icons.Rounded.SystemUpdate,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.padding(10.dp).size(26.dp)
-                    )
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "TechKadak Update Available",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Black
-                    )
-                    Text(
-                        text = "Version ${state.latestVersion} • ${"%.1f".format(state.apkSizeBytes / 1024f / 1024f)} MB",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                Surface(
-                    color = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(999.dp)
-                ) {
-                    Text(
-                        "NEW",
-                        color = MaterialTheme.colorScheme.onPrimary,
-                        style = MaterialTheme.typography.labelSmall,
-                        fontWeight = FontWeight.Black,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                    )
-                }
-            }
-
-            if (state.releaseNotes.isNotBlank()) {
-                Surface(
-                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Column(
-                        modifier = Modifier.padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        Text(
-                            "What's new in v${state.latestVersion}",
-                            style = MaterialTheme.typography.labelLarge,
+        when (state) {
+            is AppUpdateState.Available -> {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(
+                                Icons.Rounded.SystemUpdate,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(10.dp).size(26.dp)
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "TechKadak Update Available",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Black
+                            )
+                            Text(
+                                text = "Version ${state.latestVersion} • ${"%.1f".format(state.apkSizeBytes / 1024f / 1024f)} MB",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Surface(
                             color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Bold
-                        )
-                        state.releaseNotes.lineSequence()
-                            .filter { it.isNotBlank() }
-                            .take(5)
-                            .forEach { line ->
+                            shape = RoundedCornerShape(999.dp)
+                        ) {
+                            Text(
+                                "NEW",
+                                color = MaterialTheme.colorScheme.onPrimary,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Black,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
+                    }
+
+                    if (state.releaseNotes.isNotBlank()) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Column(
+                                modifier = Modifier.padding(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
+                            ) {
                                 Text(
-                                    text = "• ${line.trim().removePrefix("-").removePrefix("*").trim()}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    "What's new in v${state.latestVersion}",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.Bold
                                 )
+                                state.releaseNotes.lineSequence()
+                                    .filter { it.isNotBlank() }
+                                    .take(5)
+                                    .forEach { line ->
+                                        Text(
+                                            text = "• ${line.trim().removePrefix("-").removePrefix("*").trim()}",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
                             }
+                        }
+                    }
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Button(
+                            onClick = onDownload,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Download & Install", fontWeight = FontWeight.SemiBold)
+                        }
+                        TextButton(onClick = onInstall) {
+                            Text("Install", color = MaterialTheme.colorScheme.primary)
+                        }
                     }
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Button(
-                    onClick = onDownload,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.weight(1f)
+            is AppUpdateState.Downloading -> {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text("Download & Install", fontWeight = FontWeight.SemiBold)
-                }
-                TextButton(onClick = onInstall) {
-                    Text("Install", color = MaterialTheme.colorScheme.primary)
+                    DownloadAnimation(
+                        type = DownloadAnimationType.CIRCULAR_RING,
+                        progress = state.progress,
+                        modifier = Modifier.size(56.dp)
+                    )
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Downloading update…", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Black)
+                        Text(
+                            "${(state.progress * 100).toInt()}% • ${(state.progress * state.bytesTotal / (1024 * 1024)).toInt()} MB / ${(state.bytesTotal / (1024 * 1024)).toInt()} MB",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                    }
                 }
             }
+
+            is AppUpdateState.ReadyToInstall -> {
+                Row(
+                    modifier = Modifier.padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(Icons.Rounded.CheckCircle, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Update downloaded", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Black)
+                        Text("Tap Install to complete the update.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Button(onClick = onInstall, shape = RoundedCornerShape(12.dp)) {
+                        Text("Install")
+                    }
+                }
+            }
+
+            else -> {}
         }
     }
 }

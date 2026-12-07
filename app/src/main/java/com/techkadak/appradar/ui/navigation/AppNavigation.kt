@@ -92,7 +92,8 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
             state = appUpdateState,
             onDismiss = { vm.dismissUpdateDialogForSession() },
             onDownload = { vm.downloadAppUpdate() },
-            onInstall = { vm.installAppUpdate() }
+            onInstall = { vm.installAppUpdate() },
+            onRetry = { vm.retryUpdateCheck() }
         )
     }
 
@@ -384,7 +385,8 @@ private fun UpdateAvailableDialog(
     state: AppUpdateState,
     onDismiss: () -> Unit,
     onDownload: () -> Unit,
-    onInstall: () -> Unit
+    onInstall: () -> Unit,
+    onRetry: () -> Unit
 ) {
     val title = when (state) {
         is AppUpdateState.Available -> "Update available — v${state.latestVersion}"
@@ -395,7 +397,7 @@ private fun UpdateAvailableDialog(
     }
 
     AlertDialog(
-        onDismissRequest = { if (state !is AppUpdateState.Downloading) onDismiss() },
+        onDismissRequest = onDismiss,
         containerColor = MaterialTheme.colorScheme.surface,
         icon = {
             Surface(
@@ -473,7 +475,7 @@ private fun UpdateAvailableDialog(
                                 color = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                "Please keep the app open while downloading…",
+                                "Download continues in the background — you can close this popup.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -532,7 +534,7 @@ private fun UpdateAvailableDialog(
                     }
                 }
                 is AppUpdateState.Error -> {
-                    Button(onClick = onDownload, shape = RoundedCornerShape(12.dp)) {
+                    Button(onClick = onRetry, shape = RoundedCornerShape(12.dp)) {
                         Text("Try Again")
                     }
                 }
@@ -544,8 +546,13 @@ private fun UpdateAvailableDialog(
                 is AppUpdateState.Available -> {
                     TextButton(onClick = onDismiss) { Text("Maybe Later") }
                 }
+                is AppUpdateState.Downloading -> {
+                    TextButton(onClick = onDismiss) { Text("Hide (keep downloading)") }
+                }
+                is AppUpdateState.Error -> {
+                    TextButton(onClick = onDismiss) { Text("Close") }
+                }
                 is AppUpdateState.ReadyToInstall -> {}
-                is AppUpdateState.Error -> {}
                 else -> {}
             }
         }

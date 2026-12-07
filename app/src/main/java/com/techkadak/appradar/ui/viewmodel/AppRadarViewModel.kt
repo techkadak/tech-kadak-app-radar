@@ -185,7 +185,7 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
     }
 
     // ── In-App Update System ──────────────────────────────────────────────
-    private val appUpdater = AppUpdateChecker(getApplication())
+    private val appUpdater = AppUpdateChecker(getApplication(), repo.prefs)
 
     val appUpdateState: StateFlow<AppUpdateState> = appUpdater.state
 
@@ -231,6 +231,16 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
     fun installAppUpdate() = viewModelScope.launch {
         appUpdater.installUpdate()
         when (val s = appUpdateState.value) {
+            is AppUpdateState.Error -> showToast(s.message)
+            else -> Unit
+        }
+    }
+
+    fun retryUpdateCheck() = viewModelScope.launch {
+        appUpdater.checkForUpdate()
+        when (val s = appUpdateState.value) {
+            is AppUpdateState.Available -> showToast("Update v${s.latestVersion} available!")
+            is AppUpdateState.UpToDate -> showToast("You're on the latest version.")
             is AppUpdateState.Error -> showToast(s.message)
             else -> Unit
         }
