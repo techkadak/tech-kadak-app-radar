@@ -6,6 +6,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -54,12 +55,12 @@ class AiProviderManager {
     private var persist: ((List<AiProviderConfig>, String) -> Unit)? = null
 
     /** Attach DataStore-backed storage (called once from the ViewModel). */
-    fun attachStorage(
-        load: () -> Pair<List<AiProviderConfig>, String>,
-        save: (List<AiProviderConfig>, String) -> Unit
+    suspend fun attachStorage(
+        load: suspend () -> Pair<List<AiProviderConfig>, String>,
+        save: suspend (List<AiProviderConfig>, String) -> Unit
     ) {
-        storage = { load() }
-        persist = { list, def -> save(list, def) }
+        storage = { runBlocking { load() } }
+        persist = { list, def -> runBlocking { save(list, def) } }
         val (list, def) = load()
         _providers.value = list
         _defaultId.value = def

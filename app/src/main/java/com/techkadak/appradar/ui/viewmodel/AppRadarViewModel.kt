@@ -13,6 +13,7 @@ import com.techkadak.appradar.data.update.AppUpdateState
 import com.techkadak.appradar.data.ai.AiProviderConfig
 import com.techkadak.appradar.data.ai.AiProviderManager
 import com.techkadak.appradar.data.ai.AiTestResult
+import com.techkadak.appradar.data.local.PreferencesStore
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.flow.*
@@ -222,22 +223,22 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
     private val providerListType = object : TypeToken<List<AiProviderConfig>>() {}.type
 
     init {
-        aiMgr.attachStorage(
-            load = {
-                val json = repo.prefs.aiProvidersJson.first()
-                val list: List<AiProviderConfig> = try {
-                    gson.fromJson(json, providerListType) ?: emptyList()
-                } catch (_: Exception) {
-                    emptyList()
-                }
-                list to repo.prefs.aiDefaultProviderId.first()
-            },
-            save = { list, defId ->
-                viewModelScope.launch {
+        viewModelScope.launch {
+            aiMgr.attachStorage(
+                load = {
+                    val json = repo.prefs.aiProvidersJson.first()
+                    val list: List<AiProviderConfig> = try {
+                        gson.fromJson(json, providerListType) ?: emptyList()
+                    } catch (_: Exception) {
+                        emptyList()
+                    }
+                    list to repo.prefs.aiDefaultProviderId.first()
+                },
+                save = { list, defId ->
                     repo.prefs.saveAiProviders(gson.toJson(list), defId)
                 }
-            }
-        )
+            )
+        }
     }
 
     val aiProviders: StateFlow<List<AiProviderConfig>> = aiMgr.providers
