@@ -9,6 +9,8 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.techkadak.appradar.AppRadarApplication
 import com.techkadak.appradar.R
+import com.techkadak.appradar.data.update.AppUpdateChecker
+import com.techkadak.appradar.data.update.AppUpdateState
 import kotlinx.coroutines.flow.first
 
 class DailyRefreshWorker(
@@ -29,6 +31,20 @@ class DailyRefreshWorker(
                 title = "TechKadak Catalog Updated",
                 body = info.summary
             )
+        }
+
+        // In-app update check: notify even when the app is closed.
+        runCatching {
+            val updater = AppUpdateChecker(applicationContext)
+            updater.checkForUpdate()
+            val st = updater.state.value
+            if (st is AppUpdateState.Available && notifPrefs.catalogUpdatesEnabled) {
+                postNotification(
+                    channelId = CHANNEL_CATALOG,
+                    title = "TechKadak Update Available",
+                    body = "v${st.latestVersion} is ready — open the app to download & install."
+                )
+            }
         }
         return Result.success()
     }

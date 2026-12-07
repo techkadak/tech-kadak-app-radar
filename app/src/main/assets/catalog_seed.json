@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.07.4",
+  "catalogVersion": "2026.12.07.5",
   "generatedAt": "2026-12-07T12:00:00+05:30",
   "verifiedNotice": "All app metadata, release tags, licenses, star counts, and GitHub APK assets were fetched directly from official GitHub and F-Droid APIs. Community ratings start at 0 until real user reviews are submitted.",
   "apps": [
@@ -1531,7 +1531,7 @@
       ],
       "sourceType": "GitHub",
       "license": "MIT",
-      "version": "v1.4.0",
+      "version": "v1.4.1",
       "releaseDate": "2026-12-07",
       "updatedAt": "2026-12-07",
       "apkSizeBytes": 0,
@@ -1551,7 +1551,7 @@
         "REQUEST_INSTALL_PACKAGES",
         "POST_NOTIFICATIONS"
       ],
-      "changelog": "v1.4.0: 12 new themes (Rainbow, Pastel, Sakura, Mint, Lavender, Frost, Solar, Sunset, Matrix, Bubblegum, Mono Ink), 10 selectable download animations, Chrome-style browser tab, live video background, storage cleaner, developer credits.",
+      "changelog": "v1.4.1: background update-check notification — update alerts now appear even when the app is closed.",
       "features": [
         "In-app update checks from GitHub Releases",
         "APK download with progress",
