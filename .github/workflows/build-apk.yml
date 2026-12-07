@@ -8,6 +8,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   android-build:
     runs-on: ubuntu-latest
@@ -61,10 +64,16 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/TechKadak-AppRadar.apk
 
       - name: Attach APK to GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          files: app/build/outputs/apk/debug/TechKadak-AppRadar.apk
-          generate_release_notes: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            app/build/outputs/apk/debug/TechKadak-AppRadar.apk \
+            --title "TechKadak App Radar $GITHUB_REF_NAME" \
+            --generate-notes \
+          || { echo "Release may already exist — uploading asset instead."; \
+               gh release upload "$GITHUB_REF_NAME" \
+                 app/build/outputs/apk/debug/TechKadak-AppRadar.apk --clobber; }
 
   backend-test:
     runs-on: ubuntu-latest
