@@ -34,6 +34,8 @@ import com.techkadak.appradar.data.remote.GhRepoDto
 import com.techkadak.appradar.data.repository.AppRadarRepository
 import com.techkadak.appradar.ui.components.RadarCard
 import com.techkadak.appradar.ui.components.SectionHeader
+import com.techkadak.appradar.ui.components.DownloadAnimation
+import com.techkadak.appradar.ui.components.DownloadAnimationType
 import kotlin.math.hypot
 import kotlin.random.Random
 import kotlinx.coroutines.delay
@@ -44,6 +46,7 @@ fun UpdatesAndDownloadsScreen(
     installedComparisons: List<InstalledAppComparison>,
     githubResults: List<GhRepoDto>,
     githubBusy: Boolean,
+    animationType: DownloadAnimationType,
     onPause: (String) -> Unit,
     onResume: (String) -> Unit,
     onCancel: (String) -> Unit,
@@ -82,7 +85,7 @@ fun UpdatesAndDownloadsScreen(
                 } else {
                     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(downloads, key = { it.id }) { rec ->
-                            DownloadItemCard(rec, onPause, onResume, onCancel, onRetry, onInstall)
+                            DownloadItemCard(rec, animationType, onPause, onResume, onCancel, onRetry, onInstall)
                         }
                     }
                 }
@@ -188,6 +191,7 @@ fun UpdatesAndDownloadsScreen(
 @Composable
 private fun DownloadItemCard(
     rec: DownloadRecord,
+    animationType: DownloadAnimationType,
     onPause: (String) -> Unit,
     onResume: (String) -> Unit,
     onCancel: (String) -> Unit,
@@ -204,17 +208,26 @@ private fun DownloadItemCard(
             }
             Text(rec.fileName, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (rec.status == "DOWNLOADING" || rec.status == "PAUSED") {
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(7.dp)
-                        .clip(RoundedCornerShape(99.dp))
-                )
-                Text(
-                    "${(progress * 100).toInt()}% • ${AppRadarRepository.formatBytes(rec.downloadedBytes)} / ${AppRadarRepository.formatBytes(rec.totalBytes)}",
-                    style = MaterialTheme.typography.labelSmall
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    DownloadAnimation(
+                        type = animationType,
+                        progress = progress,
+                        modifier = Modifier.size(64.dp)
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            "${(progress * 100).toInt()}% • ${AppRadarRepository.formatBytes(rec.downloadedBytes)} / ${AppRadarRepository.formatBytes(rec.totalBytes)}",
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            if (rec.status == "PAUSED") "Paused — resume to continue" else "Downloading…",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             }
             if (rec.actualSha256.isNotBlank()) {
                 val badge = when (rec.sha256Verified) {

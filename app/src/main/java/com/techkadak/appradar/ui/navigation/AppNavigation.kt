@@ -20,6 +20,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.techkadak.appradar.data.update.AppUpdateState
 import com.techkadak.appradar.ui.components.BrandTopBar
+import com.techkadak.appradar.ui.components.DownloadAnimationType
 import com.techkadak.appradar.ui.screens.*
 import com.techkadak.appradar.ui.viewmodel.AppRadarViewModel
 
@@ -28,7 +29,8 @@ private enum class BottomTab(val route: String, val label: String, val icon: Ima
     CATEGORIES("categories", "Categories", Icons.Rounded.GridView),
     SEARCH("search", "Search", Icons.Rounded.Search),
     UPDATES("updates", "Updates", Icons.Rounded.Download),
-    AI("ai", "AI Radar", Icons.Rounded.AutoAwesome)
+    AI("ai", "AI Radar", Icons.Rounded.AutoAwesome),
+    BROWSER("browser", "Browser", Icons.Rounded.Public)
 }
 
 @Composable
@@ -219,6 +221,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         installedComparisons = installedComparisons,
                         githubResults = githubResults,
                         githubBusy = githubBusy,
+                        animationType = DownloadAnimationType.fromId(vm.downloadAnimationId.collectAsState().value),
                         onPause = { vm.pauseDownload(it) },
                         onResume = { vm.resumeDownload(it) },
                         onCancel = { vm.cancelDownload(it) },
@@ -241,6 +244,14 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onOpenApp = { id -> navController.navigate("detail/$id") },
                         onDownloadApp = { vm.startAppDownload(it) }
                     )
+                }
+
+                composable(BottomTab.BROWSER.route) {
+                    BrowserScreen()
+                }
+
+                composable("cleaner") {
+                    CleanerScreen(onBack = { navController.popBackStack() })
                 }
 
                 composable(
@@ -300,7 +311,12 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onSetDefaultAiProvider = { vm.setDefaultAiProvider(it) },
                         onTestAiProvider = { cfg, key -> vm.testAiProvider(cfg, key) },
                         performancePrefs = vm.performancePrefs.collectAsState().value,
-                        onSavePerformance = { vm.savePerformancePrefs(it) }
+                        onSavePerformance = { vm.savePerformancePrefs(it) },
+                        downloadAnimationId = vm.downloadAnimationId.collectAsState().value,
+                        onSelectDownloadAnimation = { vm.setDownloadAnimation(it) },
+                        videoBg = vm.videoBg.collectAsState().value,
+                        onSaveVideoBg = { vm.saveVideoBg(it) },
+                        onOpenCleaner = { navController.navigate("cleaner") }
                     )
                 }
 

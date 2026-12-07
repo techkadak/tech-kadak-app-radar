@@ -22,7 +22,7 @@ class AppRadarUnitTests {
 
     @Test
     fun all7ThemesDefined() {
-        assertEquals(8, ThemePreset.entries.size)
+        assertEquals(14, ThemePreset.entries.size)
         assertEquals(ThemePreset.LIQUID_GLASS, ThemePreset.entries.first())
         assertEquals(ThemePreset.CUSTOM, ThemePreset.entries.last())
     }

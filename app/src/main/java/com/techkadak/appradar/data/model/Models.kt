@@ -30,12 +30,18 @@ object AppCategories {
 
 enum class ThemePreset(val id: String, val displayName: String, val subtitle: String) {
     LIQUID_GLASS("liquid_glass", "Liquid Glass", "Frosted layered glass • neon lime glow"),
-    MATERIAL_YOU("material_you", "Material You", "Dynamic colour system • soft rounded shapes"),
-    SAMSUNG_ONE_UI("samsung_one_ui", "Samsung One UI", "Clean, spacious & comfortable premium UI"),
-    COLOROS("coloros", "ColorOS", "Vibrant gradients • colourful translucent surfaces"),
-    NOTHING_OS("nothing_os", "Nothing OS", "Monochrome minimal • dot-matrix aesthetic"),
-    HYPEROS("hyperos", "HyperOS", "Futuristic layered gradients • dynamic effects"),
-    OXYGENOS("oxygenos", "OxygenOS", "Minimal refined typography • balanced contrast"),
+    RAINBOW_PRISM("rainbow_prism", "Rainbow Prism", "Dark base • rainbow gradient accents"),
+    PASTEL_DREAM("pastel_dream", "Pastel Dream", "Soft pastel light theme"),
+    PASTEL_NIGHT("pastel_night", "Pastel Night", "Dark base • pastel accents"),
+    SAKURA_BLOSSOM("sakura_blossom", "Sakura Blossom", "Cherry blossom pink pastel"),
+    MINT_FRESH("mint_fresh", "Mint Fresh", "Soft mint green pastel"),
+    LAVENDER_CLOUD("lavender_cloud", "Lavender Cloud", "Purple-lilac pastel"),
+    FROST_ICE("frost_ice", "Frost Ice", "Icy blue frosted glass"),
+    GOLDEN_SOLAR("golden_solar", "Golden Solar", "Warm amber/gold premium"),
+    SUNSET_GLOW("sunset_glow", "Sunset Glow", "Orange-pink gradient light"),
+    MATRIX_GREEN("matrix_green", "Matrix Green", "Terminal green on black"),
+    BUBBLEGUM("bubblegum", "Bubblegum", "Bright pink/cyan fun"),
+    MONO_INK("mono_ink", "Mono Ink", "Pure black/white minimal"),
     CUSTOM("custom", "Custom Theme", "Your own accent, surface, cards & corners")
 }
 

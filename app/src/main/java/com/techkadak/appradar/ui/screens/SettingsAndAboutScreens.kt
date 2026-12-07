@@ -2,6 +2,8 @@ package com.techkadak.appradar.ui.screens
 
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,6 +35,8 @@ import com.techkadak.appradar.data.ai.AiTestResult
 import com.techkadak.appradar.data.local.PreferencesStore
 import com.techkadak.appradar.ui.components.RadarCard
 import com.techkadak.appradar.ui.components.SectionHeader
+import com.techkadak.appradar.ui.components.DownloadAnimation
+import com.techkadak.appradar.ui.components.DownloadAnimationType
 import java.util.UUID
 
 @Composable
@@ -64,7 +68,12 @@ fun SettingsScreen(
     onSetDefaultAiProvider: (String) -> Unit,
     onTestAiProvider: (AiProviderConfig, String) -> Unit,
     performancePrefs: PreferencesStore.PerformancePrefs,
-    onSavePerformance: (PreferencesStore.PerformancePrefs) -> Unit
+    onSavePerformance: (PreferencesStore.PerformancePrefs) -> Unit,
+    downloadAnimationId: String,
+    onSelectDownloadAnimation: (String) -> Unit,
+    videoBg: PreferencesStore.VideoBgConfig,
+    onSaveVideoBg: (PreferencesStore.VideoBgConfig) -> Unit,
+    onOpenCleaner: () -> Unit
 ) {
     val context = LocalContext.current
     var apiUrlDraft by remember(backendUrl) { mutableStateOf(backendUrl) }
@@ -367,6 +376,53 @@ Full project license: MIT.""".trimIndent(),
             }
         }
 
+        // 4c. Live Video Background
+        item {
+            Spacer(Modifier.height(14.dp))
+            SectionHeader("Live Video Background", "Set a gallery video behind the app")
+            RadarCard(modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    val videoPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+                        uri?.let { onSaveVideoBg(videoBg.copy(uri = it.toString(), enabled = true)) }
+                    }
+                    ToggleRow("Enable video background", videoBg.enabled) {
+                        onSaveVideoBg(videoBg.copy(enabled = it))
+                    }
+                    if (videoBg.enabled) {
+                        Button(
+                            onClick = { videoPicker.launch("video/*") },
+                            shape = RoundedCornerShape(999.dp)
+                        ) {
+                            Icon(Icons.Rounded.VideoLibrary, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(if (videoBg.uri.isBlank()) "Choose Video from Gallery" else "Change Video")
+                        }
+                        if (videoBg.uri.isNotBlank()) {
+                            Text(
+                                "Selected: ${videoBg.uri.substringAfterLast('/').take(30)}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text("Dim level: ${(videoBg.dim * 100).toInt()}%", style = MaterialTheme.typography.labelMedium)
+                        Slider(
+                            value = videoBg.dim,
+                            onValueChange = { onSaveVideoBg(videoBg.copy(dim = it)) },
+                            valueRange = 0.1f..0.95f
+                        )
+                    } else {
+                        Text(
+                            "Enable to place a video behind the app (like a live wallpaper). Video runs only while the app is open.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+
         // 4b. AI Settings — Custom AI Provider Manager
         item {
             Spacer(Modifier.height(14.dp))
@@ -418,11 +474,54 @@ Full project license: MIT.""".trimIndent(),
                             )
                         }
                     }
+                    Spacer(Modifier.height(4.dp))
+                    OutlinedButton(
+                        onClick = onOpenCleaner,
+                        shape = RoundedCornerShape(999.dp)
+                    ) {
+                        Icon(Icons.Rounded.CleaningServices, contentDescription = null, modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Open Storage Cleaner")
+                    }
                 }
             }
         }
 
-        // 5. Backend Server URL & Admin Login
+        // 4d. Download Animation Selector (live preview)
+        item {
+            Spacer(Modifier.height(14.dp))
+            SectionHeader("Download Animation", "Pick how downloads animate in the app")
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                items(DownloadAnimationType.entries) { anim ->
+                    val selected = downloadAnimationId == anim.id
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(
+                                if (selected) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+                                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                            )
+                            .border(if (selected) 2.dp else 1.dp, if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(alpha = 0.3f), RoundedCornerShape(16.dp))
+                            .clickable { onSelectDownloadAnimation(anim.id) }
+                            .padding(12.dp)
+                    ) {
+                        DownloadAnimation(
+                            type = anim,
+                            progress = 0.6f,
+                            preview = true,
+                            modifier = Modifier.size(64.dp)
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(anim.label, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, maxLines = 1)
+                    }
+                }
+            }
+        }
+
         item {
             Spacer(Modifier.height(14.dp))
             SectionHeader("Backend & Admin Console", "Connect your self-hosted or free-tier API")
@@ -580,6 +679,50 @@ Full project license: MIT.""".trimIndent(),
                             )
                         }
                     }
+                }
+            }
+        }
+
+        // 5.5 Developer Credits
+        item {
+            Spacer(Modifier.height(14.dp))
+            SectionHeader("Developer", "The mind behind TechKadak")
+            RadarCard(modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f),
+                            shape = CircleShape,
+                            modifier = Modifier.size(52.dp)
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    "R",
+                                    color = MaterialTheme.colorScheme.primary,
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.Black
+                                )
+                            }
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        Column {
+                            Text("Rohit", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
+                            Text("Founder & Developer", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                    Text(
+                        """"TechKadak App Radar" ek vision se bana — Rohit ke dimaag se, jo maante hain ki technology har kisi ke liye honi chahiye — easy, accessible aur beautiful.
+
+Rohit ek passionate Android app developer aur tech enthusiast hain. Unka maanna hai ki ek achha app sirf code nahi hota — woh ek experience hota hai, ek silsila. TechKadak unka dream project hai: ek aisa app store jo verified, open-source aur community-first ho — jahan har app bharose ke saath mile.
+
+Jab woh code nahi likh rahe hote, toh ya toh naye Android tools explore kar rahe hote hain, ya YouTube pe tech videos bana rahe hote hain, ya ek naye Indian tech innovator banne ki soch mein khoye rehte hain.
+
+TechKadak — Rohit ka gift sab un logon ke liye jo bharose ke saath technology explore karna chahte hain. ⚡""".trimIndent(),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }

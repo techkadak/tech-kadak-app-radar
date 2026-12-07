@@ -251,6 +251,20 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
         repo.prefs.savePerformancePrefs(prefs)
     }
 
+    val downloadAnimationId: StateFlow<String> = repo.prefs.downloadAnimationId
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "radar_sweep")
+
+    fun setDownloadAnimation(id: String) = viewModelScope.launch {
+        repo.prefs.setDownloadAnimation(id)
+    }
+
+    val videoBg: StateFlow<PreferencesStore.VideoBgConfig> = repo.prefs.videoBg
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PreferencesStore.VideoBgConfig())
+
+    fun saveVideoBg(config: PreferencesStore.VideoBgConfig) = viewModelScope.launch {
+        repo.prefs.saveVideoBg(config)
+    }
+
     private val _aiProviderTest = MutableStateFlow<AiTestResult?>(null)
     val aiProviderTest: StateFlow<AiTestResult?> = _aiProviderTest.asStateFlow()
 

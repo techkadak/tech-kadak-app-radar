@@ -55,6 +55,11 @@ class PreferencesStore(private val context: Context) {
         val REDUCED_MOTION = booleanPreferencesKey("reduced_motion")
         val ANIM_QUALITY = stringPreferencesKey("animation_quality")
         val MAX_CONCURRENT_DOWNLOADS = intPreferencesKey("max_concurrent_downloads")
+        val DOWNLOAD_ANIMATION = stringPreferencesKey("download_animation")
+
+        val VBG_ENABLED = booleanPreferencesKey("vbg_enabled")
+        val VBG_URI = stringPreferencesKey("vbg_uri")
+        val VBG_DIM = floatPreferencesKey("vbg_dim")
     }
 
     val themeConfig: Flow<ThemeConfig> = context.dataStore.data.map { p ->
@@ -152,6 +157,34 @@ class PreferencesStore(private val context: Context) {
             p[Keys.REDUCED_MOTION] = prefs.reducedMotion
             p[Keys.ANIM_QUALITY] = prefs.animationQuality
             p[Keys.MAX_CONCURRENT_DOWNLOADS] = prefs.maxConcurrentDownloads.coerceIn(1, 5)
+        }
+    }
+
+    val downloadAnimationId: Flow<String> = context.dataStore.data.map { it[Keys.DOWNLOAD_ANIMATION] ?: "radar_sweep" }
+
+    suspend fun setDownloadAnimation(id: String) {
+        context.dataStore.edit { it[Keys.DOWNLOAD_ANIMATION] = id }
+    }
+
+    data class VideoBgConfig(
+        val enabled: Boolean = false,
+        val uri: String = "",
+        val dim: Float = 0.65f
+    )
+
+    val videoBg: Flow<VideoBgConfig> = context.dataStore.data.map { p ->
+        VideoBgConfig(
+            enabled = p[Keys.VBG_ENABLED] ?: false,
+            uri = p[Keys.VBG_URI] ?: "",
+            dim = p[Keys.VBG_DIM] ?: 0.65f
+        )
+    }
+
+    suspend fun saveVideoBg(config: VideoBgConfig) {
+        context.dataStore.edit { p ->
+            p[Keys.VBG_ENABLED] = config.enabled
+            p[Keys.VBG_URI] = config.uri
+            p[Keys.VBG_DIM] = config.dim.coerceIn(0.1f, 0.95f)
         }
     }
 
