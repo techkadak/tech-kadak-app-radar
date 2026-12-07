@@ -262,7 +262,7 @@ class AppRadarRepository(
                     isEditorChoice = false,
                     isOfflineCapable = true,
                     isFree = true,
-                    averageRating = 0.0,
+                    averageRating = 0f,
                     reviewCount = 0
                 )
             }

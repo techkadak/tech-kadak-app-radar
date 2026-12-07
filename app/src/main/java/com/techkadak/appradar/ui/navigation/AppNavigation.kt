@@ -5,13 +5,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -21,6 +25,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.techkadak.appradar.data.update.AppUpdateState
 import com.techkadak.appradar.ui.components.BrandTopBar
+import com.techkadak.appradar.ui.components.DownloadAnimation
 import com.techkadak.appradar.ui.components.DownloadAnimationType
 import com.techkadak.appradar.ui.screens.*
 import com.techkadak.appradar.ui.viewmodel.AppRadarViewModel
@@ -221,7 +226,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onResume = { vm.resumeDownload(it) },
                         onCancel = { vm.cancelDownload(it) },
                         onRetry = { vm.retryDownload(it) },
-                        onInstall = { vm.installDownload(it) },
+                        onInstall = { vm.installApk(it) },
                         onOpenApp = { id -> navController.navigate("detail/$id") },
                         onDownloadApp = { app -> vm.startAppDownload(app) },
                         onCheckUpdates = { vm.refreshInstalledApps() }
