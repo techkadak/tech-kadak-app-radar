@@ -212,6 +212,65 @@ class AppRadarRepository(
         }
     }
 
+    /**
+     * Daily discovery: pulls up to 20 real Android repos from GitHub and adds
+     * them to the catalog (deduped, id-prefixed). Returns number added.
+     */
+    suspend fun addDailyNewApps(): Int = withContext(Dispatchers.IO) {
+        runCatching {
+            val resp = githubApi.searchAndroidRepos("android language:kotlin", perPage = 20)
+            if (resp.code() == 403 || resp.code() == 429) return@runCatching 0
+            if (!resp.isSuccessful) return@runCatching 0
+            val repos = resp.body()?.items ?: emptyList()
+            val existingIds = db.appDao().observeAll().first().map { it.id }.toSet()
+            val today = java.time.LocalDate.now().toString()
+            val entries = repos.mapNotNull { repo ->
+                val id = "gh_${repo.fullName.replace("/", "_")}"
+                if (id in existingIds) return@mapNotNull null
+                AppEntry(
+                    id = id,
+                    name = repo.name.replace("-", " ").replaceFirstChar { it.uppercase() },
+                    packageName = "",
+                    developer = repo.owner.login,
+                    repoFullName = repo.fullName,
+                    iconUrl = repo.owner.avatarUrl,
+                    shortDescription = (repo.description ?: "Fresh open-source Android project discovered by TechKadak.").take(90),
+                    description = repo.description ?: "Automatically discovered open-source Android project. Visit the GitHub repository for details.",
+                    category = "New Releases",
+                    tagsJson = "[\"Open Source\",\"New Releases\"]",
+                    sourceType = "GitHub",
+                    license = repo.license?.spdxId ?: "",
+                    version = "latest",
+                    releaseDate = today,
+                    updatedAt = today,
+                    apkSizeBytes = 0L,
+                    apkFileName = "",
+                    apkDownloadUrl = "",
+                    sha256 = "",
+                    minAndroidSdk = 24,
+                    githubStars = repo.stars,
+                    officialWebsite = repo.homepage ?: "",
+                    githubUrl = repo.htmlUrl,
+                    fdroidUrl = "",
+                    screenshotsJson = "[]",
+                    permissionsJson = "[]",
+                    changelog = "Discovered via GitHub — open repository for release details.",
+                    featuresJson = "[]",
+                    prosJson = "[]",
+                    consJson = "[]",
+                    isFeatured = false,
+                    isEditorChoice = false,
+                    isOfflineCapable = true,
+                    isFree = true,
+                    averageRating = 0.0,
+                    reviewCount = 0
+                )
+            }
+            if (entries.isNotEmpty()) db.appDao().upsertAll(entries)
+            entries.size
+        }.getOrDefault(0)
+    }
+
     fun compareInstalledApps(catalog: List<AppEntry>): List<InstalledAppComparison> {
         val pm = context.packageManager
         return catalog.map { app ->

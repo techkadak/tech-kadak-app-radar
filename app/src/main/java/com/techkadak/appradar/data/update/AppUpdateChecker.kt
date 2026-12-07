@@ -53,6 +53,8 @@ class AppUpdateChecker(private val context: Context) {
     private val _state = MutableStateFlow<AppUpdateState>(AppUpdateState.Idle)
     val state: StateFlow<AppUpdateState> = _state.asStateFlow()
 
+    private var lastDownloadedFile: File? = null
+
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(45, TimeUnit.SECONDS)
@@ -145,6 +147,58 @@ class AppUpdateChecker(private val context: Context) {
             throw e
         } catch (e: Exception) {
             _state.value = AppUpdateState.Error(e.message ?: "Download failed.")
+        }
+    }
+
+    /** Download the latest APK (without auto-installing). */
+    suspend fun downloadUpdate() {
+        val available = _state.value as? AppUpdateState.Available ?: return
+        _state.value = AppUpdateState.Downloading(0f, 0L, available.apkSizeBytes)
+        try {
+            val apkFile = withContext(Dispatchers.IO) {
+                val dir = File(context.filesDir, "downloads").apply { mkdirs() }
+                val dest = File(dir, "techkadak-update-${available.latestVersion}.apk")
+                val request = Request.Builder().url(available.apkUrl).build()
+                client.newCall(request).execute().use { resp ->
+                    if (!resp.isSuccessful) error("Download failed (HTTP ${resp.code})")
+                    val body = resp.body ?: error("Empty download response")
+                    val total = body.contentLength().coerceAtLeast(1L)
+                    FileOutputStream(dest).use { out ->
+                        val buf = ByteArray(64 * 1024)
+                        var done = 0L
+                        while (true) {
+                            val read = body.byteStream().read(buf)
+                            if (read == -1) break
+                            out.write(buf, 0, read)
+                            done += read
+                            _state.value = AppUpdateState.Downloading(
+                                done.toFloat() / total, done, total
+                            )
+                        }
+                    }
+                }
+                dest
+            }
+            lastDownloadedFile = apkFile
+            _state.value = AppUpdateState.ReadyToInstall
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            _state.value = AppUpdateState.Error(e.message ?: "Download failed.")
+        }
+    }
+
+    /** Install the already-downloaded update via Android's official installer. */
+    suspend fun installUpdate() {
+        val file = lastDownloadedFile
+        if (file == null || !file.exists()) {
+            _state.value = AppUpdateState.Error("Update file missing — download it first.")
+            return
+        }
+        try {
+            installApk(file)
+        } catch (e: Exception) {
+            _state.value = AppUpdateState.Error(e.message ?: "Install failed.")
         }
     }
 

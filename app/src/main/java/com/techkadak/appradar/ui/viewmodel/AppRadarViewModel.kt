@@ -189,6 +189,17 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
 
     val appUpdateState: StateFlow<AppUpdateState> = appUpdater.state
 
+    private val _updateDialogHidden = MutableStateFlow(false)
+    val updateDialogHidden: StateFlow<Boolean> = _updateDialogHidden.asStateFlow()
+
+    fun dismissUpdateDialogForSession() {
+        _updateDialogHidden.value = true
+    }
+
+    fun resetUpdateDialogHidden() {
+        _updateDialogHidden.value = false
+    }
+
     private var autoUpdateChecked = false
 
     /** Silent background check on app launch — shows the update pop-up if a new build exists. */
@@ -209,9 +220,17 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun downloadAppUpdate() = viewModelScope.launch {
-        appUpdater.downloadAndInstall()
+        appUpdater.downloadUpdate()
         when (val s = appUpdateState.value) {
             is AppUpdateState.Downloading -> showToast("Downloading update…")
+            is AppUpdateState.Error -> showToast(s.message)
+            else -> Unit
+        }
+    }
+
+    fun installAppUpdate() = viewModelScope.launch {
+        appUpdater.installUpdate()
+        when (val s = appUpdateState.value) {
             is AppUpdateState.Error -> showToast(s.message)
             else -> Unit
         }

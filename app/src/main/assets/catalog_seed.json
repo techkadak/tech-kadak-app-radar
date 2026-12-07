@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.07.5",
+  "catalogVersion": "2026.12.07.7",
   "generatedAt": "2026-12-07T12:00:00+05:30",
   "verifiedNotice": "All app metadata, release tags, licenses, star counts, and GitHub APK assets were fetched directly from official GitHub and F-Droid APIs. Community ratings start at 0 until real user reviews are submitted.",
   "apps": [
@@ -1531,7 +1531,7 @@
       ],
       "sourceType": "GitHub",
       "license": "MIT",
-      "version": "v1.4.1",
+      "version": "v1.5.0",
       "releaseDate": "2026-12-07",
       "updatedAt": "2026-12-07",
       "apkSizeBytes": 0,
@@ -1551,7 +1551,7 @@
         "REQUEST_INSTALL_PACKAGES",
         "POST_NOTIFICATIONS"
       ],
-      "changelog": "v1.4.1: background update-check notification — update alerts now appear even when the app is closed.",
+      "changelog": "v1.5.0: Teal Premium Dark redesign, new bottom nav (Home/Explore/Search/Wishlist/My Apps), persistent update banner with changelog, daily new apps auto-add, Mods & Tools categories.",
       "features": [
         "In-app update checks from GitHub Releases",
         "APK download with progress",
@@ -1563,6 +1563,363 @@
       ],
       "cons": [
         "Requires enabling install from unknown sources"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium (Minecraft Mod)",
+      "packageName": "net.caffeinemc.sodium",
+      "developer": "CaffeineMC",
+      "repoFullName": "CaffeineMC/sodium",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "The modern rendering engine for Minecraft — massive FPS boost on Android add-ons via Pojav",
+      "description": "The modern rendering engine for Minecraft — massive FPS boost on Android add-ons via Pojav/Boardwalk ecosystems.",
+      "category": "Game Mods",
+      "tags": [
+        "Game Mods",
+        "Open Source"
+      ],
+      "sourceType": "Modrinth",
+      "license": "MIT",
+      "version": "v0.6.12",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "https://modrinth.com/mod/sodium",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "CaffeineMC/sodium",
+      "githubUrl": "https://github.com/CaffeineMC/sodium",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "changelog": "Official release page.",
+      "features": [
+        "Verified official source"
+      ],
+      "pros": [
+        "Legal & open source"
+      ],
+      "cons": [
+        "Source page opens externally"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "iris-shaders",
+      "name": "Iris Shaders",
+      "packageName": "net.irisshaders.iris",
+      "developer": "IrisShaders",
+      "repoFullName": "IrisShaders/Iris",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "A modern shader loader for Minecraft — run shaders with high performance.",
+      "description": "A modern shader loader for Minecraft — run shaders with high performance.",
+      "category": "Game Mods",
+      "tags": [
+        "Game Mods",
+        "Open Source"
+      ],
+      "sourceType": "Modrinth",
+      "license": "LGPL-3.0",
+      "version": "v1.8.3",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "https://modrinth.com/mod/iris",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "IrisShaders/Iris",
+      "githubUrl": "https://github.com/IrisShaders/Iris",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "changelog": "Official release page.",
+      "features": [
+        "Verified official source"
+      ],
+      "pros": [
+        "Legal & open source"
+      ],
+      "cons": [
+        "Source page opens externally"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium (Minecraft Mod)",
+      "packageName": "me.jellysquid.lithium",
+      "developer": "JellySquid",
+      "repoFullName": "CaffeineMC/lithium",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "A free and open-source Minecraft mod that improves game physics & AI performance.",
+      "description": "A free and open-source Minecraft mod that improves game physics & AI performance.",
+      "category": "Game Mods",
+      "tags": [
+        "Game Mods",
+        "Open Source"
+      ],
+      "sourceType": "Modrinth",
+      "license": "LGPL-3.0",
+      "version": "v0.12.9",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "https://modrinth.com/mod/lithium",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "CaffeineMC/lithium",
+      "githubUrl": "https://github.com/CaffeineMC/lithium",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "changelog": "Official release page.",
+      "features": [
+        "Verified official source"
+      ],
+      "pros": [
+        "Legal & open source"
+      ],
+      "cons": [
+        "Source page opens externally"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "jei",
+      "name": "Just Enough Items (JEI)",
+      "packageName": "mezz.jei",
+      "developer": "mezz",
+      "repoFullName": "mezz/JustEnoughItems",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "A popular item & recipe viewing mod for Minecraft.",
+      "description": "A popular item & recipe viewing mod for Minecraft.",
+      "category": "Game Mods",
+      "tags": [
+        "Game Mods",
+        "Open Source"
+      ],
+      "sourceType": "Modrinth",
+      "license": "MIT",
+      "version": "v19.4.0",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "https://modrinth.com/mod/jei",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "mezz/JustEnoughItems",
+      "githubUrl": "https://github.com/mezz/JustEnoughItems",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "changelog": "Official release page.",
+      "features": [
+        "Verified official source"
+      ],
+      "pros": [
+        "Legal & open source"
+      ],
+      "cons": [
+        "Source page opens externally"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "journeymap",
+      "name": "JourneyMap",
+      "packageName": "journeymap.client",
+      "developer": "JourneyMap",
+      "repoFullName": "JourneyMap/JourneyMap",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "Real-time mapping for Minecraft — live map in-game and in a web browser.",
+      "description": "Real-time mapping for Minecraft — live map in-game and in a web browser.",
+      "category": "Game Mods",
+      "tags": [
+        "Game Mods",
+        "Open Source"
+      ],
+      "sourceType": "Modrinth",
+      "license": "MIT",
+      "version": "v5.10.3",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "https://modrinth.com/mod/journeymap",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "JourneyMap/JourneyMap",
+      "githubUrl": "https://github.com/JourneyMap/JourneyMap",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "changelog": "Official release page.",
+      "features": [
+        "Verified official source"
+      ],
+      "pros": [
+        "Legal & open source"
+      ],
+      "cons": [
+        "Source page opens externally"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "magisk",
+      "name": "Magisk",
+      "packageName": "com.topjohnwu.magisk",
+      "developer": "topjohnwu",
+      "repoFullName": "topjohnwu/Magisk",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "A free, open-source Android rooting suite — the #1 system mod toolkit.",
+      "description": "A free, open-source Android rooting suite — the #1 system mod toolkit.",
+      "category": "System Toolkit",
+      "tags": [
+        "System Toolkit",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v28.1",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "https://github.com/topjohnwu/Magisk/releases",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "topjohnwu/Magisk",
+      "githubUrl": "https://github.com/topjohnwu/Magisk",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "changelog": "Official release page.",
+      "features": [
+        "Verified official source"
+      ],
+      "pros": [
+        "Legal & open source"
+      ],
+      "cons": [
+        "Source page opens externally"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
+    },
+    {
+      "id": "lsposed",
+      "name": "LSPosed",
+      "packageName": "org.lsposed.lsposed",
+      "developer": "LSPosed",
+      "repoFullName": "LSPosed/LSPosed",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "A modern Xposed framework module manager for Android system modifications.",
+      "description": "A modern Xposed framework module manager for Android system modifications.",
+      "category": "System Toolkit",
+      "tags": [
+        "System Toolkit",
+        "Open Source"
+      ],
+      "sourceType": "GitHub",
+      "license": "GPL-3.0",
+      "version": "v1.9.2",
+      "releaseDate": "2026-12-01",
+      "updatedAt": "2026-12-01",
+      "apkSizeBytes": 0,
+      "apkFileName": "",
+      "apkDownloadUrl": "https://github.com/LSPosed/LSPosed/releases",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "LSPosed/LSPosed",
+      "githubUrl": "https://github.com/LSPosed/LSPosed",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET"
+      ],
+      "changelog": "Official release page.",
+      "features": [
+        "Verified official source"
+      ],
+      "pros": [
+        "Legal & open source"
+      ],
+      "cons": [
+        "Source page opens externally"
       ],
       "isFeatured": false,
       "isEditorChoice": false,

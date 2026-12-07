@@ -46,6 +46,22 @@ class DailyRefreshWorker(
                 )
             }
         }
+
+        // Daily discovery: add up to 20 fresh open-source apps (max once per 18h).
+        runCatching {
+            val last = repo.prefs.dailyAddLastEpoch.first()
+            if (System.currentTimeMillis() - last > 18L * 60 * 60 * 1000) {
+                val added = repo.addDailyNewApps()
+                if (added > 0 && notifPrefs.newReleasesEnabled) {
+                    repo.prefs.setDailyAddLastEpoch(System.currentTimeMillis())
+                    postNotification(
+                        channelId = CHANNEL_CATALOG,
+                        title = "New Apps Discovered",
+                        body = "$added fresh open-source apps added today."
+                    )
+                }
+            }
+        }
         return Result.success()
     }
 

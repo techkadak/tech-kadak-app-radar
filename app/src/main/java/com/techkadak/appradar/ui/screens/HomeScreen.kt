@@ -45,8 +45,11 @@ fun HomeScreen(
     onOpenCategory: (String) -> Unit,
     onOpenAi: () -> Unit,
     onDownloadUpdate: () -> Unit,
+    onInstallUpdate: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenDownloads: () -> Unit
+    onOpenDownloads: () -> Unit,
+    onOpenSearch: () -> Unit,
+    onOpenBrowser: () -> Unit
 ) {
     var selectedDailyIdx by remember { mutableIntStateOf(0) }
     val appById = remember(apps) { apps.associateBy { it.id } }
@@ -117,14 +120,14 @@ fun HomeScreen(
                         fontWeight = FontWeight.Bold
                     )
                 }
-                IconButton(onClick = onOpenAi) {
-                    Icon(Icons.Rounded.AutoAwesome, contentDescription = "AI", tint = MaterialTheme.colorScheme.primary)
+                IconButton(onClick = onOpenSearch) {
+                    Icon(Icons.Rounded.Search, contentDescription = "Search", tint = MaterialTheme.colorScheme.primary)
+                }
+                IconButton(onClick = onOpenBrowser) {
+                    Icon(Icons.Rounded.Public, contentDescription = "Browser")
                 }
                 IconButton(onClick = onOpenDownloads) {
                     Icon(Icons.Rounded.Download, contentDescription = "Downloads")
-                }
-                IconButton(onClick = onOpenSettings) {
-                    Icon(Icons.Rounded.Notifications, contentDescription = "Notifications")
                 }
                 IconButton(onClick = onOpenSettings) {
                     Icon(Icons.Rounded.Settings, contentDescription = "Settings")
@@ -148,7 +151,8 @@ fun HomeScreen(
             item(key = "update_app_banner") {
                 UpdateAvailableBanner(
                     state = updateState,
-                    onDownload = onDownloadUpdate
+                    onDownload = onDownloadUpdate,
+                    onInstall = onInstallUpdate
                 )
             }
         }
@@ -533,43 +537,97 @@ private fun FeaturedCarouselItem(
 @Composable
 private fun UpdateAvailableBanner(
     state: AppUpdateState.Available,
-    onDownload: () -> Unit
+    onDownload: () -> Unit,
+    onInstall: () -> Unit
 ) {
     RadarCard(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                Icons.Rounded.SystemUpdate,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(28.dp)
-            )
-            Spacer(Modifier.width(10.dp))
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "Update available — v${state.latestVersion}",
-                    fontWeight = FontWeight.Black,
+        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Surface(
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(
+                        Icons.Rounded.SystemUpdate,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(10.dp).size(26.dp)
+                    )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "TechKadak Update Available",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Black
+                    )
+                    Text(
+                        text = "Version ${state.latestVersion} • ${"%.1f".format(state.apkSizeBytes / 1024f / 1024f)} MB",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+                Surface(
                     color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.titleSmall
-                )
-                Text(
-                    text = "A new TechKadak build is ready.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                    shape = RoundedCornerShape(999.dp)
+                ) {
+                    Text(
+                        "NEW",
+                        color = MaterialTheme.colorScheme.onPrimary,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                    )
+                }
             }
-            Button(
-                onClick = onDownload,
-                shape = RoundedCornerShape(999.dp),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
-            ) {
-                Text("Download & Install", fontWeight = FontWeight.Bold)
+
+            if (state.releaseNotes.isNotBlank()) {
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Column(
+                        modifier = Modifier.padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            "What's new in v${state.latestVersion}",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Bold
+                        )
+                        state.releaseNotes.lineSequence()
+                            .filter { it.isNotBlank() }
+                            .take(5)
+                            .forEach { line ->
+                                Text(
+                                    text = "• ${line.trim().removePrefix("-").removePrefix("*").trim()}",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                    }
+                }
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Button(
+                    onClick = onDownload,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("Download & Install", fontWeight = FontWeight.SemiBold)
+                }
+                TextButton(onClick = onInstall) {
+                    Text("Install", color = MaterialTheme.colorScheme.primary)
+                }
             }
         }
     }

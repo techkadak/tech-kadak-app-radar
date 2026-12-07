@@ -60,6 +60,9 @@ class PreferencesStore(private val context: Context) {
         val VBG_ENABLED = booleanPreferencesKey("vbg_enabled")
         val VBG_URI = stringPreferencesKey("vbg_uri")
         val VBG_DIM = floatPreferencesKey("vbg_dim")
+
+        val LOCAL_AI_ENABLED = booleanPreferencesKey("local_ai_enabled")
+        val DAILY_ADD_LAST = longPreferencesKey("daily_add_last_epoch")
     }
 
     val themeConfig: Flow<ThemeConfig> = context.dataStore.data.map { p ->
@@ -186,6 +189,12 @@ class PreferencesStore(private val context: Context) {
             p[Keys.VBG_URI] = config.uri
             p[Keys.VBG_DIM] = config.dim.coerceIn(0.1f, 0.95f)
         }
+    }
+
+    val dailyAddLastEpoch: Flow<Long> = context.dataStore.data.map { it[Keys.DAILY_ADD_LAST] ?: 0L }
+
+    suspend fun setDailyAddLastEpoch(epochMs: Long) {
+        context.dataStore.edit { it[Keys.DAILY_ADD_LAST] = epochMs }
     }
 
     suspend fun saveThemeConfig(config: ThemeConfig) {

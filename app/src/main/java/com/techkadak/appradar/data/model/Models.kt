@@ -24,7 +24,11 @@ object AppCategories {
         "Automation",
         "Personalization",
         "Offline Applications",
-        "Hidden Gems"
+        "Hidden Gems",
+        "Game Mods",
+        "Mods & Tweaks",
+        "System Toolkit",
+        "Utilities"
     )
 }
 

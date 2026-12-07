@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
@@ -26,11 +27,10 @@ import com.techkadak.appradar.ui.viewmodel.AppRadarViewModel
 
 private enum class BottomTab(val route: String, val label: String, val icon: ImageVector) {
     HOME("home", "Home", Icons.Rounded.Home),
-    CATEGORIES("categories", "Categories", Icons.Rounded.GridView),
+    EXPLORE("explore", "Explore", Icons.Rounded.Explore),
     SEARCH("search", "Search", Icons.Rounded.Search),
-    UPDATES("updates", "Updates", Icons.Rounded.Download),
-    AI("ai", "AI Radar", Icons.Rounded.AutoAwesome),
-    BROWSER("browser", "Browser", Icons.Rounded.Public)
+    WISHLIST("wishlist", "Wishlist", Icons.Rounded.FavoriteBorder),
+    MY_APPS("myapps", "My Apps", Icons.Rounded.Apps)
 }
 
 @Composable
@@ -82,15 +82,12 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
 
     // ── In-app update auto-check + pop-up ────────────────────────────────
     LaunchedEffect(Unit) { vm.autoCheckAppUpdate() }
-    var updateDialogDismissed by rememberSaveable { mutableStateOf(false) }
-    if (appUpdateState is AppUpdateState.Available && !updateDialogDismissed) {
+    if (appUpdateState is AppUpdateState.Available || appUpdateState is AppUpdateState.Downloading || appUpdateState is AppUpdateState.ReadyToInstall || appUpdateState is AppUpdateState.Error) {
         UpdateAvailableDialog(
-            state = appUpdateState as AppUpdateState.Available,
-            onDismiss = { updateDialogDismissed = true },
-            onDownload = {
-                updateDialogDismissed = true
-                vm.downloadAppUpdate()
-            }
+            state = appUpdateState,
+            onDismiss = { vm.dismissUpdateDialogForSession() },
+            onDownload = { vm.downloadAppUpdate() },
+            onInstall = { vm.installAppUpdate() }
         )
     }
 
@@ -105,7 +102,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
             if (showChrome) {
                 BrandTopBar(
                     hasCatalogUpdate = (catalogUpdate?.hasUpdate == true) || updateIds.isNotEmpty(),
-                    onOpenUpdates = { navController.navigate(BottomTab.UPDATES.route) { launchSingleTop = true } },
+                    onOpenUpdates = { navController.navigate("myapps") { launchSingleTop = true } },
                     onOpenSettings = { navController.navigate("settings") }
                 )
             }
@@ -117,7 +114,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         NavigationBarItem(
                             selected = currentRoute == tab.route,
                             onClick = {
-                                if (tab == BottomTab.CATEGORIES) selectedCategory = null
+                                if (tab == BottomTab.EXPLORE) selectedCategory = null
                                 navController.navigate(tab.route) {
                                     popUpTo(BottomTab.HOME.route) { saveState = true }
                                     launchSingleTop = true
@@ -173,24 +170,27 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onDownloadApp = { app ->
                             vm.startAppDownload(app)
                             if (app.apkDownloadUrl.isNotBlank()) {
-                                navController.navigate(BottomTab.UPDATES.route) { launchSingleTop = true }
+                                navController.navigate("myapps") { launchSingleTop = true }
                             } else {
                                 navController.navigate("detail/${app.id}")
                             }
                         },
                         onOpenCategory = { cat ->
                             selectedCategory = cat
-                            navController.navigate(BottomTab.CATEGORIES.route) { launchSingleTop = true }
+                            navController.navigate(BottomTab.EXPLORE.route) { launchSingleTop = true }
                         },
-                        onOpenAi = { navController.navigate(BottomTab.AI.route) { launchSingleTop = true } },
+                        onOpenAi = { navController.navigate("ai") { launchSingleTop = true } },
                         updateState = appUpdateState,
                         onDownloadUpdate = { vm.downloadAppUpdate() },
+                        onInstallUpdate = { vm.installAppUpdate() },
                         onOpenSettings = { navController.navigate("settings") },
-                        onOpenDownloads = { navController.navigate(BottomTab.UPDATES.route) { launchSingleTop = true } }
+                        onOpenDownloads = { navController.navigate("myapps") { launchSingleTop = true } },
+                        onOpenSearch = { navController.navigate(BottomTab.SEARCH.route) { launchSingleTop = true } },
+                        onOpenBrowser = { navController.navigate("browser") { launchSingleTop = true } }
                     )
                 }
 
-                composable(BottomTab.CATEGORIES.route) {
+                composable(BottomTab.EXPLORE.route) {
                     CategoriesScreen(
                         apps = apps,
                         selectedCategory = selectedCategory,
@@ -198,6 +198,33 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onSelectCategory = { selectedCategory = it },
                         onOpenApp = { id -> navController.navigate("detail/$id") },
                         onDownloadApp = { app -> vm.startAppDownload(app) }
+                    )
+                }
+
+                composable(BottomTab.WISHLIST.route) {
+                    WishlistScreen(
+                        savedIds = savedIds,
+                        apps = apps,
+                        updateIds = updateIds,
+                        onToggleSave = { vm.toggleSaveApp(it) },
+                        onOpenApp = { id -> navController.navigate("detail/$id") },
+                        onDownloadApp = { app -> vm.startAppDownload(app) }
+                    )
+                }
+
+                composable(BottomTab.MY_APPS.route) {
+                    MyAppsScreen(
+                        installedComparisons = installedComparisons,
+                        downloads = downloads,
+                        animationType = DownloadAnimationType.fromId(vm.downloadAnimationId.collectAsState().value),
+                        onPause = { vm.pauseDownload(it) },
+                        onResume = { vm.resumeDownload(it) },
+                        onCancel = { vm.cancelDownload(it) },
+                        onRetry = { vm.retryDownload(it) },
+                        onInstall = { vm.installDownload(it) },
+                        onOpenApp = { id -> navController.navigate("detail/$id") },
+                        onDownloadApp = { app -> vm.startAppDownload(app) },
+                        onCheckUpdates = { vm.refreshInstalledApps() }
                     )
                 }
 
@@ -215,7 +242,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                     )
                 }
 
-                composable(BottomTab.UPDATES.route) {
+                composable("updates") {
                     UpdatesAndDownloadsScreen(
                         downloads = downloads,
                         installedComparisons = installedComparisons,
@@ -236,7 +263,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                     )
                 }
 
-                composable(BottomTab.AI.route) {
+                composable("ai") {
                     AiRadarScreen(
                         result = aiResult,
                         busy = aiBusy,
@@ -246,7 +273,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                     )
                 }
 
-                composable(BottomTab.BROWSER.route) {
+                composable("browser") {
                     BrowserScreen()
                 }
 
@@ -272,7 +299,7 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onToggleSave = { vm.toggleSaveApp(appId) },
                         onDownload = { a ->
                             vm.startAppDownload(a)
-                            navController.navigate(BottomTab.UPDATES.route) { launchSingleTop = true }
+                            navController.navigate("myapps") { launchSingleTop = true }
                         },
                         onCheckLiveGitHub = { vm.checkLiveGitHubRelease(it) },
                         onSubmitReview = { r, c -> vm.submitReview(appId, r, c) },
@@ -349,38 +376,173 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
 
 @Composable
 private fun UpdateAvailableDialog(
-    state: AppUpdateState.Available,
+    state: AppUpdateState,
     onDismiss: () -> Unit,
-    onDownload: () -> Unit
+    onDownload: () -> Unit,
+    onInstall: () -> Unit
 ) {
+    val title = when (state) {
+        is AppUpdateState.Available -> "Update available — v${state.latestVersion}"
+        is AppUpdateState.Downloading -> "Downloading update…"
+        is AppUpdateState.ReadyToInstall -> "Ready to install"
+        is AppUpdateState.Error -> "Update failed"
+        else -> "Update"
+    }
+
     AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = { Icon(Icons.Rounded.SystemUpdate, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
-        title = { Text("Update available — v${state.latestVersion}") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("A new TechKadak build is ready to install.")
-                if (state.releaseNotes.isNotBlank()) {
-                    Text(
-                        text = state.releaseNotes.lineSequence().take(4).joinToString("\n").take(180),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                if (state.apkSizeBytes > 0) {
-                    Text(
-                        text = "Size: ${"%.1f".format(state.apkSizeBytes / 1024f / 1024f)} MB",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
+        onDismissRequest = { if (state !is AppUpdateState.Downloading) onDismiss() },
+        containerColor = MaterialTheme.colorScheme.surface,
+        icon = {
+            Surface(
+                color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f),
+                shape = CircleShape
+            ) {
+                Box(modifier = Modifier.padding(10.dp)) {
+                    Icon(
+                        Icons.Rounded.SystemUpdate,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
                     )
                 }
             }
         },
+        title = { Text(title, fontWeight = FontWeight.Black) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                when (state) {
+                    is AppUpdateState.Available -> {
+                        Text(
+                            "A brand new TechKadak build is here. Update for the latest features, fixes and improvements.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        if (state.releaseNotes.isNotBlank()) {
+                            Surface(
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                                ) {
+                                    Text("What's new in v${state.latestVersion}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                                    state.releaseNotes.lineSequence()
+                                        .filter { it.isNotBlank() }
+                                        .take(6)
+                                        .forEach { line ->
+                                            Text(
+                                                text = "• ${line.trim().removePrefix("-").removePrefix("*").trim()}",
+                                                style = MaterialTheme.typography.bodySmall,
+                                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                                            )
+                                        }
+                                }
+                            }
+                        }
+                        if (state.apkSizeBytes > 0) {
+                            Text(
+                                "APK size: ${"%.1f".format(state.apkSizeBytes / 1024f / 1024f)} MB",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(
+                            "Update installs over your current version — no uninstall needed, your data is kept.",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    is AppUpdateState.Downloading -> {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
+                            DownloadAnimation(
+                                type = DownloadAnimationType.CIRCULAR_RING,
+                                progress = state.progress,
+                                modifier = Modifier.size(104.dp)
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                "${(state.progress * 100).toInt()}% • ${(state.progress * state.bytesTotal / (1024 * 1024)).toInt()} MB",
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Text(
+                                "Please keep the app open while downloading…",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    is AppUpdateState.ReadyToInstall -> {
+                        Text(
+                            "The update file is downloaded. Tap Install to open Android's official installer and complete the update.",
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                        Button(
+                            onClick = onInstall,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Icon(Icons.Rounded.InstallMobile, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("Install Update", fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+
+                    is AppUpdateState.Error -> {
+                        Text(
+                            state.message,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                        Text(
+                            "Check your internet connection and try again.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    else -> {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.width(10.dp))
+                            Text("Checking the latest release…", style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
+            }
+        },
         confirmButton = {
-            Button(onClick = onDownload) { Text("Download & Install") }
+            when (state) {
+                is AppUpdateState.Available -> {
+                    Button(
+                        onClick = onDownload,
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("Download & Install")
+                    }
+                }
+                is AppUpdateState.Error -> {
+                    Button(onClick = onDownload, shape = RoundedCornerShape(12.dp)) {
+                        Text("Try Again")
+                    }
+                }
+                else -> {}
+            }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Later") }
+            when (state) {
+                is AppUpdateState.Available -> {
+                    TextButton(onClick = onDismiss) { Text("Maybe Later") }
+                }
+                is AppUpdateState.ReadyToInstall -> {}
+                is AppUpdateState.Error -> {}
+                else -> {}
+            }
         }
     )
 }

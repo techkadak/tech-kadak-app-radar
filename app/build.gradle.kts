@@ -136,6 +136,9 @@ dependencies {
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
 
+    // Google Gemma — free on-device LLM (MediaPipe LLM Inference)
+    implementation("com.google.mediapipe:tasks-genai:0.10.27")
+
     // Unit Tests
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20240303")
