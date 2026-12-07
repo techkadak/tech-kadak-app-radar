@@ -266,7 +266,9 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onSignOut = { vm.signOutUser() },
                         onDeleteAllData = { vm.deleteAllData() },
                         onOpenAdmin = { navController.navigate("admin") },
-                        onCheckAppUpdates = { vm.syncCatalogNow() }
+                        onCheckAppUpdates = { vm.checkForAppUpdate() },
+                        updateState = vm.appUpdateState.collectAsState().value,
+                        onDownloadUpdate = { vm.downloadAppUpdate() }
                     )
                 }
 

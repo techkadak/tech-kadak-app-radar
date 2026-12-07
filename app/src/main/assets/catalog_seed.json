@@ -1,6 +1,6 @@
 {
-  "catalogVersion": "2026.12.05.1",
-  "generatedAt": "2026-12-05T09:40:00Z",
+  "catalogVersion": "2026.12.07.1",
+  "generatedAt": "2026-12-07T00:00:00+05:30",
   "verifiedNotice": "All app metadata, release tags, licenses, star counts, and GitHub APK assets were fetched directly from official GitHub and F-Droid APIs. Community ratings start at 0 until real user reviews are submitted.",
   "apps": [
     {
@@ -127,8 +127,8 @@
       "developer": "JunkFood02",
       "repoFullName": "JunkFood02/Seal",
       "iconUrl": "https://avatars.githubusercontent.com/u/69683722?v=4",
-      "shortDescription": "\ud83e\uddad Video/Audio Downloader for Android, based on yt-dlp",
-      "description": "\ud83e\uddad Video/Audio Downloader for Android, based on yt-dlp",
+      "shortDescription": "🦭 Video/Audio Downloader for Android, based on yt-dlp",
+      "description": "🦭 Video/Audio Downloader for Android, based on yt-dlp",
       "category": "Audio Tools",
       "tags": [
         "Audio Tools",
@@ -339,7 +339,7 @@
         "Hardware key, Passkey and biometric unlock"
       ],
       "pros": [
-        "Zero internet permission \u2014 100% offline security",
+        "Zero internet permission — 100% offline security",
         "Open standard KeePass format",
         "Material Design interface"
       ],
@@ -417,8 +417,8 @@
       "developer": "T8RIN",
       "repoFullName": "T8RIN/ImageToolbox",
       "iconUrl": "https://avatars.githubusercontent.com/u/52178347?v=4",
-      "shortDescription": "\ud83d\uddbc\ufe0f Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to fil",
-      "description": "\ud83d\uddbc\ufe0f Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options",
+      "shortDescription": "🖼️ Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to fil",
+      "description": "🖼️ Image Toolbox is a powerful app for advanced image manipulation. It offers dozens of features, from basic tools like crop and draw to filters, OCR, and a wide range of image processing options",
       "category": "Photography",
       "tags": [
         "Photography",
@@ -459,7 +459,7 @@
         "Frequent feature updates"
       ],
       "cons": [
-        "Many tools packed in \u2014 takes a minute to explore"
+        "Many tools packed in — takes a minute to explore"
       ],
       "isFeatured": true,
       "isEditorChoice": true,
@@ -505,7 +505,7 @@
         "ACCESS_COARSE_LOCATION",
         "POST_NOTIFICATIONS"
       ],
-      "changelog": "**If you don\u2019t know what to do, download and install `breezy-weather-v6.2.2_standard.apk`, or check [INSTALL instructions](https://github.com/breezy-weather/breezy-weather/blob/main/INSTALL.md) for more details.**\n\n**Improvements and fixes**\n- Main screen - Add precipitation probability to hourly feels like tab\n- Main screen - Make the sun dark instead of bright when the user explicitly asked for dark mode\n\n**Sources**\n- BMKG - Fix refresh errors\n- Met Office (UK) - Fix shifted day sequence in locations with a different timezone than UTC\n- NCEI - Fix parsing error\n\n**Technical**\n- [Breezy Update Notifier] Fix broadcast when the location list is changed from the app\n\n**Translations**\n- Initial translation for Creoles and pidgins (English based) (En Oh)\n- Initial translation for Hawaiian (En Oh)\n- Initial translation for Kannada (Vinay)\n- Initial translation for Urdu (haseebwt)\n- Translations updated\n\n---\n\n### Checksums\n| Flavor   | Variant     | SHA-256                                |\n|----------|-------------|----------------------------------------|\n| Standard | Universal   | 20a33a588e884257ab9329fee794d30a9d15ea067f64302c70c69c9adc3c6309        |\n| St",
+      "changelog": "**If you don’t know what to do, download and install `breezy-weather-v6.2.2_standard.apk`, or check [INSTALL instructions](https://github.com/breezy-weather/breezy-weather/blob/main/INSTALL.md) for more details.**\n\n**Improvements and fixes**\n- Main screen - Add precipitation probability to hourly feels like tab\n- Main screen - Make the sun dark instead of bright when the user explicitly asked for dark mode\n\n**Sources**\n- BMKG - Fix refresh errors\n- Met Office (UK) - Fix shifted day sequence in locations with a different timezone than UTC\n- NCEI - Fix parsing error\n\n**Technical**\n- [Breezy Update Notifier] Fix broadcast when the location list is changed from the app\n\n**Translations**\n- Initial translation for Creoles and pidgins (English based) (En Oh)\n- Initial translation for Hawaiian (En Oh)\n- Initial translation for Kannada (Vinay)\n- Initial translation for Urdu (haseebwt)\n- Translations updated\n\n---\n\n### Checksums\n| Flavor   | Variant     | SHA-256                                |\n|----------|-------------|----------------------------------------|\n| Standard | Universal   | 20a33a588e884257ab9329fee794d30a9d15ea067f64302c70c69c9adc3c6309        |\n| St",
       "features": [
         "Material Design weather app with animated cards and widgets",
         "Multiple weather data providers including Open-Meteo",
@@ -622,7 +622,7 @@
         "FOREGROUND_SERVICE",
         "POST_NOTIFICATIONS"
       ],
-      "changelog": "- Enable bottom navigation for all existing users (@ByteHamster)\n- Add metadata support for additional file formats (@ByteHamster)\n- Allow to protect \u2018add feed\u2019 screen with a password (parental control) (@mpollmeier, @ByteHamster)\n- Add swipe in queue actions: move to top/bottom and share (@edmondlafay)\n- Support widget resizing (@ByteHamster)\n- Improve filter dialog (@thiagotpadrao) and synchronization setup UX (@Manoj19636)\n- Plus the usual assortment of bug fixes & improvements!",
+      "changelog": "- Enable bottom navigation for all existing users (@ByteHamster)\n- Add metadata support for additional file formats (@ByteHamster)\n- Allow to protect ‘add feed’ screen with a password (parental control) (@mpollmeier, @ByteHamster)\n- Add swipe in queue actions: move to top/bottom and share (@edmondlafay)\n- Support widget resizing (@ByteHamster)\n- Improve filter dialog (@thiagotpadrao) and synchronization setup UX (@Manoj19636)\n- Plus the usual assortment of bug fixes & improvements!",
       "features": [
         "Open-source podcast player with RSS and OPML support",
         "Offline episode queue, sleep timer and variable playback speed",
@@ -797,7 +797,7 @@
         "ACCESS_NETWORK_STATE",
         "FOREGROUND_SERVICE"
       ],
-      "changelog": "### \ud83c\udf0d Lok 3\n\n- _New_: Tasker/Macrodroid intents to automate start, stop, pause, resume *Advanced* mode WireGuards.\n- _New_: *Configure -> Settings -> Packet capture* auto-turn off, auto-truncation, and manual delete option for `.pcap` captures.\n- _New_: *Configure -> DNS -> Use System DNS on Captive Portals* to only use *System DNS* to get past captive portals auth.\n- _New_: *IzzyOnDroid* flavour with a different package name (`com.celzero.bravedns.izzy`) to F-Droid (`com.celzero.bravedns`).\n- _Improvement_: Reduced power use. Down from 5% - 10% to 2% to 3% in our tests.\n- _Improvement_: Quick setting to bypass apps from RPN.\n- _UI_: In *Advanced* mode, warn when client connects to the same WireGuard peer multiple times.\n- _UI_: Text clipping issues on some devices.\n- _Fix_: Handling of post-purchase device authorization and pre-purchase errors for RPN.\n\nNote: *This is a fast-follow release, the last major release was [v057](https://github.com/celzero/rethink-app/releases/tag/v0.5.7).*",
+      "changelog": "### 🌍 Lok 3\n\n- _New_: Tasker/Macrodroid intents to automate start, stop, pause, resume *Advanced* mode WireGuards.\n- _New_: *Configure -> Settings -> Packet capture* auto-turn off, auto-truncation, and manual delete option for `.pcap` captures.\n- _New_: *Configure -> DNS -> Use System DNS on Captive Portals* to only use *System DNS* to get past captive portals auth.\n- _New_: *IzzyOnDroid* flavour with a different package name (`com.celzero.bravedns.izzy`) to F-Droid (`com.celzero.bravedns`).\n- _Improvement_: Reduced power use. Down from 5% - 10% to 2% to 3% in our tests.\n- _Improvement_: Quick setting to bypass apps from RPN.\n- _UI_: In *Advanced* mode, warn when client connects to the same WireGuard peer multiple times.\n- _UI_: Text clipping issues on some devices.\n- _Fix_: Handling of post-purchase device authorization and pre-purchase errors for RPN.\n\nNote: *This is a fast-follow release, the last major release was [v057](https://github.com/celzero/rethink-app/releases/tag/v0.5.7).*",
       "features": [
         "On-device firewall, DNS-over-HTTPS and WireGuard manager",
         "Per-app network rules and live connection logs",
@@ -864,10 +864,10 @@
       "pros": [
         "100% private on-device AI chat",
         "No subscription or API key needed",
-        "Great with 1B\u20133B quantized models on 4GB+ phones"
+        "Great with 1B–3B quantized models on 4GB+ phones"
       ],
       "cons": [
-        "Larger models require 6GB\u20138GB RAM and storage space"
+        "Larger models require 6GB–8GB RAM and storage space"
       ],
       "isFeatured": true,
       "isEditorChoice": true,
@@ -1215,7 +1215,7 @@
         "Zero ads"
       ],
       "cons": [
-        "Does not include games \u2014 users provide their own backups"
+        "Does not include games — users provide their own backups"
       ],
       "isFeatured": true,
       "isEditorChoice": true,
@@ -1231,8 +1231,8 @@
       "developer": "thunderbird",
       "repoFullName": "thunderbird/thunderbird-android",
       "iconUrl": "https://avatars.githubusercontent.com/u/15187237?v=4",
-      "shortDescription": "Thunderbird for Android \u2013 Open Source Email App for Android (fka K-9 Mail)",
-      "description": "Thunderbird for Android \u2013 Open Source Email App for Android (fka K-9 Mail)",
+      "shortDescription": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
+      "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)",
       "category": "Communication",
       "tags": [
         "Communication",
@@ -1320,7 +1320,7 @@
         "BIND_ACCESSIBILITY_SERVICE",
         "VIBRATE"
       ],
-      "changelog": "\u2022 Variables: add to, subtract from or set variables\n\u2022 Custom key map names and sort key maps by name\n\u2022 Do Not Disturb constraint\n\u2022 Broadcast whether mappings are paused so other apps can respond\n\u2022 Undo and redo changes when configuring a key map\n\u2022 Expert Mode and floating button fixes\n\u2022 Many other bug fixes and improvements\n\n\ud83d\udcd6 View the complete changelog at: http://keymapper.app/changelog",
+      "changelog": "• Variables: add to, subtract from or set variables\n• Custom key map names and sort key maps by name\n• Do Not Disturb constraint\n• Broadcast whether mappings are paused so other apps can respond\n• Undo and redo changes when configuring a key map\n• Expert Mode and floating button fixes\n• Many other bug fixes and improvements\n\n📖 View the complete changelog at: http://keymapper.app/changelog",
       "features": [
         "Remap volume buttons, fingerprint gestures and Bluetooth keys",
         "Trigger macros, launch apps, toggle flashlight or send intents",
@@ -1513,12 +1513,69 @@
       "isFree": true,
       "averageRating": 0.0,
       "reviewCount": 0
+    },
+    {
+      "id": "techkadak-appradar",
+      "name": "TechKadak - App Radar",
+      "packageName": "in.techkadak.appradar",
+      "developer": "Tech Kadak",
+      "repoFullName": "techkadak/tech-kadak-app-radar",
+      "iconUrl": "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png",
+      "shortDescription": "Discover, explore & update verified apps. This app itself updates from GitHub.",
+      "description": "TechKadak App Radar is the app you are using right now. It checks GitHub Releases for its own updates and installs them through Android official installer.",
+      "category": "Developer Tools",
+      "tags": [
+        "Open Source",
+        "Developer Tools",
+        "Productivity"
+      ],
+      "sourceType": "GitHub",
+      "license": "MIT",
+      "version": "v1.0.0",
+      "releaseDate": "2026-12-07",
+      "updatedAt": "2026-12-07",
+      "apkSizeBytes": 0,
+      "apkFileName": "TechKadak-AppRadar.apk",
+      "apkDownloadUrl": "https://github.com/techkadak/tech-kadak-app-radar/releases/latest/download/TechKadak-AppRadar.apk",
+      "sha256": "",
+      "minAndroidSdk": 24,
+      "githubStars": 0,
+      "officialWebsite": "https://github.com/techkadak/tech-kadak-app-radar",
+      "githubUrl": "https://github.com/techkadak/tech-kadak-app-radar",
+      "fdroidUrl": "",
+      "screenshots": [
+        "https://raw.githubusercontent.com/techkadak/tech-kadak-app-radar/main/docs/assets/hero-banner.png"
+      ],
+      "permissions": [
+        "INTERNET",
+        "REQUEST_INSTALL_PACKAGES",
+        "POST_NOTIFICATIONS"
+      ],
+      "changelog": "In-app update center: check GitHub Releases, download & install new builds.",
+      "features": [
+        "In-app update checks from GitHub Releases",
+        "APK download with progress",
+        "Official Android installer"
+      ],
+      "pros": [
+        "Always get the latest build",
+        "No sideloading needed after first install"
+      ],
+      "cons": [
+        "Requires enabling install from unknown sources"
+      ],
+      "isFeatured": false,
+      "isEditorChoice": false,
+      "isOfflineCapable": true,
+      "isFree": true,
+      "averageRating": 0.0,
+      "reviewCount": 0
     }
   ],
   "dailyCollections": [
     {
       "date": "2026-12-05",
-      "title": "Daily 10 \u2014 Open-Source Essentials",
+      "title": "Daily 10 — Open-Source Essentials",
       "publishedAt": "2026-12-05T06:00:00+05:30",
       "timezone": "Asia/Kolkata",
       "appIds": [
@@ -1536,7 +1593,7 @@
     },
     {
       "date": "2026-12-04",
-      "title": "Daily 10 \u2014 AI, Privacy & Power Tools",
+      "title": "Daily 10 — AI, Privacy & Power Tools",
       "publishedAt": "2026-12-04T06:00:00+05:30",
       "timezone": "Asia/Kolkata",
       "appIds": [
@@ -1554,7 +1611,7 @@
     },
     {
       "date": "2026-12-03",
-      "title": "Daily 10 \u2014 Offline & Developer Gems",
+      "title": "Daily 10 — Offline & Developer Gems",
       "publishedAt": "2026-12-03T06:00:00+05:30",
       "timezone": "Asia/Kolkata",
       "appIds": [

@@ -4,9 +4,12 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.techkadak.appradar.AppRadarApplication
+import com.techkadak.appradar.BuildConfig
 import com.techkadak.appradar.data.model.*
 import com.techkadak.appradar.data.remote.GhRepoDto
 import com.techkadak.appradar.data.repository.AppRadarRepository
+import com.techkadak.appradar.data.update.AppUpdateChecker
+import com.techkadak.appradar.data.update.AppUpdateState
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -170,6 +173,25 @@ class AppRadarViewModel(application: Application) : AndroidViewModel(application
                 showToast(it.summary)
             }
             .onFailure { showToast("Catalog sync failed: ${it.message}") }
+    }
+
+    // ── In-App Update System ──────────────────────────────────────────────
+    private val appUpdater = AppUpdateChecker(getApplication())
+
+    val appUpdateState: StateFlow<AppUpdateState> = appUpdater.state
+
+    fun checkForAppUpdate() = viewModelScope.launch {
+        appUpdater.checkForUpdate()
+        when (val s = appUpdateState.value) {
+            is AppUpdateState.Available -> showToast("Update v${s.latestVersion} available!")
+            is AppUpdateState.UpToDate -> showToast("You're on the latest version (v${BuildConfig.VERSION_NAME}).")
+            is AppUpdateState.Error -> showToast(s.message)
+            else -> Unit
+        }
+    }
+
+    fun downloadAppUpdate() = viewModelScope.launch {
+        appUpdater.downloadAndInstall()
     }
 
     fun updateSearchFilter(transform: (SearchFilterState) -> SearchFilterState) {

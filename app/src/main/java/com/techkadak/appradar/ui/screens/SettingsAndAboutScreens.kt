@@ -25,6 +25,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.techkadak.appradar.BuildConfig
 import com.techkadak.appradar.data.model.*
+import com.techkadak.appradar.data.update.AppUpdateState
 import com.techkadak.appradar.ui.components.RadarCard
 import com.techkadak.appradar.ui.components.SectionHeader
 
@@ -46,7 +47,9 @@ fun SettingsScreen(
     onSignOut: () -> Unit,
     onDeleteAllData: () -> Unit,
     onOpenAdmin: () -> Unit,
-    onCheckAppUpdates: () -> Unit
+    onCheckAppUpdates: () -> Unit,
+    updateState: AppUpdateState,
+    onDownloadUpdate: () -> Unit
 ) {
     val context = LocalContext.current
     var apiUrlDraft by remember(backendUrl) { mutableStateOf(backendUrl) }
@@ -379,6 +382,138 @@ Full project license: MIT.""".trimIndent(),
             }
         }
 
+        // 5b. In-App Update Center
+        item {
+            Spacer(Modifier.height(14.dp))
+            SectionHeader("App Updates", "Check & install new TechKadak builds")
+            RadarCard(modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp)) {
+                Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            "Current: v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        AssistChip(
+                            onClick = onCheckAppUpdates,
+                            enabled = updateState !is AppUpdateState.Checking,
+                            label = {
+                                Text(
+                                    when (updateState) {
+                                        is AppUpdateState.Checking -> "Checking…"
+                                        is AppUpdateState.Available -> "Check Again"
+                                        is AppUpdateState.UpToDate -> "Check Again"
+                                        is AppUpdateState.Error -> "Retry"
+                                        else -> "Check for Updates"
+                                    }
+                                )
+                            }
+                        )
+                    }
+
+                    when (updateState) {
+                        is AppUpdateState.Idle -> {
+                            Text(
+                                "Tap Check for Updates to see if a new TechKadak build is published on GitHub.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        is AppUpdateState.Checking -> {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
+                                Spacer(Modifier.width(10.dp))
+                                Text("Checking GitHub for the latest release…", style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+
+                        is AppUpdateState.Available -> {
+                            Text(
+                                "Update v${updateState.latestVersion} is available!",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Black,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            if (updateState.apkSizeBytes > 0) {
+                                Text(
+                                    "APK size: ${"%.1f".format(updateState.apkSizeBytes / 1024f / 1024f)} MB",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            val notes = updateState.releaseNotes
+                            if (notes.isNotBlank()) {
+                                Text(
+                                    notes.lineSequence().take(5).joinToString("\n").take(220),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                            Button(
+                                onClick = onDownloadUpdate,
+                                shape = RoundedCornerShape(999.dp)
+                            ) {
+                                Icon(Icons.Rounded.SystemUpdate, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Spacer(Modifier.width(6.dp))
+                                Text("Download & Install")
+                            }
+                        }
+
+                        is AppUpdateState.UpToDate -> {
+                            Text(
+                                "You're on the latest version. 🎉",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+
+                        is AppUpdateState.Downloading -> {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                LinearProgressIndicator(
+                                    progress = { updateState.progress },
+                                    modifier = Modifier.weight(1f).height(6.dp),
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Spacer(Modifier.width(10.dp))
+                                Text(
+                                    "${(updateState.progress * 100).toInt()}%",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
+                            }
+                            Text(
+                                "Downloading update…",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        is AppUpdateState.ReadyToInstall -> {
+                            Text(
+                                "The Android installer has been opened — tap Install / Update there to finish.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+
+                        is AppUpdateState.Error -> {
+                            Text(
+                                updateState.message,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         // 6. About TECH KADAK
         item {
             Spacer(Modifier.height(14.dp))
@@ -413,9 +548,6 @@ Full project license: MIT.""".trimIndent(),
                         TextButton(onClick = { showLicenses = true }) { Text("Licenses") }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = onCheckAppUpdates, shape = RoundedCornerShape(999.dp)) {
-                            Text("Check TechKadak Updates")
-                        }
                         TextButton(onClick = {
                             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/${BuildConfig.GITHUB_OWNER}/${BuildConfig.GITHUB_REPO}/issues")))
                         }) {
