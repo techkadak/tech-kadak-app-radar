@@ -93,7 +93,7 @@ fun CalxScreen(vm: AppRadarViewModel) {
             CalxSection.CONVERT -> CalxConverterScreen(theme, accent, card, textPrimary, textSecondary)
             CalxSection.VAULT -> CalxVaultScreen(theme, accent, card, textPrimary, textSecondary)
             CalxSection.NOTES -> CalxNotesScreen(theme, accent, card, textPrimary, textSecondary, scope)
-            CalxSection.THEME -> CalxThemeScreen(theme, accent, card, textPrimary, textSecondary, onSave = { scope.launch { CalxPrefs.saveTheme(it) } })
+            CalxSection.THEME -> CalxThemeScreen(theme, accent, card, textPrimary, textSecondary, onSave = { scope.launch { CalxPrefs.saveTheme(context, it) } })
             CalxSection.UPDATES -> CalxUpdatesScreen(theme, accent, card, textPrimary, textSecondary, vm)
         }
     }
@@ -175,6 +175,7 @@ private fun CalxCalculatorScreen(
     var expr by remember { mutableStateOf("") }
     var result by remember { mutableStateOf("") }
     var liveHistory by remember { mutableStateOf<List<CalxHistoryEntry>>(emptyList()) }
+    val context = LocalContext.current
     // programmer state
     var pLeft by remember { mutableLongStateOf(0L) }
     var pRight by remember { mutableLongStateOf(0L) }
