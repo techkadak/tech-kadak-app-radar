@@ -464,25 +464,27 @@ fun CalxVaultScreen(
     var preview by remember { mutableStateOf<VaultMeta?>(null) }
 
     LaunchedEffect(Unit) {
-        CalxPrefs.pinConfigured.collect { ready = it }
-        CalxPrefs.vaultMeta.collect { items = it }
+        CalxPrefs.pinConfigured(context).collect { ready = it }
+        CalxPrefs.vaultMeta(context).collect { items = it }
     }
 
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(10)) { uris ->
         uris.forEach { uri ->
             val name = uri.lastPathSegment?.substringAfterLast('/') ?: "photo_${System.currentTimeMillis()}.jpg"
             val type = if (name.substringAfterLast('.', "").lowercase() in setOf("mp4", "mov", "avi", "mkv")) "video" else "image"
-            val imp = withContext(Dispatchers.IO) {
-                val fd = context.contentResolver.openFileDescriptor(uri, "r")
-                val src = File.createTempFile("calx_import", ".tmp", context.cacheDir)
-                fd?.use { f ->
-                    android.os.ParcelFileDescriptor.AutoCloseInputStream(f).use { input ->
-                        src.outputStream().use { out -> input.copyTo(out) }
+            scope.launch {
+                val imp = withContext(Dispatchers.IO) {
+                    val fd = context.contentResolver.openFileDescriptor(uri, "r")
+                    val src = File.createTempFile("calx_import", ".tmp", context.cacheDir)
+                    fd?.use { f ->
+                        android.os.ParcelFileDescriptor.AutoCloseInputStream(f).use { input ->
+                            src.outputStream().use { out -> input.copyTo(out) }
+                        }
                     }
+                    VaultManager.importFile(context, src, name, type)
                 }
-                VaultManager.importFile(context, src, name, type)
+                if (imp != null) items = items + imp
             }
-            if (imp != null) items = items + imp
         }
     }
 
@@ -498,7 +500,7 @@ fun CalxVaultScreen(
             Button(
                 onClick = {
                     if (pinInput.length >= 4) {
-                        scope.launch { CalxPrefs.configurePin(pinInput); ready = true }
+                        scope.launch { CalxPrefs.configurePin(context, pinInput); ready = true }
                     }
                 },
                 enabled = pinInput.length >= 4,
@@ -516,7 +518,7 @@ fun CalxVaultScreen(
             Button(
                 onClick = {
                     scope.launch {
-                        if (CalxPrefs.verifyPin(pinInput)) {
+                        if (CalxPrefs.verifyPin(context, pinInput)) {
                             unlocked = true
                             wrongPin = false
                             pinInput = ""
@@ -653,7 +655,8 @@ fun CalxNotesScreen(
     scope: kotlinx.coroutines.CoroutineScope
 ) {
     var text by remember { mutableStateOf("") }
-    LaunchedEffect(Unit) { CalxPrefs.notes.collect { text = it } }
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { CalxPrefs.notes(context).collect { text = it } }
 
     Column(Modifier.fillMaxSize().padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text("Private Notes", color = textPrimary, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
@@ -668,7 +671,7 @@ fun CalxNotesScreen(
             modifier = Modifier.fillMaxWidth().weight(1f),
             placeholder = { Text("Write here…") }
         )
-        Button(onClick = { scope.launch { CalxPrefs.saveNotes(text) } }, colors = ButtonDefaults.buttonColors(containerColor = accent), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+        Button(onClick = { scope.launch { CalxPrefs.saveNotes(context, text) } }, colors = ButtonDefaults.buttonColors(containerColor = accent), shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
             Text("Save Notes")
         }
     }

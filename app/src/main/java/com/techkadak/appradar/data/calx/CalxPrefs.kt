@@ -9,7 +9,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.security.MessageDigest
 
@@ -64,7 +63,7 @@ object CalxPrefs {
 
     fun newSalt(): String = (0 until 16).map { ('a'..'z').random() }.joinToString("")
 
-    val history: Flow<List<CalxHistoryEntry>> = calxDataStore.data.map { p ->
+    fun history(context: Context): Flow<List<CalxHistoryEntry>> = context.calxDataStore.data.map { p ->
         val raw = p[Keys.HISTORY] ?: "[]"
         try {
             val type = object : TypeToken<List<CalxHistoryEntry>>() {}.type
@@ -74,11 +73,11 @@ object CalxPrefs {
         }
     }
 
-    suspend fun saveHistory(entries: List<CalxHistoryEntry>) {
-        calxDataStore.edit { it[Keys.HISTORY] = gson.toJson(entries) }
+    suspend fun saveHistory(context: Context, entries: List<CalxHistoryEntry>) {
+        context.calxDataStore.edit { it[Keys.HISTORY] = gson.toJson(entries) }
     }
 
-    val theme: Flow<CalxThemePrefs> = calxDataStore.data.map { p ->
+    fun theme(context: Context): Flow<CalxThemePrefs> = context.calxDataStore.data.map { p ->
         CalxThemePrefs(
             useDark = p[Keys.THEME_DARK] ?: true,
             accentHex = p[Keys.THEME_ACCENT] ?: 0xFF00CBA5,
@@ -86,36 +85,37 @@ object CalxPrefs {
         )
     }
 
-    suspend fun saveTheme(t: CalxThemePrefs) {
-        calxDataStore.edit { p ->
+    suspend fun saveTheme(context: Context, t: CalxThemePrefs) {
+        context.calxDataStore.edit { p ->
             p[Keys.THEME_DARK] = t.useDark
             p[Keys.THEME_ACCENT] = t.accentHex
             p[Keys.THEME_BG] = t.backgroundHex
         }
     }
 
-    val pinConfigured: Flow<Boolean> = calxDataStore.data.map { p ->
+    fun pinConfigured(context: Context): Flow<Boolean> = context.calxDataStore.data.map { p ->
         !(p[Keys.PIN_HASH].isNullOrBlank())
     }
 
-    val vaultReady: Flow<Boolean> = calxDataStore.data.map { it[Keys.VAULT_READY] ?: false }
+    fun vaultReady(context: Context): Flow<Boolean> = context.calxDataStore.data.map { it[Keys.VAULT_READY] ?: false }
 
-    suspend fun configurePin(pin: String) {
+    suspend fun configurePin(context: Context, pin: String) {
         val salt = newSalt()
-        calxDataStore.edit { p ->
+        context.calxDataStore.edit { p ->
             p[Keys.PIN_SALT] = salt
             p[Keys.PIN_HASH] = hashPin(pin, salt)
             p[Keys.VAULT_READY] = true
         }
     }
 
-    suspend fun verifyPin(pin: String): Boolean {
-        val salt = calxDataStore.data.first()[Keys.PIN_SALT] ?: return false
-        val hash = calxDataStore.data.first()[Keys.PIN_HASH] ?: return false
+    suspend fun verifyPin(context: Context, pin: String): Boolean {
+        val data = context.calxDataStore.data
+        val salt = data.first()[Keys.PIN_SALT] ?: return false
+        val hash = data.first()[Keys.PIN_HASH] ?: return false
         return hashPin(pin, salt) == hash
     }
 
-    val vaultMeta: Flow<List<VaultMeta>> = calxDataStore.data.map { p ->
+    fun vaultMeta(context: Context): Flow<List<VaultMeta>> = context.calxDataStore.data.map { p ->
         val raw = p[Keys.VAULT_META] ?: "[]"
         try {
             val type = object : TypeToken<List<VaultMeta>>() {}.type
@@ -125,19 +125,19 @@ object CalxPrefs {
         }
     }
 
-    val notes: Flow<String> = calxDataStore.data.map { it[Keys.NOTES] ?: "" }
+    fun notes(context: Context): Flow<String> = context.calxDataStore.data.map { it[Keys.NOTES] ?: "" }
 
-    suspend fun saveNotes(text: String) {
-        calxDataStore.edit { it[Keys.NOTES] = text }
+    suspend fun saveNotes(context: Context, text: String) {
+        context.calxDataStore.edit { it[Keys.NOTES] = text }
     }
 
-    suspend fun saveVaultMeta(list: List<VaultMeta>) {
-        calxDataStore.edit { it[Keys.VAULT_META] = gson.toJson(list) }
+    suspend fun saveVaultMeta(context: Context, list: List<VaultMeta>) {
+        context.calxDataStore.edit { it[Keys.VAULT_META] = gson.toJson(list) }
     }
 
-    val autolockSec: Flow<Long> = calxDataStore.data.map { it[Keys.VAULT_AUTOLOCK_SEC] ?: 60L }
+    fun autolockSec(context: Context): Flow<Long> = context.calxDataStore.data.map { it[Keys.VAULT_AUTOLOCK_SEC] ?: 60L }
 
-    suspend fun setAutolockSec(sec: Long) {
-        calxDataStore.edit { it[Keys.VAULT_AUTOLOCK_SEC] = sec }
+    suspend fun setAutolockSec(context: Context, sec: Long) {
+        context.calxDataStore.edit { it[Keys.VAULT_AUTOLOCK_SEC] = sec }
     }
 }

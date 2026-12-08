@@ -14,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.techkadak.appradar.BuildConfig
@@ -37,13 +38,14 @@ private enum class CalxSection(val label: String, val icon: androidx.compose.ui.
 
 @Composable
 fun CalxScreen(vm: AppRadarViewModel) {
+    val context = LocalContext.current
     var section by remember { mutableStateOf(CalxSection.DASH) }
     val scope = rememberCoroutineScope()
 
     // CALCX theme (local to this tab)
     var theme by remember { mutableStateOf(CalxThemePrefs()) }
     LaunchedEffect(Unit) {
-        CalxPrefs.theme.collect { theme = it }
+        CalxPrefs.theme(context).collect { theme = it }
     }
     val bg = Color(if (theme.useDark) theme.backgroundHex else 0xFFF2F4F7)
     val card = Color(if (theme.useDark) 0xFF20232E else 0xFFFFFFFF)
@@ -133,9 +135,10 @@ private fun CalxDashboard(
 ) {
     var pinReady by remember { mutableStateOf(false) }
     var historyCount by remember { mutableStateOf(0) }
+    val context = LocalContext.current
     LaunchedEffect(Unit) {
-        CalxPrefs.pinConfigured.collect { pinReady = it }
-        CalxPrefs.history.collect { historyCount = it.size }
+        CalxPrefs.pinConfigured(context).collect { pinReady = it }
+        CalxPrefs.history(context).collect { historyCount = it.size }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Surface(color = card, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
@@ -178,11 +181,11 @@ private fun CalxCalculatorScreen(
     var pOp by remember { mutableStateOf("+") }
     var pBase by remember { mutableIntStateOf(10) }
 
-    LaunchedEffect(Unit) { CalxPrefs.history.collect { liveHistory = it } }
+    LaunchedEffect(Unit) { CalxPrefs.history(context).collect { liveHistory = it } }
 
     fun saveEntry(expression: String, res: String) {
         val entry = CalxHistoryEntry(expression = expression, result = res, mode = mode)
-        scope.launch { CalxPrefs.saveHistory((listOf(entry) + liveHistory).take(300)) }
+        scope.launch { CalxPrefs.saveHistory(context, (listOf(entry) + liveHistory).take(300)) }
     }
 
     fun press(ch: String) {
@@ -308,7 +311,7 @@ private fun CalxCalculatorScreen(
             Text("Recent", color = textSecondary, style = MaterialTheme.typography.labelLarge)
             liveHistory.take(4).forEach { h ->
                 Surface(color = card, shape = RoundedCornerShape(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    Row(Modifier.padding(10.dp), horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(10.dp).fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text(h.expression, color = textSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 1, modifier = Modifier.weight(1f))
                         Text("= ${h.result}", color = accent, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
                     }
