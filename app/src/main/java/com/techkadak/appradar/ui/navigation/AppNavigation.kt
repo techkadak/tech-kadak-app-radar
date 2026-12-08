@@ -35,7 +35,8 @@ private enum class BottomTab(val route: String, val label: String, val icon: Ima
     EXPLORE("explore", "Explore", Icons.Rounded.Explore),
     SEARCH("search", "Search", Icons.Rounded.Search),
     WISHLIST("wishlist", "Wishlist", Icons.Rounded.FavoriteBorder),
-    MY_APPS("myapps", "My Apps", Icons.Rounded.Apps)
+    MY_APPS("myapps", "My Apps", Icons.Rounded.Apps),
+    CALCX("calcx", "CalcX", Icons.Rounded.Calculate)
 }
 
 @Composable
@@ -232,6 +233,10 @@ fun AppRadarNavigation(vm: AppRadarViewModel) {
                         onDownloadApp = { app -> vm.startAppDownload(app) },
                         onCheckUpdates = { vm.refreshInstalledApps() }
                     )
+                }
+
+                composable(BottomTab.CALCX.route) {
+                    CalxScreen(vm = vm)
                 }
 
                 composable(BottomTab.SEARCH.route) {

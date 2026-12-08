@@ -1,5 +1,5 @@
 {
-  "catalogVersion": "2026.12.07.8",
+  "catalogVersion": "2026.12.08.1",
   "generatedAt": "2026-12-07T12:00:00+05:30",
   "verifiedNotice": "All app metadata, release tags, licenses, star counts, and GitHub APK assets were fetched directly from official GitHub and F-Droid APIs. Community ratings start at 0 until real user reviews are submitted.",
   "apps": [
@@ -1531,9 +1531,9 @@
       ],
       "sourceType": "GitHub",
       "license": "MIT",
-      "version": "v1.5.1",
+      "version": "v1.6.0",
       "releaseDate": "2026-12-07",
-      "updatedAt": "2026-12-07",
+      "updatedAt": "2026-12-08",
       "apkSizeBytes": 0,
       "apkFileName": "TechKadak-AppRadar.apk",
       "apkDownloadUrl": "https://github.com/techkadak/tech-kadak-app-radar/releases/latest/download/TechKadak-AppRadar.apk",
@@ -1551,7 +1551,7 @@
         "REQUEST_INSTALL_PACKAGES",
         "POST_NOTIFICATIONS"
       ],
-      "changelog": "v1.5.1: Update popup fixes — real retry, back always works, download hides to background, remembered update shows even offline/rate-limited.",
+      "changelog": "v1.6.0: CALCX tab — smart calculator (basic/scientific/programmer), 18+ tools (EMI, SIP, GST, BMI, BMR, age, split…), unit converter, secure PIN-gated vault with AES-256-GCM photo/video encryption, private notes, theme studio, update center.",
       "features": [
         "In-app update checks from GitHub Releases",
         "APK download with progress",
